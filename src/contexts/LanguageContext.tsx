@@ -38,31 +38,58 @@ export const useLanguage = () => {
   return context;
 };
 
-// English translations - Spanish stays hardcoded in components
 export const en = {
   // Navbar
   nav: {
     home: 'Home',
+    about: 'About',
+    experience: 'Experience',
     projects: 'Projects',
+    certifications: 'Certifications',
+    contact: 'Contact',
     cv: 'CV',
     viewCV: 'View CV',
   },
-  
+
   // Hero
   hero: {
     badge: 'NASA Space Apps Global Finalist',
+    accentureBadge: 'Custom Software Engineer at Accenture',
     subtitle: 'Full-Stack Developer & Systems Engineering Student',
     viewCV: 'View Professional CV',
     viewProjects: 'View Projects',
   },
-  
+
   // About
   about: {
     titlePrefix: 'About',
     titleSuffix: 'Me',
-    description: 'Bilingual Systems Engineering student and NASA Space Apps Challenge Global Finalist. Full-Stack Developer with experience in Machine Learning (CNN), Java (Spring Boot), React and CI/CD automation. I excel at transforming solid technical foundations into innovative and scalable solutions, working under agile methodologies.',
+    bio: 'Bilingual Systems Engineering student and NASA Space Apps Challenge Global Finalist. Custom Software Engineer at Accenture, transforming technical foundations into innovative, scalable solutions.',
+    stats: [
+      { label: 'Public Repos', value: '67' },
+      { label: 'GitHub Followers', value: '300+' },
+      { label: 'Global Finalist', value: 'NASA' },
+      { label: 'Education', value: '2027' },
+    ],
+    education: {
+      title: 'Systems Engineering',
+      school: 'Escuela Colombiana de Ingeniería Julio Garavito',
+      graduation: '2027',
+    },
+    languages: {
+      title: 'English',
+      level: 'C1 Advanced',
+    },
   },
-  
+
+  // Experience
+  experience: {
+    titlePrefix: 'Professional',
+    titleSuffix: 'Journey',
+    current: 'Current',
+    milestone: 'Milestone',
+  },
+
   // Skills on Home page
   skills: {
     items: [
@@ -72,53 +99,163 @@ export const en = {
       { name: 'DevOps & Security', description: 'CI/CD, Docker, Cybersecurity' },
     ],
   },
-  
+
   // Projects
   projects: {
     titlePrefix: 'Featured',
     titleSuffix: 'Projects',
-    subtitle: 'A selection of my most relevant projects: from NASA Space Apps Challenge to enterprise systems and video games.',
+    subtitle: 'A curated selection spanning AI/ML, Cloud Architecture, Security, Full-Stack Systems, and Game Development.',
     viewAll: 'View all my projects on GitHub',
-    items: [
-      {
-        title: 'ECI-Centauri | NASA Space Apps 2025',
-        description: 'AI-powered exoplanet detection system. Web interface with 3D planet visualization, interactive light curves, Claude AI chatbot, and real-time predictions. FastAPI backend with JWT authentication and CNN model trained with Kepler and TESS data.',
-      },
-      {
-        title: 'POOB vs Zombies',
-        description: 'Tower defense game inspired by Plants vs Zombies, developed in Java for the POOB course. Includes AI gameplay (PvE, PvP, Machine vs Machine), real-time gameplay with threads, save/load games, and resource management.',
-      },
-      {
-        title: 'Gender Quest | Educational Platform',
-        description: 'Interactive educational platform about gender roles and equality. Built with Next.js, NestJS, and Supabase. Uses gamification, AI, and 3D environments to teach through quizzes, chatbots, and multimedia learning.',
-      },
-      {
-        title: 'Elysium | Booking System',
-        description: 'Laboratory booking system for Escuela Colombiana de Ingeniería. React frontend with D3.js for visualization, Spring Boot backend with MongoDB. Includes JWT authentication, CI/CD with Azure, and Swagger documentation.',
-      },
-    ],
+    filters: {
+      all: 'All Projects',
+      featured: 'Featured',
+      'ai-ml': 'AI & ML',
+      'cloud-architecture': 'Cloud & Architecture',
+      security: 'Security',
+      fullstack: 'Full-Stack',
+      game: 'Game Dev',
+    },
   },
-  
+
+  // Certifications
+  certifications: {
+    titlePrefix: 'Professional',
+    titleSuffix: 'Certifications',
+    subtitle: 'Continuous learning in cloud, architecture, databases, and data science.',
+  },
+
   // CTA Section
   cta: {
     title: 'Ready to collaborate?',
     subtitle: 'I\'m open to new opportunities and challenging projects. Download my CV or contact me directly.',
     downloadCV: 'Download CV',
-    contact: 'Contact',
+    contact: 'Contact Me',
+    copiedEmail: 'Email copied to clipboard!',
   },
-  
+
   // Tech Stack
   techstack: {
     title: 'Technologies I master',
   },
-  
+
   // Footer
   footer: {
-    description: 'Full-Stack Developer & Systems Engineering Student. NASA Space Apps Global Finalist.',
+    description: 'Custom Software Engineer at Accenture. NASA Space Apps Global Finalist. Building scalable solutions.',
     quickLinks: 'Quick Links',
     contact: 'Contact',
     professionalCV: 'Professional CV',
     rights: 'All rights reserved.',
     madeWith: 'Made with',
+  },
+};
+
+export const es = {
+  // Navbar
+  nav: {
+    home: 'Inicio',
+    about: 'Sobre Mí',
+    experience: 'Experiencia',
+    projects: 'Proyectos',
+    certifications: 'Certificaciones',
+    contact: 'Contacto',
+    cv: 'CV',
+    viewCV: 'Ver CV',
+  },
+
+  // Hero
+  hero: {
+    badge: 'Finalista Global NASA Space Apps',
+    accentureBadge: 'Ingeniero de Software Personalizado en Accenture',
+    subtitle: 'Desarrollador Full-Stack y Estudiante de Ingeniería de Sistemas',
+    viewCV: 'Ver CV Profesional',
+    viewProjects: 'Ver Proyectos',
+  },
+
+  // About
+  about: {
+    titlePrefix: 'Sobre',
+    titleSuffix: 'Mí',
+    bio: 'Estudiante bilingüe de Ingeniería de Sistemas y Finalista Global del NASA Space Apps Challenge. Ingeniero de Software Personalizado en Accenture, transformando fundamentos técnicos sólidos en soluciones innovadoras y escalables.',
+    stats: [
+      { label: 'Repositorios Públicos', value: '67' },
+      { label: 'Seguidores GitHub', value: '300+' },
+      { label: 'Finalista Global', value: 'NASA' },
+      { label: 'Educación', value: '2027' },
+    ],
+    education: {
+      title: 'Ingeniería de Sistemas',
+      school: 'Escuela Colombiana de Ingeniería Julio Garavito',
+      graduation: '2027',
+    },
+    languages: {
+      title: 'Inglés',
+      level: 'C1 Avanzado',
+    },
+  },
+
+  // Experience
+  experience: {
+    titlePrefix: 'Trayectoria',
+    titleSuffix: 'Profesional',
+    current: 'Actual',
+    milestone: 'Hito',
+  },
+
+  // Skills
+  skills: {
+    items: [
+      { name: 'Desarrollo Full-Stack', description: 'Java, Spring Boot, React, TypeScript' },
+      { name: 'Machine Learning', description: 'CNN, TensorFlow, Ciencia de Datos' },
+      { name: 'Bases de Datos', description: 'PostgreSQL, MongoDB, Oracle' },
+      { name: 'DevOps & Seguridad', description: 'CI/CD, Docker, Ciberseguridad' },
+    ],
+  },
+
+  // Projects
+  projects: {
+    titlePrefix: 'Proyectos',
+    titleSuffix: 'Destacados',
+    subtitle: 'Una selección curada que abarca IA/ML, Arquitectura en la Nube, Seguridad, Sistemas Full-Stack y Desarrollo de Juegos.',
+    viewAll: 'Ver todos mis proyectos en GitHub',
+    filters: {
+      all: 'Todos los Proyectos',
+      featured: 'Destacados',
+      'ai-ml': 'IA & ML',
+      'cloud-architecture': 'Nube & Arquitectura',
+      security: 'Seguridad',
+      fullstack: 'Full-Stack',
+      game: 'Dev Juegos',
+    },
+  },
+
+  // Certifications
+  certifications: {
+    titlePrefix: 'Certificaciones',
+    titleSuffix: 'Profesionales',
+    subtitle: 'Aprendizaje continuo en nube, arquitectura, bases de datos y ciencia de datos.',
+  },
+
+  // CTA Section
+  cta: {
+    title: '¿Listo para colaborar?',
+    subtitle: 'Estoy abierto a nuevas oportunidades y proyectos desafiantes. Descarga mi CV o contáctame directamente.',
+    downloadCV: 'Descargar CV',
+    contact: 'Contactarme',
+    copiedEmail: '¡Email copiado al portapapeles!',
+  },
+
+  // Tech Stack
+  techstack: {
+    title: 'Tecnologías que domino',
+  },
+
+  // Footer
+  footer: {
+    description: 'Ingeniero de Software Personalizado en Accenture. Finalista Global NASA Space Apps. Construyendo soluciones escalables.',
+    quickLinks: 'Enlaces Rápidos',
+    contact: 'Contacto',
+    professionalCV: 'CV Profesional',
+    rights: 'Todos los derechos reservados.',
+    madeWith: 'Hecho con',
   },
 };

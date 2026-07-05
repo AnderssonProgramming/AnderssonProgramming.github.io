@@ -24,7 +24,10 @@ const Navbar = () => {
 
   const navLinks = [
     { name: isEnglish ? en.nav.home : 'Inicio', href: '/', isScroll: false, isExternal: false },
+    { name: isEnglish ? en.nav.about : 'Sobre Mí', href: 'about', isScroll: true, isExternal: false },
+    { name: isEnglish ? en.nav.experience : 'Experiencia', href: 'experience', isScroll: true, isExternal: false },
     { name: isEnglish ? en.nav.projects : 'Proyectos', href: 'projects', isScroll: true, isExternal: false },
+    { name: isEnglish ? en.nav.certifications : 'Certificaciones', href: 'certifications', isScroll: true, isExternal: false },
     { name: 'CV', href: '/CV - ANDERSSON D SANCHEZ M.pdf', isScroll: false, isExternal: true },
   ];
 

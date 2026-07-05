@@ -1,5 +1,5 @@
 import { Github, Linkedin, Mail, Heart } from 'lucide-react';
-import { useLanguage, en } from '../contexts/LanguageContext';
+import { useLanguage, en, es } from '../contexts/LanguageContext';
 import { useTheme } from '../contexts/ThemeContext';
 
 const Footer = () => {
@@ -23,38 +23,48 @@ const Footer = () => {
               </span>
             </div>
             <p className={`text-xs sm:text-sm leading-relaxed ${isDark ? 'text-gray-500' : 'text-gray-600'}`}>
-              {isEnglish ? en.footer.description : 'Full-Stack Developer & Systems Engineering Student. NASA Space Apps Global Finalist.'}
+              {isEnglish ? en.footer.description : es.footer.description}
             </p>
           </div>
 
           {/* Quick Links */}
           <div>
             <h3 className={`font-semibold mb-3 sm:mb-4 text-sm sm:text-base ${isDark ? 'text-white' : 'text-gray-900'}`}>
-              {isEnglish ? en.footer.quickLinks : 'Enlaces Rápidos'}
+              {isEnglish ? en.footer.quickLinks : es.footer.quickLinks}
             </h3>
             <div className="space-y-2">
               <a href="/" className={`block transition-colors text-xs sm:text-sm ${
                 isDark ? 'text-gray-400 hover:text-blue-400' : 'text-gray-600 hover:text-blue-600'
               }`}>
-                {isEnglish ? en.nav.home : 'Inicio'}
+                {isEnglish ? en.nav.home : es.nav.home}
               </a>
-              <button 
+              <button
+                type="button"
+                onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
+                className={`block transition-colors text-xs sm:text-sm ${
+                  isDark ? 'text-gray-400 hover:text-blue-400' : 'text-gray-600 hover:text-blue-600'
+                }`}
+              >
+                {isEnglish ? en.nav.about : es.nav.about}
+              </button>
+              <button
+                type="button"
                 onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
                 className={`block transition-colors text-xs sm:text-sm ${
                   isDark ? 'text-gray-400 hover:text-blue-400' : 'text-gray-600 hover:text-blue-600'
                 }`}
               >
-                {isEnglish ? en.nav.projects : 'Proyectos'}
+                {isEnglish ? en.nav.projects : es.nav.projects}
               </button>
-              <a 
-                href="/CV - ANDERSSON D SANCHEZ M.pdf" 
+              <a
+                href="/CV - ANDERSSON D SANCHEZ M.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`block transition-colors text-xs sm:text-sm ${
                   isDark ? 'text-gray-400 hover:text-blue-400' : 'text-gray-600 hover:text-blue-600'
                 }`}
               >
-                {isEnglish ? en.footer.professionalCV : 'CV Profesional'}
+                {isEnglish ? en.footer.professionalCV : es.footer.professionalCV}
               </a>
             </div>
           </div>

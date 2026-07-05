@@ -13,13 +13,24 @@
   html {
     scroll-behavior: smooth;
   }
-  
+
+  @supports (font-variation-settings: normal) {
+    :root {
+      font-feature-settings: "rlig" 1, "calt" 1;
+    }
+  }
+
   body {
-    font-family: 'Syne', system-ui, -apple-system, sans-serif;
+    font-family: 'Inter', 'Syne', system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     margin: 0;
     padding: 0;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Syne', system-ui, -apple-system, sans-serif;
+    font-weight: 700;
   }
 }
 
