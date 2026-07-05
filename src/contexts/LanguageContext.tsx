@@ -1,30 +1,16 @@
-import { createContext, useContext, useState, useEffect } from 'react';
+import { createContext, useContext } from 'react';
 import type { ReactNode } from 'react';
 
-type Language = 'es' | 'en';
-
 interface LanguageContextType {
-  language: Language;
-  setLanguage: (lang: Language) => void;
+  language: 'en';
   isEnglish: boolean;
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export const LanguageProvider = ({ children }: { children: ReactNode }) => {
-  const [language, setLanguage] = useState<Language>(() => {
-    const saved = localStorage.getItem('language');
-    return (saved as Language) || 'es';
-  });
-
-  useEffect(() => {
-    localStorage.setItem('language', language);
-  }, [language]);
-
-  const isEnglish = language === 'en';
-
   return (
-    <LanguageContext.Provider value={{ language, setLanguage, isEnglish }}>
+    <LanguageContext.Provider value={{ language: 'en', isEnglish: true }}>
       {children}
     </LanguageContext.Provider>
   );
@@ -38,6 +24,7 @@ export const useLanguage = () => {
   return context;
 };
 
+// English translations only
 export const en = {
   // Navbar
   nav: {
@@ -46,6 +33,7 @@ export const en = {
     experience: 'Experience',
     projects: 'Projects',
     certifications: 'Certifications',
+    coursework: 'Advanced Coursework',
     contact: 'Contact',
     cv: 'CV',
     viewCV: 'View CV',
@@ -64,7 +52,7 @@ export const en = {
   about: {
     titlePrefix: 'About',
     titleSuffix: 'Me',
-    bio: 'Bilingual Systems Engineering student and NASA Space Apps Challenge Global Finalist. Custom Software Engineer at Accenture, transforming technical foundations into innovative, scalable solutions.',
+    bio: 'Custom Software Engineer at Accenture with deep expertise in enterprise architecture, cloud-native systems, and AI/ML. NASA Space Apps Global Finalist. 300+ GitHub followers, 67+ public repositories spanning full-stack development, distributed systems, machine learning, and DevSecOps.',
     stats: [
       { label: 'Public Repos', value: '67' },
       { label: 'GitHub Followers', value: '300+' },
@@ -78,7 +66,7 @@ export const en = {
     },
     languages: {
       title: 'English',
-      level: 'C1 Advanced',
+      level: 'C1 Advanced (Bilingual)',
     },
   },
 
@@ -90,13 +78,13 @@ export const en = {
     milestone: 'Milestone',
   },
 
-  // Skills on Home page
+  // Skills
   skills: {
     items: [
-      { name: 'Full-Stack Development', description: 'Java, Spring Boot, React, TypeScript' },
-      { name: 'Machine Learning', description: 'CNN, TensorFlow, Data Science' },
-      { name: 'Databases', description: 'PostgreSQL, MongoDB, Oracle' },
-      { name: 'DevOps & Security', description: 'CI/CD, Docker, Cybersecurity' },
+      { name: 'Full-Stack Development', description: 'Java, Spring Boot, React, TypeScript, Next.js' },
+      { name: 'Cloud & DevOps', description: 'AWS, Azure, Docker, Kubernetes, Terraform, CI/CD' },
+      { name: 'Databases & ML', description: 'PostgreSQL, MongoDB, TensorFlow, XGBoost, RAG systems' },
+      { name: 'Enterprise Architecture', description: 'Microservices, event-driven, security, OAuth2, WebSockets' },
     ],
   },
 
@@ -104,8 +92,8 @@ export const en = {
   projects: {
     titlePrefix: 'Featured',
     titleSuffix: 'Projects',
-    subtitle: 'A curated selection spanning AI/ML, Cloud Architecture, Security, Full-Stack Systems, and Game Development.',
-    viewAll: 'View all my projects on GitHub',
+    subtitle: 'Curated selection spanning AI/ML, Cloud Architecture, Security, Full-Stack Systems, and Game Development.',
+    viewAll: 'View all projects on GitHub',
     filters: {
       all: 'All Projects',
       featured: 'Featured',
@@ -121,13 +109,58 @@ export const en = {
   certifications: {
     titlePrefix: 'Professional',
     titleSuffix: 'Certifications',
-    subtitle: 'Continuous learning in cloud, architecture, databases, and data science.',
+    subtitle: 'Industry-recognized credentials in cloud, architecture, databases, and data science.',
+  },
+
+  // Coursework
+  coursework: {
+    titlePrefix: 'Advanced',
+    titleSuffix: 'Coursework',
+    subtitle: 'University-level courses completed with significant technical depth across enterprise systems, distributed computing, and applied ML.',
+    courses: [
+      {
+        id: 'arep',
+        name: 'Enterprise Architecture (AREP)',
+        topics: 'Digital transformation, distributed systems, Docker, microservices, AWS Lambda, security, RAG systems',
+        skills: 'Java, Python, Docker, AWS Lambda, Spring Boot, LangChain, Auth0, REST APIs',
+      },
+      {
+        id: 'arsw',
+        name: 'Software Architecture (ARSW)',
+        topics: 'Concurrency, REST APIs, OAuth 2.0, real-time WebSockets, Azure infrastructure as code',
+        skills: 'Java 21, Spring Boot, React, Terraform, Azure, WebSockets, STOMP, OAuth2',
+      },
+      {
+        id: 'poob',
+        name: 'Object-Oriented Programming (POOB)',
+        topics: 'OOP fundamentals, design patterns, GUI development with Swing, data structures, persistence',
+        skills: 'Java, Design Patterns, JUnit, Collections, File I/O, Swing',
+      },
+      {
+        id: 'cvds',
+        name: 'Software Development Life Cycle (CVDS)',
+        topics: 'GitFlow, SOLID principles, TDD, CI/CD, full-stack development, NoSQL databases',
+        skills: 'React, Spring Boot, MongoDB, Git, GitHub Actions, Azure, REST APIs',
+      },
+      {
+        id: 'reco',
+        name: 'Computer Networks (RECO)',
+        topics: 'OSI/TCP-IP architectures, routing, DNS, VLANs, system administration, network security',
+        skills: 'Network protocols, DNS, VLAN configuration, Linux, network security',
+      },
+      {
+        id: 'spti',
+        name: 'Security & Privacy in IT (SPTI)',
+        topics: 'OSINT, threat modeling, ethical hacking, cryptography, malware analysis, DevSecOps',
+        skills: 'Security testing, OWASP, threat modeling, STRIDE, DevSecOps automation',
+      },
+    ],
   },
 
   // CTA Section
   cta: {
     title: 'Ready to collaborate?',
-    subtitle: 'I\'m open to new opportunities and challenging projects. Download my CV or contact me directly.',
+    subtitle: 'Open to new opportunities, challenging projects, and technical discussions. Let\'s build something great.',
     downloadCV: 'Download CV',
     contact: 'Contact Me',
     copiedEmail: 'Email copied to clipboard!',
@@ -135,12 +168,12 @@ export const en = {
 
   // Tech Stack
   techstack: {
-    title: 'Technologies I master',
+    title: 'Technologies & Tools',
   },
 
   // Footer
   footer: {
-    description: 'Custom Software Engineer at Accenture. NASA Space Apps Global Finalist. Building scalable solutions.',
+    description: 'Custom Software Engineer at Accenture. NASA Space Apps Global Finalist. Building scalable, enterprise-grade solutions.',
     quickLinks: 'Quick Links',
     contact: 'Contact',
     professionalCV: 'Professional CV',
@@ -149,113 +182,6 @@ export const en = {
   },
 };
 
-export const es = {
-  // Navbar
-  nav: {
-    home: 'Inicio',
-    about: 'Sobre Mí',
-    experience: 'Experiencia',
-    projects: 'Proyectos',
-    certifications: 'Certificaciones',
-    contact: 'Contacto',
-    cv: 'CV',
-    viewCV: 'Ver CV',
-  },
-
-  // Hero
-  hero: {
-    badge: 'Finalista Global NASA Space Apps',
-    accentureBadge: 'Ingeniero de Software Personalizado en Accenture',
-    subtitle: 'Desarrollador Full-Stack y Estudiante de Ingeniería de Sistemas',
-    viewCV: 'Ver CV Profesional',
-    viewProjects: 'Ver Proyectos',
-  },
-
-  // About
-  about: {
-    titlePrefix: 'Sobre',
-    titleSuffix: 'Mí',
-    bio: 'Estudiante bilingüe de Ingeniería de Sistemas y Finalista Global del NASA Space Apps Challenge. Ingeniero de Software Personalizado en Accenture, transformando fundamentos técnicos sólidos en soluciones innovadoras y escalables.',
-    stats: [
-      { label: 'Repositorios Públicos', value: '67' },
-      { label: 'Seguidores GitHub', value: '300+' },
-      { label: 'Finalista Global', value: 'NASA' },
-      { label: 'Educación', value: '2027' },
-    ],
-    education: {
-      title: 'Ingeniería de Sistemas',
-      school: 'Escuela Colombiana de Ingeniería Julio Garavito',
-      graduation: '2027',
-    },
-    languages: {
-      title: 'Inglés',
-      level: 'C1 Avanzado',
-    },
-  },
-
-  // Experience
-  experience: {
-    titlePrefix: 'Trayectoria',
-    titleSuffix: 'Profesional',
-    current: 'Actual',
-    milestone: 'Hito',
-  },
-
-  // Skills
-  skills: {
-    items: [
-      { name: 'Desarrollo Full-Stack', description: 'Java, Spring Boot, React, TypeScript' },
-      { name: 'Machine Learning', description: 'CNN, TensorFlow, Ciencia de Datos' },
-      { name: 'Bases de Datos', description: 'PostgreSQL, MongoDB, Oracle' },
-      { name: 'DevOps & Seguridad', description: 'CI/CD, Docker, Ciberseguridad' },
-    ],
-  },
-
-  // Projects
-  projects: {
-    titlePrefix: 'Proyectos',
-    titleSuffix: 'Destacados',
-    subtitle: 'Una selección curada que abarca IA/ML, Arquitectura en la Nube, Seguridad, Sistemas Full-Stack y Desarrollo de Juegos.',
-    viewAll: 'Ver todos mis proyectos en GitHub',
-    filters: {
-      all: 'Todos los Proyectos',
-      featured: 'Destacados',
-      'ai-ml': 'IA & ML',
-      'cloud-architecture': 'Nube & Arquitectura',
-      security: 'Seguridad',
-      fullstack: 'Full-Stack',
-      game: 'Dev Juegos',
-    },
-  },
-
-  // Certifications
-  certifications: {
-    titlePrefix: 'Certificaciones',
-    titleSuffix: 'Profesionales',
-    subtitle: 'Aprendizaje continuo en nube, arquitectura, bases de datos y ciencia de datos.',
-  },
-
-  // CTA Section
-  cta: {
-    title: '¿Listo para colaborar?',
-    subtitle: 'Estoy abierto a nuevas oportunidades y proyectos desafiantes. Descarga mi CV o contáctame directamente.',
-    downloadCV: 'Descargar CV',
-    contact: 'Contactarme',
-    copiedEmail: '¡Email copiado al portapapeles!',
-  },
-
-  // Tech Stack
-  techstack: {
-    title: 'Tecnologías que domino',
-  },
-
-  // Footer
-  footer: {
-    description: 'Ingeniero de Software Personalizado en Accenture. Finalista Global NASA Space Apps. Construyendo soluciones escalables.',
-    quickLinks: 'Enlaces Rápidos',
-    contact: 'Contacto',
-    professionalCV: 'CV Profesional',
-    rights: 'Todos los derechos reservados.',
-    madeWith: 'Hecho con',
-  },
-};
+// English-only: provide 'es' as alias to 'en' for backwards compatibility
+// This way all isEnglish ternaries will show English content
+export const es = en;

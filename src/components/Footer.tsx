@@ -1,10 +1,9 @@
 import { Github, Linkedin, Mail, Heart } from 'lucide-react';
-import { useLanguage, en, es } from '../contexts/LanguageContext';
+import { en } from '../contexts/LanguageContext';
 import { useTheme } from '../contexts/ThemeContext';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
-  const { isEnglish } = useLanguage();
   const { isDark } = useTheme();
 
   return (
@@ -23,20 +22,20 @@ const Footer = () => {
               </span>
             </div>
             <p className={`text-xs sm:text-sm leading-relaxed ${isDark ? 'text-gray-500' : 'text-gray-600'}`}>
-              {isEnglish ? en.footer.description : es.footer.description}
+              {en.footer.description}
             </p>
           </div>
 
           {/* Quick Links */}
           <div>
             <h3 className={`font-semibold mb-3 sm:mb-4 text-sm sm:text-base ${isDark ? 'text-white' : 'text-gray-900'}`}>
-              {isEnglish ? en.footer.quickLinks : es.footer.quickLinks}
+              {en.footer.quickLinks}
             </h3>
             <div className="space-y-2">
               <a href="/" className={`block transition-colors text-xs sm:text-sm ${
                 isDark ? 'text-gray-400 hover:text-blue-400' : 'text-gray-600 hover:text-blue-600'
               }`}>
-                {isEnglish ? en.nav.home : es.nav.home}
+                {en.nav.home}
               </a>
               <button
                 type="button"
@@ -45,7 +44,7 @@ const Footer = () => {
                   isDark ? 'text-gray-400 hover:text-blue-400' : 'text-gray-600 hover:text-blue-600'
                 }`}
               >
-                {isEnglish ? en.nav.about : es.nav.about}
+                {en.nav.about}
               </button>
               <button
                 type="button"
@@ -54,7 +53,7 @@ const Footer = () => {
                   isDark ? 'text-gray-400 hover:text-blue-400' : 'text-gray-600 hover:text-blue-600'
                 }`}
               >
-                {isEnglish ? en.nav.projects : es.nav.projects}
+                {en.nav.projects}
               </button>
               <a
                 href="/CV - ANDERSSON D SANCHEZ M.pdf"
@@ -64,7 +63,7 @@ const Footer = () => {
                   isDark ? 'text-gray-400 hover:text-blue-400' : 'text-gray-600 hover:text-blue-600'
                 }`}
               >
-                {isEnglish ? en.footer.professionalCV : es.footer.professionalCV}
+                {en.footer.professionalCV}
               </a>
             </div>
           </div>
@@ -72,10 +71,10 @@ const Footer = () => {
           {/* Contact */}
           <div>
             <h3 className={`font-semibold mb-3 sm:mb-4 text-sm sm:text-base ${isDark ? 'text-white' : 'text-gray-900'}`}>
-              {isEnglish ? en.footer.contact : 'Contacto'}
+              {en.footer.contact}
             </h3>
             <div className="space-y-2 sm:space-y-3">
-              <a 
+              <a
                 href="mailto:anderssondavidsanchez@gmail.com"
                 className={`flex items-center gap-2 transition-colors text-xs sm:text-sm ${
                   isDark ? 'text-gray-400 hover:text-blue-400' : 'text-gray-600 hover:text-blue-600'
@@ -84,7 +83,7 @@ const Footer = () => {
                 <Mail className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" />
                 <span className="truncate">anderssondavidsanchez@gmail.com</span>
               </a>
-              <a 
+              <a
                 href="https://github.com/AnderssonProgramming"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -95,7 +94,7 @@ const Footer = () => {
                 <Github className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 GitHub
               </a>
-              <a 
+              <a
                 href="https://www.linkedin.com/in/anderssonsm"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -115,10 +114,10 @@ const Footer = () => {
           isDark ? 'border-gray-800' : 'border-gray-200'
         }`}>
           <p className={`text-xs sm:text-sm text-center md:text-left ${isDark ? 'text-gray-500' : 'text-gray-600'}`}>
-            © {currentYear} Andersson David Sánchez Méndez. {isEnglish ? en.footer.rights : 'Todos los derechos reservados.'}
+            © {currentYear} Andersson David Sánchez Méndez. {en.footer.rights}
           </p>
           <p className={`text-xs sm:text-sm flex items-center gap-1 ${isDark ? 'text-gray-500' : 'text-gray-600'}`}>
-            {isEnglish ? en.footer.madeWith : 'Hecho con'} <Heart className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-red-500 fill-current" /> {isEnglish ? 'and React' : 'y React'}
+            {en.footer.madeWith} <Heart className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-red-500 fill-current" /> and React
           </p>
         </div>
       </div>

@@ -4,7 +4,6 @@ import { motion } from 'framer-motion';
 import { Menu, X, Github, Linkedin } from 'lucide-react';
 import { useLanguage, en } from '../contexts/LanguageContext';
 import { useTheme } from '../contexts/ThemeContext';
-import LanguageSelector from './LanguageSelector';
 import ThemeToggle from './ThemeToggle';
 
 const Navbar = () => {
@@ -104,7 +103,6 @@ const Navbar = () => {
 
           {/* Social Links & Controls */}
           <div className="hidden md:flex items-center gap-3">
-            <LanguageSelector />
             <ThemeToggle />
             <a
               href="https://github.com/AnderssonProgramming"
@@ -140,7 +138,6 @@ const Navbar = () => {
 
           {/* Mobile Controls */}
           <div className="flex md:hidden items-center gap-2">
-            <LanguageSelector />
             <ThemeToggle />
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
