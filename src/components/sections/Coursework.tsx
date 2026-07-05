@@ -45,21 +45,21 @@ const Coursework = () => {
 
           {/* Courses Grid */}
           <motion.div
-            className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5"
             variants={staggerContainer}
           >
             {courses.map((course) => (
               <motion.div
                 key={course.id}
                 variants={fadeInUp}
-                className={`p-6 sm:p-8 border rounded-2xl transition-all duration-300 hover:scale-105 ${
+                className={`p-4 sm:p-5 border rounded-2xl transition-all duration-300 hover:scale-105 ${
                   isDark
                     ? 'bg-gray-900/50 border-gray-800 hover:border-blue-500/50'
                     : 'bg-white border-gray-200 hover:border-blue-400 shadow-sm hover:shadow-md'
                 }`}
               >
                 {/* Course Name */}
-                <h3 className={`text-lg sm:text-xl font-bold mb-3 ${isDark ? 'text-white' : 'text-gray-900'}`}>
+                <h3 className={`text-base sm:text-lg font-bold mb-2 sm:mb-3 ${isDark ? 'text-white' : 'text-gray-900'}`}>
                   {course.name}
                 </h3>
 

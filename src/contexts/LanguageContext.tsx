@@ -116,7 +116,7 @@ export const en = {
   coursework: {
     titlePrefix: 'Advanced',
     titleSuffix: 'Coursework',
-    subtitle: 'University-level courses completed with significant technical depth across enterprise systems, distributed computing, and applied ML.',
+    subtitle: 'University-level courses completed with significant technical depth across enterprise systems, distributed computing, databases, algorithms, and applied ML.',
     courses: [
       {
         id: 'arep',
@@ -153,6 +153,30 @@ export const en = {
         name: 'Security & Privacy in IT (SPTI)',
         topics: 'OSINT, threat modeling, ethical hacking, cryptography, malware analysis, DevSecOps',
         skills: 'Security testing, OWASP, threat modeling, STRIDE, DevSecOps automation',
+      },
+      {
+        id: 'mbda',
+        name: 'Models and Databases (MBDA)',
+        topics: 'Database modeling, relational design, SQL, XML, advanced queries, data normalization',
+        skills: 'Oracle SQL Developer, SQL, PL/SQL, relational modeling, database design',
+      },
+      {
+        id: 'cnyt',
+        name: 'Natural Sciences & Technology (CNYT)',
+        topics: 'Quantum computing, quantum systems, algorithms (Deutsch, Grover, Shor), mathematical foundations',
+        skills: 'Python, Jupyter, NumPy, Qiskit, IBM Quantum Composer, quantum algorithms',
+      },
+      {
+        id: 'ayed',
+        name: 'Algorithms & Data Structures (AYED)',
+        topics: 'Algorithm design, complexity analysis, data structures, problem-solving, ICPC-style challenges',
+        skills: 'Python, data structures, algorithm analysis, competitive programming',
+      },
+      {
+        id: 'acso',
+        name: 'Computer Architecture & OS (ACSO)',
+        topics: 'Digital logic, CPU architecture, operating systems, VM setup, process management, binary arithmetic',
+        skills: 'Assembly, Python, HDL, MARIE simulator, Shell scripting, OS fundamentals',
       },
     ],
   },
