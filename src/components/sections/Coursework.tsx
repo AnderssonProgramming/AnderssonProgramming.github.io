@@ -106,11 +106,19 @@ const Coursework = () => {
                 : 'bg-gradient-to-r from-blue-50 to-purple-50 border-blue-200'
             }`}
           >
+            {/* ECI Logo */}
+            <div className="flex items-center justify-center gap-3 mb-4">
+              <div className={`w-12 h-12 sm:w-14 sm:h-14 rounded-lg flex items-center justify-center font-bold text-white text-lg sm:text-xl ${
+                isDark ? 'bg-gradient-to-br from-blue-600 to-cyan-600' : 'bg-gradient-to-br from-blue-600 to-cyan-500'
+              }`}>
+                ECI
+              </div>
+            </div>
             <h4 className={`text-lg sm:text-xl font-bold mb-2 ${isDark ? 'text-white' : 'text-gray-900'}`}>
               Escuela Colombiana de Ingeniería Julio Garavito
             </h4>
             <p className={`text-sm ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
-              Systems Engineering (Graduating 2027) • Top-tier technical university in Colombia specializing in advanced engineering curriculum
+              Systems Engineering (Graduating 2027) • Top-tier technical university in Colombia specializing in advanced engineering curriculum and research
             </p>
           </motion.div>
         </motion.div>
