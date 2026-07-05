@@ -178,6 +178,18 @@ export const en = {
         topics: 'Digital logic, CPU architecture, operating systems, VM setup, process management, binary arithmetic',
         skills: 'Assembly, Python, HDL, MARIE simulator, Shell scripting, OS fundamentals',
       },
+      {
+        id: 'aypr',
+        name: 'Algorithms & Programming (AYPR)',
+        topics: 'Introduction to algorithms, programming fundamentals, problem-solving, file I/O, data exploration',
+        skills: 'Python, algorithm basics, data structures, menu-driven applications, statistics',
+      },
+      {
+        id: 'mlea_m',
+        name: 'Machine Learning (MLEA_M)',
+        topics: 'Supervised and unsupervised learning, ensemble methods, hyperparameter tuning, model evaluation',
+        skills: 'Python, Jupyter, Scikit-Learn, XGBoost, PyCaret, data science workflows',
+      },
     ],
   },
 
