@@ -13,9 +13,11 @@ const Footer = () => {
           {/* Brand */}
           <div className="sm:col-span-2 md:col-span-1">
             <div className="flex items-center gap-2 mb-3 sm:mb-4">
-              <div className="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg sm:rounded-xl flex items-center justify-center font-bold text-white text-sm sm:text-base">
-                AS
-              </div>
+              <img
+                src="/profile-logo.jfif"
+                alt="Andersson Logo"
+                className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl object-cover border-2 border-blue-500"
+              />
               <span className="font-bold text-lg sm:text-xl">
                 <span className={isDark ? 'text-white' : 'text-gray-900'}>Andersson</span>
                 <span className="text-blue-400">.dev</span>
