@@ -44,22 +44,22 @@ const Hero = () => {
 
           {/* Secondary Badge - Accenture */}
           <motion.div
-            className={`inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full mb-6 sm:mb-8 ml-2 ${
+            className={`inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full mb-6 sm:mb-8 ml-2 ${
               isDark
-                ? 'bg-gradient-to-r from-purple-900/30 to-blue-900/30 border border-purple-500/30'
-                : 'bg-gradient-to-r from-purple-50 to-blue-50 border border-purple-300'
+                ? 'bg-gray-800/50 border border-gray-700'
+                : 'bg-white border border-gray-200 shadow-sm'
             }`}
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.3 }}
           >
-            {/* Accenture "A" Logo */}
-            <div className={`w-4 h-4 sm:w-5 sm:h-5 rounded flex items-center justify-center font-bold text-xs sm:text-sm ${
-              isDark ? 'bg-purple-600 text-white' : 'bg-purple-600 text-white'
-            }`}>
-              A
-            </div>
-            <span className={`text-xs sm:text-sm font-medium ${isDark ? 'text-purple-400' : 'text-purple-700'}`}>
+            {/* Accenture Logo */}
+            <img
+              src="https://media.licdn.com/dms/image/v2/D4D0BAQEPzzIQRIaKqg/company-logo_200_200/B4DZfGFcexGYAU-/0/1751375006033/accenture_colombia_logo?e=2147483647&v=beta&t=f1M_RXCKmhdzytEeR1e_kmAcga98-ulmXHOw9Bn5V8A"
+              alt="Accenture"
+              className="w-5 h-5 sm:w-6 sm:h-6 object-contain"
+            />
+            <span className={`text-xs sm:text-sm font-medium ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
               Accenture
             </span>
           </motion.div>

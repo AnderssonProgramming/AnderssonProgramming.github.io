@@ -102,17 +102,17 @@ const Coursework = () => {
             variants={fadeInUp}
             className={`mt-12 sm:mt-16 p-6 sm:p-8 border rounded-2xl text-center ${
               isDark
-                ? 'bg-gradient-to-r from-blue-900/20 to-purple-900/20 border-blue-500/30'
-                : 'bg-gradient-to-r from-blue-50 to-purple-50 border-blue-200'
+                ? 'bg-gray-900/50 border-gray-800'
+                : 'bg-white border-gray-200 shadow-sm'
             }`}
           >
             {/* ECI Logo */}
             <div className="flex items-center justify-center gap-3 mb-4">
-              <div className={`w-12 h-12 sm:w-14 sm:h-14 rounded-lg flex items-center justify-center font-bold text-white text-lg sm:text-xl ${
-                isDark ? 'bg-gradient-to-br from-blue-600 to-cyan-600' : 'bg-gradient-to-br from-blue-600 to-cyan-500'
-              }`}>
-                ECI
-              </div>
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZaGQkxh_cU7jGPQa42QYi18qhqetK-_TaooDNFXMA5cikGaD3kx7QVQ6T&s=10"
+                alt="Escuela Colombiana de Ingeniería"
+                className="w-12 h-12 sm:w-14 sm:h-14 object-contain"
+              />
             </div>
             <h4 className={`text-lg sm:text-xl font-bold mb-2 ${isDark ? 'text-white' : 'text-gray-900'}`}>
               Escuela Colombiana de Ingeniería Julio Garavito

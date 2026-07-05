@@ -72,14 +72,16 @@ const About = () => {
               whileInView={{ opacity: 1, scale: 1 }}
               className={`inline-flex items-center gap-2 px-4 py-2 rounded-full ${
                 isDark
-                  ? 'bg-purple-500/10 border border-purple-500/30'
-                  : 'bg-purple-100 border border-purple-300'
+                  ? 'bg-gray-800/50 border border-gray-700'
+                  : 'bg-white border border-gray-200 shadow-sm'
               }`}
             >
-              <div className="w-5 h-5 rounded flex items-center justify-center font-bold text-xs text-white bg-gradient-to-br from-purple-600 to-blue-600">
-                A
-              </div>
-              <span className={`text-xs sm:text-sm font-semibold ${isDark ? 'text-purple-400' : 'text-purple-700'}`}>
+              <img
+                src="https://media.licdn.com/dms/image/v2/D4D0BAQEPzzIQRIaKqg/company-logo_200_200/B4DZfGFcexGYAU-/0/1751375006033/accenture_colombia_logo?e=2147483647&v=beta&t=f1M_RXCKmhdzytEeR1e_kmAcga98-ulmXHOw9Bn5V8A"
+                alt="Accenture"
+                className="w-5 h-5 sm:w-6 sm:h-6 object-contain"
+              />
+              <span className={`text-xs sm:text-sm font-semibold ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
                 Currently at Accenture
               </span>
             </motion.div>
