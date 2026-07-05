@@ -3,6 +3,7 @@ import Footer from '../components/Footer';
 import Hero from '../components/sections/Hero';
 import About from '../components/sections/About';
 import Experience from '../components/sections/Experience';
+import Coursework from '../components/sections/Coursework';
 import TechStack from '../components/TechStack';
 import Projects from '../components/sections/Projects';
 import Certifications from '../components/sections/Certifications';
@@ -20,6 +21,7 @@ const Home = () => {
       <Hero />
       <About />
       <Experience />
+      <Coursework />
       <TechStack />
       <Projects />
       <Certifications />

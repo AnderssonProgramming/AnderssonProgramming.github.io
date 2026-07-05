@@ -48,6 +48,15 @@ const Footer = () => {
               </button>
               <button
                 type="button"
+                onClick={() => document.getElementById('coursework')?.scrollIntoView({ behavior: 'smooth' })}
+                className={`block transition-colors text-xs sm:text-sm ${
+                  isDark ? 'text-gray-400 hover:text-blue-400' : 'text-gray-600 hover:text-blue-600'
+                }`}
+              >
+                {en.nav.coursework}
+              </button>
+              <button
+                type="button"
                 onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
                 className={`block transition-colors text-xs sm:text-sm ${
                   isDark ? 'text-gray-400 hover:text-blue-400' : 'text-gray-600 hover:text-blue-600'
