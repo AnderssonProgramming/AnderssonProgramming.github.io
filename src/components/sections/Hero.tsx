@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Github, Linkedin, Mail, Download, ExternalLink, Rocket, ChevronDown } from 'lucide-react';
+import { Github, Linkedin, Mail, Download, ExternalLink, ChevronDown } from 'lucide-react';
 import { useLanguage, en, es } from '../../contexts/LanguageContext';
 import { useTheme } from '../../contexts/ThemeContext';
 
@@ -36,7 +36,11 @@ const Hero = () => {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.2 }}
           >
-            <Rocket className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${isDark ? 'text-blue-400' : 'text-blue-600'}`} />
+            <img
+              src="/eci-centauri-logo.png"
+              alt="ECI-Centauri NASA Space Apps"
+              className="w-4 h-4 sm:w-5 sm:h-5 object-contain"
+            />
             <span className={`text-xs sm:text-sm font-medium ${isDark ? 'text-blue-400' : 'text-blue-700'}`}>
               {t.hero.badge}
             </span>
