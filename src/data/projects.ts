@@ -37,6 +37,22 @@ export const projects: Project[] = [
     ghStars: 3
   },
   {
+    id: 'secure-application-design',
+    category: 'featured',
+    title: 'Secure Application Design',
+    description: {
+      en: 'Secure full-stack application for the Enterprise Architecture (AREP) course. Split-server architecture across two isolated AWS EC2 instances, end-to-end HTTPS via Let\'s Encrypt, secure asynchronous communication between Apache and Spring Boot, and BCrypt-based authentication.',
+      es: 'Aplicación full-stack segura para el curso de Arquitectura Empresarial (AREP). Arquitectura de servidores divididos en dos instancias aisladas de AWS EC2, HTTPS de extremo a extremo con Let\'s Encrypt, comunicación asíncrona segura entre Apache y Spring Boot, y autenticación basada en BCrypt.'
+    },
+    tags: ['Java 17', 'Spring Boot', 'Apache HTTPD', 'AWS EC2', 'HTTPS/TLS', "Let's Encrypt", 'BCrypt', 'Secure by Design'],
+    links: [
+      { name: 'Repository', url: 'https://github.com/AnderssonProgramming/secure-application-design' }
+    ],
+    image: '🛡️',
+    featured: true,
+    ghStars: 0
+  },
+  {
     id: 'exoplanet-ml',
     category: 'ai-ml',
     title: 'Exoplanet ML Classifier',

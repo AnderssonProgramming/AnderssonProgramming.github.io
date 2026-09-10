@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { Github } from 'lucide-react';
 import { en } from '../../contexts/LanguageContext';
 import { useTheme } from '../../contexts/ThemeContext';
 
@@ -74,7 +75,7 @@ const Coursework = () => {
                 </div>
 
                 {/* Skills */}
-                <div>
+                <div className="mb-4">
                   <p className={`text-xs sm:text-sm font-semibold mb-2 ${isDark ? 'text-purple-400' : 'text-purple-600'}`}>
                     Skills:
                   </p>
@@ -93,6 +94,23 @@ const Coursework = () => {
                     ))}
                   </div>
                 </div>
+
+                {/* Repository Link */}
+                {course.repo && (
+                  <a
+                    href={course.repo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg text-[10px] sm:text-xs font-medium transition-all duration-300 ${
+                      isDark
+                        ? 'bg-gray-800 hover:bg-blue-600 text-gray-300 hover:text-white'
+                        : 'bg-gray-100 hover:bg-blue-600 text-gray-700 hover:text-white border border-gray-200 hover:border-blue-600'
+                    }`}
+                  >
+                    <Github className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                    Repository
+                  </a>
+                )}
               </motion.div>
             ))}
           </motion.div>

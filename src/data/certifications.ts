@@ -28,10 +28,30 @@ export const certifications: Certification[] = [
     icon: '🏗️'
   },
   {
+    id: 'aws-foundations-bundle',
+    title: {
+      en: 'Cloud Foundations, Generative AI Foundations, Machine Learning Foundations (3 courses)',
+      es: 'Cloud Foundations, Generative AI Foundations, Machine Learning Foundations (3 cursos)'
+    },
+    issuer: 'AWS Academy',
+    date: 'Jul 2026',
+    icon: '🌩️'
+  },
+  {
+    id: 'microsoft-genai-abc',
+    title: {
+      en: 'AI Generation: The ABC of Generative AI',
+      es: 'Generación de IA: El ABC de la IA Generativa'
+    },
+    issuer: 'Microsoft',
+    date: 'Jul 2025',
+    icon: '🧠'
+  },
+  {
     id: 'edx-databases',
     title: {
-      en: 'Databases (4 courses)',
-      es: 'Bases de Datos (4 cursos)'
+      en: 'Modeling and Theory, Relational Databases and SQL, Advanced Topics in SQL, Semistructured Data (4 courses)',
+      es: 'Modelado y Teoría, Bases de Datos Relacionales y SQL, Temas Avanzados en SQL, Datos Semiestructurados (4 cursos)'
     },
     issuer: 'edX',
     date: 'Jul 2024',
