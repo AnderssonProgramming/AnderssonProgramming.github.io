@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Download, Mail, Check } from 'lucide-react';
-import { useLanguage, en, es } from '../../contexts/LanguageContext';
+import { useLanguage, en, es, getCvPath } from '../../contexts/LanguageContext';
 import { useTheme } from '../../contexts/ThemeContext';
 
 const CTA = () => {
@@ -36,7 +36,7 @@ const CTA = () => {
 
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center px-4">
             <a
-              href="/CV - ANDERSSON D SANCHEZ M.pdf"
+              href={getCvPath(isEnglish)}
               target="_blank"
               rel="noopener noreferrer"
               className={`flex items-center justify-center gap-2 px-6 sm:px-8 py-3 sm:py-4 rounded-xl font-semibold text-sm sm:text-base transition-all duration-300 ${

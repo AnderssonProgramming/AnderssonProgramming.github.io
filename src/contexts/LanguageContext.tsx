@@ -24,6 +24,11 @@ export const useLanguage = () => {
   return context;
 };
 
+export const getCvPath = (isEnglish: boolean) =>
+  isEnglish
+    ? '/CV - ANDERSSON D SANCHEZ M - EN.pdf'
+    : '/CV - ANDERSSON D SANCHEZ M - ES.pdf';
+
 // English translations only
 export const en = {
   // Navbar

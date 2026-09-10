@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { Github, Linkedin, Mail, Download, ExternalLink, ChevronDown } from 'lucide-react';
-import { useLanguage, en, es } from '../../contexts/LanguageContext';
+import { useLanguage, en, es, getCvPath } from '../../contexts/LanguageContext';
 import { useTheme } from '../../contexts/ThemeContext';
 
 const Hero = () => {
@@ -107,7 +107,7 @@ const Hero = () => {
             transition={{ delay: 0.7 }}
           >
             <a
-              href="/CV - ANDERSSON D SANCHEZ M.pdf"
+              href={getCvPath(isEnglish)}
               target="_blank"
               rel="noopener noreferrer"
               className="group flex items-center justify-center gap-2 w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 text-white rounded-xl font-semibold text-sm sm:text-base transition-all duration-300 transform hover:scale-105 glow"

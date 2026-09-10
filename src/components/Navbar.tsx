@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Menu, X, Github, Linkedin } from 'lucide-react';
-import { useLanguage, en } from '../contexts/LanguageContext';
+import { useLanguage, en, getCvPath } from '../contexts/LanguageContext';
 import { useTheme } from '../contexts/ThemeContext';
 import ThemeToggle from './ThemeToggle';
 
@@ -28,7 +28,7 @@ const Navbar = () => {
     { name: isEnglish ? en.nav.coursework : 'Coursework', href: 'coursework', isScroll: true, isExternal: false },
     { name: isEnglish ? en.nav.projects : 'Proyectos', href: 'projects', isScroll: true, isExternal: false },
     { name: isEnglish ? en.nav.certifications : 'Certificaciones', href: 'certifications', isScroll: true, isExternal: false },
-    { name: 'CV', href: '/CV - ANDERSSON D SANCHEZ M.pdf', isScroll: false, isExternal: true },
+    { name: 'CV', href: getCvPath(isEnglish), isScroll: false, isExternal: true },
   ];
 
   const handleNavClick = (href: string) => {
@@ -130,7 +130,7 @@ const Navbar = () => {
               <Linkedin className="w-5 h-5" />
             </a>
             <a
-              href="/CV - ANDERSSON D SANCHEZ M.pdf"
+              href={getCvPath(isEnglish)}
               target="_blank"
               rel="noopener noreferrer"
               className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium transition-colors"

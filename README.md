@@ -112,7 +112,8 @@ This is my **enterprise-grade professional portfolio** — a modern, high-perfor
 ├── 📂 public/
 │   ├── 🖼️ profile-logo.jfif          # Profile photo
 │   ├── 🖼️ eci-centauri-logo.png      # NASA Space Apps badge
-│   └── 📄 CV - ANDERSSON D SANCHEZ M.pdf
+│   ├── 📄 CV - ANDERSSON D SANCHEZ M - EN.pdf
+│   └── 📄 CV - ANDERSSON D SANCHEZ M - ES.pdf
 ├── 📂 src/
 │   ├── 📂 components/
 │   │   ├── 📄 Navbar.tsx             # Navigation with smooth scroll

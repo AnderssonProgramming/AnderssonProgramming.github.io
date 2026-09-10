@@ -1,10 +1,11 @@
 import { Github, Linkedin, Mail, Heart } from 'lucide-react';
-import { en } from '../contexts/LanguageContext';
+import { en, useLanguage, getCvPath } from '../contexts/LanguageContext';
 import { useTheme } from '../contexts/ThemeContext';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
   const { isDark } = useTheme();
+  const { isEnglish } = useLanguage();
 
   return (
     <footer className={`border-t ${isDark ? 'bg-[#050508] border-gray-800' : 'bg-white border-gray-200'}`}>
@@ -67,7 +68,7 @@ const Footer = () => {
                 {en.nav.projects}
               </button>
               <a
-                href="/CV - ANDERSSON D SANCHEZ M.pdf"
+                href={getCvPath(isEnglish)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`block transition-colors text-xs sm:text-sm ${
