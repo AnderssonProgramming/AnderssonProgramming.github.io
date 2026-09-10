@@ -8,26 +8,6 @@ export interface Certification {
 
 export const certifications: Certification[] = [
   {
-    id: 'google-cloud',
-    title: {
-      en: 'Google Cloud Computing Foundations',
-      es: 'Fundamentos de Google Cloud Computing'
-    },
-    issuer: 'Google Cloud',
-    date: 'Jul 2025',
-    icon: '☁️'
-  },
-  {
-    id: 'aws-architecting',
-    title: {
-      en: 'AWS Academy Cloud Architecting',
-      es: 'Arquitectura en la Nube de AWS Academy'
-    },
-    issuer: 'AWS Academy',
-    date: 'May 2025',
-    icon: '🏗️'
-  },
-  {
     id: 'aws-foundations-bundle',
     title: {
       en: 'Cloud Foundations, Generative AI Foundations, Machine Learning Foundations (3 courses)',
@@ -38,6 +18,16 @@ export const certifications: Certification[] = [
     icon: '🌩️'
   },
   {
+    id: 'google-cloud',
+    title: {
+      en: 'Google Cloud Computing Foundations',
+      es: 'Fundamentos de Google Cloud Computing'
+    },
+    issuer: 'Google Cloud',
+    date: 'Jul 2025',
+    icon: '☁️'
+  },
+  {
     id: 'microsoft-genai-abc',
     title: {
       en: 'AI Generation: The ABC of Generative AI',
@@ -46,6 +36,16 @@ export const certifications: Certification[] = [
     issuer: 'Microsoft',
     date: 'Jul 2025',
     icon: '🧠'
+  },
+  {
+    id: 'aws-architecting',
+    title: {
+      en: 'AWS Academy Cloud Architecting',
+      es: 'Arquitectura en la Nube de AWS Academy'
+    },
+    issuer: 'AWS Academy',
+    date: 'May 2025',
+    icon: '🏗️'
   },
   {
     id: 'edx-databases',

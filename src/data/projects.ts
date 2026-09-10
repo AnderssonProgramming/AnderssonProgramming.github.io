@@ -38,7 +38,7 @@ export const projects: Project[] = [
   },
   {
     id: 'secure-application-design',
-    category: 'featured',
+    category: 'security',
     title: 'Secure Application Design',
     description: {
       en: 'Secure full-stack application for the Enterprise Architecture (AREP) course. Split-server architecture across two isolated AWS EC2 instances, end-to-end HTTPS via Let\'s Encrypt, secure asynchronous communication between Apache and Spring Boot, and BCrypt-based authentication.',
@@ -49,7 +49,7 @@ export const projects: Project[] = [
       { name: 'Repository', url: 'https://github.com/AnderssonProgramming/secure-application-design' }
     ],
     image: '🛡️',
-    featured: true,
+    featured: false,
     ghStars: 0
   },
   {
