@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Code2, Cpu, Database, Shield, Award, BookOpen } from 'lucide-react';
+import { ClipboardCheck, Code2, Cpu, Database, Shield, Award, BookOpen } from 'lucide-react';
 import { useLanguage, en, es } from '../../contexts/LanguageContext';
 import { useTheme } from '../../contexts/ThemeContext';
 
@@ -23,10 +23,11 @@ const About = () => {
   };
 
   const skills = [
-    { icon: <Code2 className="w-8 h-8" />, name: t.skills.items[0].name, description: t.skills.items[0].description },
-    { icon: <Cpu className="w-8 h-8" />, name: t.skills.items[1].name, description: t.skills.items[1].description },
-    { icon: <Database className="w-8 h-8" />, name: t.skills.items[2].name, description: t.skills.items[2].description },
-    { icon: <Shield className="w-8 h-8" />, name: t.skills.items[3].name, description: t.skills.items[3].description }
+    { icon: <ClipboardCheck className="w-8 h-8" />, name: t.skills.items[0].name, description: t.skills.items[0].description },
+    { icon: <Code2 className="w-8 h-8" />, name: t.skills.items[1].name, description: t.skills.items[1].description },
+    { icon: <Cpu className="w-8 h-8" />, name: t.skills.items[2].name, description: t.skills.items[2].description },
+    { icon: <Database className="w-8 h-8" />, name: t.skills.items[3].name, description: t.skills.items[3].description },
+    { icon: <Shield className="w-8 h-8" />, name: t.skills.items[4].name, description: t.skills.items[4].description }
   ];
 
   const StatCard = ({ label, value }: { label: string; value: string }) => (
@@ -82,7 +83,7 @@ const About = () => {
                 className="w-5 h-5 sm:w-6 sm:h-6 object-contain"
               />
               <span className={`text-xs sm:text-sm font-semibold ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
-                Currently at Accenture
+                QA Support at Accenture
               </span>
             </motion.div>
           </motion.div>
@@ -99,7 +100,7 @@ const About = () => {
 
           {/* Skills Grid */}
           <motion.div
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-12 sm:mb-16"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-6 mb-12 sm:mb-16"
             variants={staggerContainer}
           >
             {skills.map((skill, index) => (

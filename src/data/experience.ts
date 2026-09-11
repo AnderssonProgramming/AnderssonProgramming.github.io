@@ -14,14 +14,14 @@ export interface ExperienceEntry {
 export const experience: ExperienceEntry[] = [
   {
     id: 'accenture',
-    title: { en: 'Custom Software Engineer', es: 'Ingeniero de Software Personalizado' },
+    title: { en: 'Custom Software Engineer — QA Support', es: 'Ingeniero de Software Personalizado — Soporte QA' },
     company: 'Accenture',
-    position: { en: 'Custom Software Engineering', es: 'Ingeniería de Software Personalizado' },
+    position: { en: 'Quality Assurance & Test Automation', es: 'Aseguramiento de Calidad y Automatización de Pruebas' },
     startDate: 'Jul 2026',
     endDate: null,
     description: {
-      en: 'Developing scalable software solutions at a leading global consulting firm, applying full-stack expertise and enterprise architecture principles.',
-      es: 'Desarrollando soluciones de software escalables en una firma de consultoría global líder, aplicando experiencia full-stack y principios de arquitectura empresarial.'
+      en: 'Providing QA support at a leading global consulting firm: test planning, functional and regression testing, defect triage, and test automation, applying enterprise architecture and full-stack expertise to strengthen software quality across the delivery lifecycle.',
+      es: 'Brindando soporte de QA en una firma de consultoría global líder: planeación de pruebas, testing funcional y de regresión, triage de defectos y automatización de pruebas, aplicando experiencia en arquitectura empresarial y full-stack para fortalecer la calidad del software en todo el ciclo de entrega.'
     },
     isCurrent: true,
     icon: '🚀'

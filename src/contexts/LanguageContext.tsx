@@ -47,8 +47,8 @@ export const en = {
   // Hero
   hero: {
     badge: 'NASA Space Apps Global Finalist',
-    accentureBadge: 'Custom Software Engineer at Accenture',
-    subtitle: 'Full-Stack Developer & Systems Engineering Student',
+    accentureBadge: 'Custom Software Engineer — QA Support at Accenture',
+    subtitle: 'QA Support Engineer & Full-Stack Developer',
     viewCV: 'View Professional CV',
     viewProjects: 'View Projects',
   },
@@ -57,7 +57,7 @@ export const en = {
   about: {
     titlePrefix: 'About',
     titleSuffix: 'Me',
-    bio: 'Custom Software Engineer at Accenture with deep expertise in enterprise architecture, cloud-native systems, and AI/ML. NASA Space Apps Global Finalist. 300+ GitHub followers, 67+ public repositories spanning full-stack development, distributed systems, machine learning, and DevSecOps.',
+    bio: 'Custom Software Engineer — QA Support at Accenture, with deep expertise in quality engineering, test automation, enterprise architecture, cloud-native systems, and AI/ML. NASA Space Apps Global Finalist. 300+ GitHub followers, 67+ public repositories spanning full-stack development, distributed systems, machine learning, and DevSecOps.',
     stats: [
       { label: 'Public Repos', value: '67' },
       { label: 'GitHub Followers', value: '300+' },
@@ -86,6 +86,7 @@ export const en = {
   // Skills
   skills: {
     items: [
+      { name: 'QA & Test Automation', description: 'Selenium, Playwright, JUnit 5, Postman, JMeter, defect triage' },
       { name: 'Full-Stack Development', description: 'Java, Spring Boot, React, TypeScript, Next.js' },
       { name: 'Cloud & DevOps', description: 'AWS, Azure, Docker, Kubernetes, Terraform, CI/CD' },
       { name: 'Databases & ML', description: 'PostgreSQL, MongoDB, TensorFlow, XGBoost, RAG systems' },
@@ -226,7 +227,7 @@ export const en = {
 
   // Footer
   footer: {
-    description: 'Custom Software Engineer at Accenture. NASA Space Apps Global Finalist. Building scalable, enterprise-grade solutions.',
+    description: 'Custom Software Engineer — QA Support at Accenture. NASA Space Apps Global Finalist. Building quality-driven, enterprise-grade solutions.',
     quickLinks: 'Quick Links',
     contact: 'Contact',
     professionalCV: 'Professional CV',

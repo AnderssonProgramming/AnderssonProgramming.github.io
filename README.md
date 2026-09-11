@@ -2,7 +2,7 @@
 
 # 🚀 Andersson David Sánchez Méndez
 
-### Custom Software Engineer at Accenture | NASA Space Apps Global Finalist
+### Custom Software Engineer — QA Support at Accenture | NASA Space Apps Global Finalist
 
 [![Portfolio](https://img.shields.io/badge/🌐_Portfolio-Live-blue?style=for-the-badge)](https://anderssonprogramming.github.io)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-anderssonsm-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/anderssonsm)
@@ -10,7 +10,7 @@
 
 <br/>
 
-<a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3000&pause=1000&color=3B82F6&center=true&vCenter=true&random=false&width=700&lines=Custom+Software+Engineer+at+Accenture;NASA+Space+Apps+Global+Finalist;Full-Stack+Developer+%26+Systems+Engineering+Student;Enterprise+Architecture+%26+Cloud+Native+Systems" alt="Typing SVG" /></a>
+<a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3000&pause=1000&color=3B82F6&center=true&vCenter=true&random=false&width=700&lines=Custom+Software+Engineer+%E2%80%94+QA+Support+at+Accenture;NASA+Space+Apps+Global+Finalist;Quality+Engineering+%26+Test+Automation;Full-Stack+Developer+%26+Systems+Engineering+Student;Enterprise+Architecture+%26+Cloud+Native+Systems" alt="Typing SVG" /></a>
 
 <br/>
 
@@ -20,6 +20,9 @@
 ![AWS](https://img.shields.io/badge/AWS-FF9900?style=flat-square&logo=amazon-aws&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=spring-boot&logoColor=white)
 ![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white)
+![Selenium](https://img.shields.io/badge/Selenium-43B02A?style=flat-square&logo=selenium&logoColor=white)
+![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=flat-square&logo=playwright&logoColor=white)
+![JUnit 5](https://img.shields.io/badge/JUnit_5-25A162?style=flat-square&logo=junit5&logoColor=white)
 
 </div>
 
@@ -27,7 +30,7 @@
 
 ## ✨ About This Portfolio
 
-This is my **enterprise-grade professional portfolio** — a modern, high-performance single-page application showcasing expertise in **full-stack development, cloud architecture, enterprise systems, and AI/ML**. Built with React 19, TypeScript, Tailwind CSS v4, and Framer Motion, designed to reflect professional standards from industry leaders like Accenture, Apple, and AWS.
+This is my **enterprise-grade professional portfolio** — a modern, high-performance single-page application showcasing expertise in **quality engineering, full-stack development, cloud architecture, enterprise systems, and AI/ML**. Built with React 19, TypeScript, Tailwind CSS v4, and Framer Motion, designed to reflect professional standards from industry leaders like Accenture, Apple, and AWS.
 
 **67+ public repositories | 300+ GitHub followers | NASA Space Apps Global Finalist**
 
@@ -39,11 +42,11 @@ This is my **enterprise-grade professional portfolio** — a modern, high-perfor
 |:---:|:---|
 | 🎨 **Enterprise Design** | Premium visual aesthetics inspired by top-tier tech companies |
 | 📱 **Fully Responsive** | Pixel-perfect on all devices with mobile-first approach |
-| ⚡ **High Performance** | Optimized with Vite, ~130KB gzip JS bundle |
+| ⚡ **High Performance** | Optimized with Vite, ~127 KB gzip JS bundle |
 | 🎬 **Animated** | Smooth Framer Motion animations with accessibility (prefers-reduced-motion) |
 | 🌙 **Dark/Light Theme** | Persistent theme with localStorage, respects system preference |
-| 📊 **Advanced Sections** | Hero, About, Experience, Projects, Coursework, Certifications, Tech Stack, GitHub Stats |
-| 📄 **Professional CV** | Downloadable PDF with print-ready formatting |
+| 📊 **8 Sections** | Hero → About → Experience → Coursework → Tech Stack → Projects → Certifications → CTA |
+| 📄 **Professional CV** | Downloadable PDF in English and Spanish, print-ready formatting |
 
 </div>
 
@@ -51,19 +54,91 @@ This is my **enterprise-grade professional portfolio** — a modern, high-perfor
 
 ## 👨‍💼 Professional Profile
 
-**Role:** Custom Software Engineer at Accenture (2026–Present)  
+**Role:** Custom Software Engineer — **QA Support** at Accenture (Jul 2026–Present)  
 **Education:** Systems Engineering, Escuela Colombiana de Ingeniería Julio Garavito (Graduating 2027)  
-**Expertise:** Enterprise Architecture, Cloud-Native Systems, Full-Stack Development, AI/ML, DevSecOps  
+**Languages:** Spanish (native), English C1 Advanced (Bilingual)  
+**Expertise:** Quality Engineering & Test Automation, Enterprise Architecture, Cloud-Native Systems, Full-Stack Development, AI/ML, DevSecOps  
 **Achievements:** NASA Space Apps Challenge 2025 Global Finalist, 67 public repositories, 300+ GitHub followers
 
-### Core Competencies
+### 🧭 Professional Journey
 
-- **Cloud & Infrastructure:** AWS (Lambda, DynamoDB, EC2, ECS), Azure (App Service, Infrastructure as Code), Kubernetes, Terraform, Docker
-- **Enterprise Development:** Spring Boot, Java 21, Microservices, Event-Driven Architecture, OAuth2, WebSockets
-- **Frontend:** React 19, Next.js, TypeScript, Tailwind CSS, Framer Motion, D3.js
-- **AI/ML:** TensorFlow, Scikit-Learn, XGBoost, RAG Systems (LangChain, Pinecone, Groq), Claude API
-- **Data & DevOps:** PostgreSQL, MongoDB, Apache Kafka, Docker, GitHub Actions, Prometheus/Grafana, DevSecOps
-- **Security:** OWASP, Threat Modeling, STRIDE, Ethical Hacking, Auth0, WebSocket Security
+| Period | Role | Organization |
+|--------|------|--------------|
+| **Jul 2026 – Present** | 🚀 Custom Software Engineer — QA Support | Accenture |
+| **Feb 2026 – Present** | 📚 Academic Monitor — Software Engineering Fundamentals | Escuela Colombiana de Ingeniería Julio Garavito |
+| **Jan 2025 – Present** | 🏛️ University Committee Member | ACOFI (Asociación Colombiana de Facultades de Ingeniería) |
+| **Oct 2025** | 🌍 NASA Space Apps Challenge 2025 — **Global Finalist** (AI/ML Engineer, Team Lead) | NASA |
+| **Aug 2025 – Dec 2025** | ☕ Academic Monitor — Object-Oriented Programming | Escuela Colombiana de Ingeniería Julio Garavito |
+| **Feb 2025 – Jun 2025** | 🗄️ Academic Monitor — Data Models and Databases | Escuela Colombiana de Ingeniería Julio Garavito |
+
+---
+
+## 🎯 Core Competencies
+
+### 🧪 Quality Engineering & QA Support
+
+- **Test Strategy & Design:** Test planning, test case design (boundary value analysis, equivalence partitioning, decision tables), risk-based testing, requirement traceability matrices, acceptance criteria validation
+- **Test Automation:** UI automation (Selenium WebDriver, Playwright, Cypress), API automation (REST Assured, Postman/Newman), unit & integration testing (JUnit 5, TestNG, Mockito, Pytest), BDD with Cucumber/Gherkin, Page Object Model design
+- **Functional & Non-Functional Testing:** Regression, smoke, sanity, exploratory, system integration testing (SIT), user acceptance testing (UAT) support, cross-browser and responsive testing, accessibility checks (WCAG 2.1)
+- **Performance & Load Testing:** JMeter, k6, baseline/stress/soak scenarios, response-time and throughput analysis
+- **Security Testing:** OWASP Top 10 validation, OWASP ZAP scanning, SAST/DAST inside pipelines, threat modeling (STRIDE)
+- **Defect Management:** Defect lifecycle, triage with severity/priority classification, root-cause analysis, reproducible bug reporting with evidence, Jira / Xray / Azure DevOps workflows
+- **Continuous Quality:** Test execution in CI/CD (GitHub Actions, Jenkins, Azure Pipelines), quality gates, code coverage (JaCoCo), static analysis (SonarQube), reporting (Allure, Surefire)
+- **Process & Collaboration:** Agile/SCRUM ceremonies, shift-left quality, definition of done, QA support across release cycles, production incident triage, test documentation and evidence management
+
+### ☁️ Cloud & Infrastructure
+
+- **AWS:** Lambda, DynamoDB, EC2, ECS, EKS, API Gateway — serverless functions, container orchestration, and infrastructure automation
+- **Azure:** App Service, Azure DevOps, Infrastructure as Code — CI/CD pipelines and cloud-native deployments
+- **Google Cloud:** Core services and cloud architecture patterns (Cloud Computing Foundations)
+- **Containers & Orchestration:** Docker, Kubernetes — containerization, service orchestration, and scaling
+- **Infrastructure as Code:** Terraform — automated provisioning and reproducible environments
+- **Architecture Patterns:** Event-driven systems, serverless evolution (monolith → Lambda), split-server deployments
+
+### 🏗️ Enterprise Development
+
+- **Backend Frameworks:** Spring Boot 3, Java 21, NestJS, FastAPI — REST API design, dependency injection, layered architecture
+- **Microservices & Events:** Event-driven architecture with Apache Kafka, service decomposition, API Gateway routing
+- **Security & Auth:** OAuth2, JWT, Auth0, BCrypt — authentication flows, authorization, and secure session management
+- **Real-Time Communication:** WebSockets, STOMP protocol for live updates and messaging
+- **Design & Principles:** Design Patterns, SOLID, IoC/Dependency Injection (built from scratch with Java Reflection)
+- **API Design:** RESTful APIs, Swagger/OpenAPI documentation, annotation-based routing
+
+### 💻 Frontend
+
+- **Core Frameworks:** React 19, Next.js, TypeScript, Vue.js — component architecture, hooks, SSR/SSG
+- **Styling & Animation:** Tailwind CSS v4, Framer Motion — responsive design systems and smooth micro-interactions
+- **Data Visualization:** D3.js, Three.js — interactive charts, dashboards, and 3D scene rendering
+- **State & Routing:** React Router, Context API, custom hooks
+- **Performance:** Vite build tooling, code splitting, tree-shaking, bundle optimization
+- **Accessibility:** WCAG-aware markup, `prefers-reduced-motion`, semantic HTML
+
+### 🤖 AI/ML
+
+- **Deep Learning:** TensorFlow, CNN models trained on NASA Kepler/TESS data for exoplanet classification
+- **Classical ML:** Scikit-Learn, XGBoost, PyCaret — CRISP-DM methodology, hyperparameter tuning, SMOTE balancing
+- **RAG & LLMs:** LangChain, Pinecone vector DB, HuggingFace embeddings, Groq LPU inference, Claude AI integration
+- **Data Science:** NumPy, Pandas, Jupyter notebooks, exploratory data analysis
+- **Model Evaluation:** Binary/multi-class classification, cross-validation, supervised & unsupervised learning
+- **Applied Projects:** Exoplanet detection (ECI-Centauri), Computer Vision Syndrome risk inference (Digital Wellbeing)
+
+### 🗄️ Data & DevOps
+
+- **Relational Databases:** PostgreSQL, Oracle SQL/PL-SQL — schema design, normalization, complex queries
+- **NoSQL & Cloud Data:** MongoDB, DynamoDB, Supabase — document stores and key-value persistence
+- **Streaming & Messaging:** Apache Kafka — event streaming, multi-layer ingestion pipelines
+- **CI/CD:** GitHub Actions, Jenkins — automated build/test/deploy pipelines
+- **Observability:** Prometheus, Grafana, Loki — metrics, dashboards, log aggregation
+- **DevSecOps:** Shift-left/shift-right security automation, compliance monitoring, Falco runtime detection
+
+### 🔐 Security
+
+- **Standards & Frameworks:** OWASP Top 10, STRIDE threat modeling, Secure by Design principles
+- **Offensive Security:** Ethical hacking, OSINT, penetration testing fundamentals
+- **Authentication:** Auth0, OAuth2, JWT, BCrypt password hashing
+- **Transport Security:** HTTPS/TLS end-to-end encryption, Let's Encrypt certificate automation
+- **Application Security Testing:** OWASP ZAP scanning, SAST/DAST integration in pipelines
+- **Applied Projects:** DevSecOps Threat Monitor (Shift-Left/Shift-Right lifecycle), Secure Application Design (split-server AWS architecture)
 
 ---
 
@@ -71,18 +146,38 @@ This is my **enterprise-grade professional portfolio** — a modern, high-perfor
 
 <div align="center">
 
+### Quality Engineering & Test Automation
+![Selenium](https://img.shields.io/badge/Selenium-43B02A?style=for-the-badge&logo=selenium&logoColor=white)
+![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=for-the-badge&logo=playwright&logoColor=white)
+![Cypress](https://img.shields.io/badge/Cypress-17202C?style=for-the-badge&logo=cypress&logoColor=white)
+![JUnit5](https://img.shields.io/badge/JUnit_5-25A162?style=for-the-badge&logo=junit5&logoColor=white)
+![TestNG](https://img.shields.io/badge/TestNG-D22128?style=for-the-badge&logo=testng&logoColor=white)
+![Mockito](https://img.shields.io/badge/Mockito-78A641?style=for-the-badge&logo=java&logoColor=white)
+![Cucumber](https://img.shields.io/badge/Cucumber_BDD-23D96C?style=for-the-badge&logo=cucumber&logoColor=white)
+![Postman](https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white)
+![REST Assured](https://img.shields.io/badge/REST_Assured-47A248?style=for-the-badge&logo=apachemaven&logoColor=white)
+![JMeter](https://img.shields.io/badge/Apache_JMeter-D22128?style=for-the-badge&logo=apache&logoColor=white)
+![SonarQube](https://img.shields.io/badge/SonarQube-4E9BCD?style=for-the-badge&logo=sonarqube&logoColor=white)
+![OWASP ZAP](https://img.shields.io/badge/OWASP_ZAP-000000?style=for-the-badge&logo=owasp&logoColor=white)
+![Jira](https://img.shields.io/badge/Jira_|_Xray-0052CC?style=for-the-badge&logo=jira&logoColor=white)
+![Azure DevOps](https://img.shields.io/badge/Azure_DevOps-0078D7?style=for-the-badge&logo=azuredevops&logoColor=white)
+
 ### Languages & Frameworks
 ![Java](https://img.shields.io/badge/Java_21-007396?style=for-the-badge&logo=java&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)
 ![React](https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
 ![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=next.js&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=spring-boot&logoColor=white)
+![NestJS](https://img.shields.io/badge/NestJS-E0234E?style=for-the-badge&logo=nestjs&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
 
 ### Cloud & Infrastructure
 ![AWS](https://img.shields.io/badge/AWS-FF9900?style=for-the-badge&logo=amazon-aws&logoColor=white)
 ![Azure](https://img.shields.io/badge/Azure-0078D4?style=for-the-badge&logo=microsoft-azure&logoColor=white)
+![Google Cloud](https://img.shields.io/badge/Google_Cloud-4285F4?style=for-the-badge&logo=google-cloud&logoColor=white)
 ![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 ![Terraform](https://img.shields.io/badge/Terraform-844FBA?style=for-the-badge&logo=terraform&logoColor=white)
@@ -90,14 +185,19 @@ This is my **enterprise-grade professional portfolio** — a modern, high-perfor
 ### Data & AI/ML
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-336791?style=for-the-badge&logo=postgresql&logoColor=white)
 ![MongoDB](https://img.shields.io/badge/MongoDB-13AA52?style=for-the-badge&logo=mongodb&logoColor=white)
+![Oracle](https://img.shields.io/badge/Oracle_SQL-F80000?style=for-the-badge&logo=oracle&logoColor=white)
 ![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white)
 ![Scikit-Learn](https://img.shields.io/badge/Scikit_Learn-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white)
+![LangChain](https://img.shields.io/badge/LangChain-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white)
 ![Apache Kafka](https://img.shields.io/badge/Apache_Kafka-231F20?style=for-the-badge&logo=apache-kafka&logoColor=white)
 
 ### DevOps & Security
 ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=github-actions&logoColor=white)
+![Jenkins](https://img.shields.io/badge/Jenkins-D24939?style=for-the-badge&logo=jenkins&logoColor=white)
 ![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=for-the-badge&logo=prometheus&logoColor=white)
+![Grafana](https://img.shields.io/badge/Grafana-F46800?style=for-the-badge&logo=grafana&logoColor=white)
 ![Auth0](https://img.shields.io/badge/Auth0-EB5424?style=for-the-badge&logo=auth0&logoColor=white)
+![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
 
 </div>
 
@@ -108,10 +208,12 @@ This is my **enterprise-grade professional portfolio** — a modern, high-perfor
 ```
 📦 AnderssonProgramming.github.io
 ├── 📂 .github/workflows/
-│   └── 📄 deploy.yml                 # GitHub Actions CI/CD
+│   └── 📄 deploy.yml                 # GitHub Actions CI/CD → GitHub Pages
 ├── 📂 public/
+│   ├── 🖼️ profile.png                # Open Graph / social preview image
 │   ├── 🖼️ profile-logo.jfif          # Profile photo
 │   ├── 🖼️ eci-centauri-logo.png      # NASA Space Apps badge
+│   ├── 🖼️ favicon.svg                # Site favicon
 │   ├── 📄 CV - ANDERSSON D SANCHEZ M - EN.pdf
 │   └── 📄 CV - ANDERSSON D SANCHEZ M - ES.pdf
 ├── 📂 src/
@@ -123,21 +225,27 @@ This is my **enterprise-grade professional portfolio** — a modern, high-perfor
 │   │   ├── 📄 TechStack.tsx          # Animated tech marquee
 │   │   └── 📂 sections/
 │   │       ├── 📄 Hero.tsx           # Hero section with badges
-│   │       ├── 📄 About.tsx          # About & stats bento grid
-│   │       ├── 📄 Experience.tsx     # Timeline (in progress)
-│   │       ├── 📄 Projects.tsx       # Filterable project grid
+│   │       ├── 📄 About.tsx          # About, skills & stats bento grid
+│   │       ├── 📄 Experience.tsx     # Professional journey timeline
 │   │       ├── 📄 Coursework.tsx     # 12 university courses
-│   │       ├── 📄 Certifications.tsx # Industry certs
+│   │       ├── 📄 Projects.tsx       # Filterable project grid (12 projects)
+│   │       ├── 📄 Certifications.tsx # Industry certifications
 │   │       └── 📄 CTA.tsx            # Call-to-action section
+│   ├── 📂 data/
+│   │   ├── 📄 projects.ts            # Project catalog + categories
+│   │   ├── 📄 experience.ts          # Professional timeline entries
+│   │   ├── 📄 certifications.ts      # Certification records
+│   │   └── 📄 techstack.ts           # Technology list by category
 │   ├── 📂 contexts/
-│   │   ├── 📄 LanguageContext.tsx    # English-only translations
+│   │   ├── 📄 LanguageContext.tsx    # Content strings (English) + CV paths
 │   │   └── 📄 ThemeContext.tsx       # Dark/Light theme state
-│   ├── 📄 App.tsx                    # Main app component
+│   ├── 📂 pages/
+│   │   └── 📄 Home.tsx               # Single-page composition of all sections
+│   ├── 📄 App.tsx                    # Router shell (HashRouter)
 │   ├── 📄 index.css                  # Global styles & animations
 │   └── 📄 main.tsx                   # React entry point
-├── 📄 index.html                     # HTML template
+├── 📄 index.html                     # HTML template + SEO/Open Graph meta
 ├── 📄 package.json                   # Dependencies
-├── 📄 tailwind.config.js             # Tailwind configuration
 ├── 📄 tsconfig.json                  # TypeScript config
 ├── 📄 vite.config.ts                 # Vite configuration
 └── 📄 README.md                      # This file
@@ -149,7 +257,7 @@ This is my **enterprise-grade professional portfolio** — a modern, high-perfor
 
 ### Prerequisites
 
-- **Node.js** 18+ 
+- **Node.js** 20+ (the CI pipeline builds on Node 20)
 - **npm** 9+ or **yarn**
 
 ### Installation & Development
@@ -171,7 +279,7 @@ npm run dev
 ### Build & Deploy
 
 ```bash
-# Build for production
+# Build for production (TypeScript project build + Vite bundle)
 npm run build
 
 # Preview the production build
@@ -186,9 +294,9 @@ npm run lint
 | Command | Description |
 |---------|-------------|
 | `npm run dev` | 🔥 Start dev server (Vite HMR) |
-| `npm run build` | 📦 Build production bundle |
+| `npm run build` | 📦 Type-check (`tsc -b`) + build production bundle |
 | `npm run preview` | 👀 Preview production build locally |
-| `npm run lint` | 🔍 Run ESLint type-checking |
+| `npm run lint` | 🔍 Run ESLint checks |
 
 ---
 
@@ -196,16 +304,17 @@ npm run lint
 
 ### Architecture
 
-- **Component Structure:** Section-based architecture with reusable UI components
-- **Styling:** Tailwind CSS v4 with custom animations
+- **Component Structure:** Section-based architecture with reusable UI components and a `src/data` content layer
+- **Routing:** React Router `HashRouter` (GitHub Pages friendly), single `/` route composed in `pages/Home.tsx`
+- **Styling:** Tailwind CSS v4 via the official Vite plugin, with custom animations
 - **Animations:** Framer Motion for smooth, performant interactions
-- **Icons:** Lucide React for consistent icon system
+- **Icons:** Lucide React for a consistent icon system
 - **Responsive:** Mobile-first design with breakpoints (sm: 640px, md: 768px, lg: 1024px, xl: 1280px)
 
 ### Theme System
 
 - **Dark Mode:** Default primary theme (`#0A0A0F` background with blue/purple accents)
-- **Light Mode:** Professional light variant (`#FFFFFF` background)
+- **Light Mode:** Professional light variant (`#F9FAFB` background)
 - **Persistence:** Theme preference saved to localStorage
 - **System Preference:** Respects `prefers-color-scheme` media query on first visit
 - **Accessibility:** Respects `prefers-reduced-motion` for animations
@@ -217,94 +326,101 @@ npm run lint
 | 🔵 Primary Blue | `#3B82F6` | CTAs, links, accents, highlights |
 | 🟣 Purple | `#8B5CF6` | Secondary accents, gradients |
 | ⚫ Dark BG | `#0A0A0F` | Main background (dark theme) |
-| ⚪ Light BG | `#FFFFFF` | Main background (light theme) |
+| ⚪ Light BG | `#F9FAFB` | Main background (light theme) |
 | 🩶 Gray | `#9CA3AF` | Secondary text, borders |
 
 ---
 
 ## 📊 Featured Projects
 
-### AI & Machine Learning
+### 🌟 Featured
 
-- **ECI-Centauri (NASA Space Apps 2025)** — AI-powered exoplanet detection with 3D visualization and Claude API chatbot
-  - Tech: Python, TensorFlow, React, FastAPI
-  - [GitHub Repository](https://github.com/AnderssonProgramming)
+- **[ECI-Centauri | NASA Space Apps 2025](https://github.com/JAPV-X2612/ECI-Centauri-Frontend)** — AI-powered exoplanet detection system: 3D planet visualization, interactive light curves, Claude AI chatbot, real-time predictions, FastAPI backend with JWT auth and a CNN trained on Kepler + TESS data
+  - Tech: React, TypeScript, FastAPI, TensorFlow, PostgreSQL, Three.js, Claude AI
+  - [Frontend](https://github.com/JAPV-X2612/ECI-Centauri-Frontend) · [Backend](https://github.com/JAPV-X2612/ECI-Centauri-Backend) · [ML Model](https://github.com/Ch0comilo/astronet-cnn-v3)
 
-- **Exoplanet ML Classifier** — ML model trained on real NASA Kepler mission data (300K+ KOI objects)
-  - Tech: Python, Scikit-Learn, XGBoost, Jupyter
-  - [GitHub Repository](https://github.com/AnderssonProgramming)
+### 🤖 AI & Machine Learning
 
-- **RAG LangChain System** — Retrieval-Augmented Generation with Pinecone vector DB and Groq API
-  - Tech: Python, LangChain, Pinecone, Groq, FastAPI
-  - [GitHub Repository](https://github.com/AnderssonProgramming)
+- **[Exoplanet ML Classifier](https://github.com/AnderssonProgramming/exoplanet-ml-classifier)** — ML pipeline for NASA Kepler Objects of Interest (KOI) classification with CRISP-DM methodology, hyperparameter tuning, and SMOTE balancing
+  - Tech: Python, Scikit-learn, XGBoost, Jupyter, CRISP-DM
 
-### Cloud & Enterprise Architecture
+- **[RAG LangChain + Pinecone](https://github.com/AnderssonProgramming/rag-langchain-openai-pinecone)** — Enterprise-grade Retrieval-Augmented Generation system: modular LangChain pipeline, HuggingFace local embeddings, Pinecone vector storage, Groq LPU inference
+  - Tech: Python, LangChain, HuggingFace, Pinecone, Groq, Vector DB
 
-- **Digital Wellbeing Cloud Architecture** — End-to-end cloud-native pipeline for mental health analytics
-  - Tech: Kotlin, Apache Kafka, Terraform, AWS EKS, XGBoost, FastAPI
-  - [GitHub Repository](https://github.com/AnderssonProgramming)
+### ☁️ Cloud & Enterprise Architecture
 
-- **Secure Twitter-like Microservices** — Evolution from Spring Boot → AWS Lambda + DynamoDB + Auth0
-  - Tech: Java, Spring Boot, AWS Lambda, DynamoDB, Auth0, OAuth2
-  - [GitHub Repository](https://github.com/AnderssonProgramming)
+- **[Digital Wellbeing Cloud Architecture](https://github.com/AnderssonProgramming/digital-wellbeing-cloud-architecture)** — Cloud-native distributed system for Computer Vision Syndrome mitigation: four-layer event-driven architecture with Kotlin edge ingestion, Kafka streaming, FastAPI microservices, XGBoost inference, and Terraform-provisioned AWS EKS
+  - Tech: Kotlin, Apache Kafka, FastAPI, XGBoost, Terraform, AWS EKS
 
-- **IoC Application Server** — From-scratch "MicroSpringBoot" using Java Reflection for dependency injection
-  - Tech: Java, Reflection, Spring Framework concepts
-  - [GitHub Repository](https://github.com/AnderssonProgramming)
+- **[Twitter-like Microservices](https://github.com/AnderssonProgramming/secure-twitter-like-microservice-auth0)** — Serverless social platform showing architectural evolution: Spring Boot monolith → AWS Lambda microservices, secured with Auth0, DynamoDB persistence, API Gateway routing
+  - Tech: Java, Spring Boot 3, AWS Lambda, DynamoDB, Auth0, API Gateway
 
-### Security & DevOps
+- **[IoC Application Server (MicroSpringBoot)](https://github.com/AnderssonProgramming/ioc-application-server)** — Lightweight IoC container built from scratch with Java Reflection and Meta-Object Protocols: annotation-based routing (`@GetMapping`), parameter binding (`@RequestParam`), zero external dependencies, **100+ unit tests**
+  - Tech: Java 17, Reflection API, Annotation Processing, Design Patterns
 
-- **DevSecOps Threat Monitor** — Shift-Left/Right threat detection and compliance monitoring
-  - Tech: Prometheus, Grafana, Loki, Falco, Linux
-  - [GitHub Repository](https://github.com/AnderssonProgramming)
+### 🔒 Security & DevOps
 
-### Full-Stack Systems
+- **[Secure Application Design](https://github.com/AnderssonProgramming/secure-application-design)** — Secure full-stack application with split-server architecture across two isolated AWS EC2 instances, end-to-end HTTPS via Let's Encrypt, secure asynchronous communication between Apache and Spring Boot, and BCrypt-based authentication
+  - Tech: Java 17, Spring Boot, Apache HTTPD, AWS EC2, HTTPS/TLS, BCrypt
 
-- **Elysium** — Laboratory resource booking platform with analytics dashboard
-  - Tech: React, D3.js, Spring Boot, MongoDB, Azure
-  - [GitHub Repository](https://github.com/AnderssonProgramming)
+- **[DevSecOps Threat Monitor](https://github.com/AnderssonProgramming/devsecops-threat-monitor)** — Enterprise DevSecOps Command Center with full Shift-Left (SAST/SCA) and Shift-Right (DAST/Falco) lifecycle and real-time threat detection
+  - Tech: Prometheus, Grafana, Loki, Falco, OWASP-ZAP, STRIDE
 
-- **Gender Quest** — Educational platform for STEM inclusivity with gamification
-  - Tech: Next.js, NestJS, Supabase, PostgreSQL
-  - [GitHub Repository](https://github.com/AnderssonProgramming)
+### 🧩 Full-Stack Systems
 
-### Game Development
+- **[Elysium | Lab Booking System](https://github.com/AnderssonProgramming/Elysium-Front-React)** — Laboratory reservation system for Escuela Colombiana de Ingeniería with D3.js analytics, JWT authentication, Azure CI/CD, and Swagger documentation
+  - Tech: React, Spring Boot, MongoDB, D3.js, Azure, JWT
+  - [Frontend](https://github.com/AnderssonProgramming/Elysium-Front-React) · [Backend](https://github.com/LePeanutButter/elysium-back)
 
-- **POOB vs Zombies** — Tower defense game with intelligent AI pathfinding and thread-based rendering
-  - Tech: Java, Swing, Multi-threading, Graphics Programming
-  - [GitHub Repository](https://github.com/AnderssonProgramming)
+- **[Gender Quest | Educational Platform](https://github.com/AnderssonProgramming/psoc-genericR-culturalC)** — Interactive educational platform on gender roles and equality using gamification, AI integration, and 3D environments
+  - Tech: Next.js, NestJS, Supabase, TypeScript, Gamification, 3D
+
+- **[Prometeo | Smart Gym Management](https://github.com/AnderssonProgramming/Prometeo-Back)** — Smart gym management MVP with REST APIs for reservations, equipment tracking, routines, progress tracking, and AI-powered fitness recommendations
+  - Tech: Spring Boot, PostgreSQL, Azure, REST API, AI
+
+### 🎮 Game Development
+
+- **[POOB vs Zombies](https://github.com/AnderssonProgramming/POOB-VS-Zombies)** — Tower defense game in Java with AI-driven matches (PvE, PvP, Machine vs Machine), thread-based real-time gameplay, save/load functionality, and custom error handling
+  - Tech: Java, OOP, Threads, Swing, Game Dev, AI
 
 ---
 
 ## 📚 Advanced Coursework
 
-Completed 12 university-level courses spanning enterprise systems, distributed computing, databases, algorithms, and applied ML:
+Twelve university-level courses spanning enterprise systems, distributed computing, databases, algorithms, security, and applied ML:
 
 | Course | Focus | Tech Stack |
 |--------|-------|-----------|
-| **AREP** | Enterprise Architecture | Java, Python, Docker, AWS Lambda, Spring Boot |
-| **ARSW** | Software Architecture & Concurrency | Java 21, Spring Boot, React, Azure, Terraform |
-| **POOB** | Object-Oriented Programming & Design Patterns | Java, JUnit, Swing |
-| **CVDS** | Software Development Life Cycle & CI/CD | React, Spring Boot, MongoDB, GitHub Actions |
-| **RECO** | Computer Networks & Security | Network protocols, DNS, VLANs, Linux |
-| **SPTI** | Security & Privacy in IT | OWASP, Threat Modeling, DevSecOps |
-| **MBDA** | Models & Databases | SQL, PL/SQL, Oracle, Database Design |
-| **CNYT** | Quantum Computing Fundamentals | Python, Qiskit, IBM Quantum Composer |
-| **AYED** | Algorithms & Data Structures | Python, Competitive Programming, ICPC |
-| **ACSO** | Computer Architecture & OS | Assembly, HDL, MARIE Simulator |
-| **AYPR** | Algorithms & Programming Fundamentals | Python, Statistics, File I/O |
-| **MLEA_M** | Machine Learning | Python, Scikit-Learn, XGBoost, PyCaret |
+| **[AREP](https://github.com/AnderssonProgramming/AREP)** | Enterprise Architecture | Java, Python, Docker, AWS Lambda, Spring Boot, LangChain, Auth0 |
+| **[ARSW](https://github.com/AnderssonProgramming/ARSW)** | Software Architecture & Concurrency | Java 21, Spring Boot, React, Terraform, Azure, WebSockets, STOMP, OAuth2 |
+| **[POOB](https://github.com/AnderssonProgramming/POOB)** | Object-Oriented Programming & Design Patterns | Java, Design Patterns, JUnit, Collections, Swing |
+| **[CVDS](https://github.com/AnderssonProgramming/CVDS)** | Software Development Life Cycle (GitFlow, SOLID, TDD, CI/CD) | React, Spring Boot, MongoDB, Git, GitHub Actions, Azure |
+| **[RECO](https://github.com/AnderssonProgramming/RECO)** | Computer Networks & Security | OSI/TCP-IP, DNS, VLANs, Linux, network security |
+| **[SPTI](https://github.com/AnderssonProgramming/SPTI)** | Security & Privacy in IT | OWASP, threat modeling, STRIDE, ethical hacking, DevSecOps |
+| **[MBDA](https://github.com/AnderssonProgramming/MBDA)** | Models and Databases | Oracle SQL Developer, SQL, PL/SQL, relational modeling |
+| **[CNYT](https://github.com/AnderssonProgramming/CNYT)** | Natural Sciences & Technology (Quantum Computing) | Python, Jupyter, NumPy, Qiskit, IBM Quantum Composer |
+| **[AYED](https://github.com/AnderssonProgramming/AYED)** | Algorithms & Data Structures | Python, complexity analysis, ICPC-style competitive programming |
+| **[ACSO](https://github.com/AnderssonProgramming/ACSO)** | Computer Architecture & Operating Systems | Assembly, Python, HDL, MARIE simulator, Shell scripting |
+| **[AYPR](https://github.com/AnderssonProgramming/AYPR)** | Algorithms & Programming Fundamentals | Python, data structures, file I/O, statistics |
+| **[MLEA_M](https://github.com/AnderssonProgramming/MLEA_M)** | Machine Learning | Python, Jupyter, Scikit-Learn, XGBoost, PyCaret |
 
 ---
 
 ## 🏆 Certifications & Recognition
 
-- 🌍 **NASA Space Apps Challenge 2025** — Global Finalist
-- ☁️ **Google Cloud Computing Foundations** (Jul 2025)
-- ☁️ **AWS Academy Cloud Architecting** (May 2025)
-- 💾 **Databases Specialization** — Multiple courses, edX (Jul 2024)
-- 🐍 **Python for Computer Science** — edX (Jul 2024)
-- 🎓 **Academic Monitor** — ECI (3 courses: SPTI, POOB, MBDA)
+| Credential | Issuer | Date |
+|-----------|--------|------|
+| 🌩️ **Cloud Foundations, Generative AI Foundations, Machine Learning Foundations** (3 courses) | AWS Academy | Jul 2026 |
+| ☁️ **Google Cloud Computing Foundations** | Google Cloud | Jul 2025 |
+| 🧠 **AI Generation: The ABC of Generative AI** | Microsoft | Jul 2025 |
+| 🏗️ **AWS Academy Cloud Architecting** | AWS Academy | May 2025 |
+| 🗄️ **Modeling and Theory, Relational Databases and SQL, Advanced Topics in SQL, Semistructured Data** (4 courses) | edX | Jul 2024 |
+| 🐍 **Python for Computer Science** | edX | Jul 2024 |
+
+**Recognition**
+
+- 🌍 **NASA Space Apps Challenge 2025 — Global Finalist** (ECI-Centauri, AI/ML Engineer & Team Lead)
+- 🎓 **Academic Monitor** — Escuela Colombiana de Ingeniería (Software Engineering Fundamentals, POOB, MBDA)
 - 📊 **ACOFI University Committee** — Member
 
 ---
@@ -314,17 +430,23 @@ Completed 12 university-level courses spanning enterprise systems, distributed c
 ### Continuous Integration/Deployment
 
 - **GitHub Actions Workflow** (`.github/workflows/deploy.yml`)
-  1. Triggered on push to `main` branch
-  2. Install dependencies with `npm ci`
-  3. Build with `npm run build`
-  4. Deploy to GitHub Pages automatically
+  1. Triggered on push to `main` (or manually via `workflow_dispatch`)
+  2. Set up Node.js 20 with npm cache
+  3. Install dependencies with `npm ci`
+  4. Build with `npm run build`
+  5. Upload `./dist` and deploy to GitHub Pages
 
 ### Performance Metrics
 
-- **Bundle Size:** ~412 KB total, ~130 KB gzipped JavaScript
-- **Performance:** Optimized with Vite code splitting and tree-shaking
-- **Accessibility:** WCAG 2.1 AA compliant, semantic HTML, ARIA labels
-- **SEO:** Open Graph meta tags, proper heading hierarchy, sitemap
+| Asset | Raw | Gzipped |
+|-------|-----|---------|
+| JavaScript bundle | ~415 KB | ~127 KB |
+| CSS bundle | ~48 KB | ~8 KB |
+| **Total** | **~463 KB** | **~135 KB** |
+
+- **Performance:** Optimized with Vite tree-shaking and minification
+- **Accessibility:** Semantic HTML, ARIA labels, `prefers-reduced-motion` support
+- **SEO:** Open Graph meta tags, descriptive keywords, proper heading hierarchy
 
 ### Live Deployment
 
@@ -358,7 +480,7 @@ This project is open source and available under the **[MIT License](LICENSE)**.
 
 Made with ❤️ and ☕ by **Andersson David Sánchez Méndez**
 
-**Custom Software Engineer at Accenture | NASA Space Apps Global Finalist**
+**Custom Software Engineer — QA Support at Accenture | NASA Space Apps Global Finalist**
 
 ![Visitors](https://komarev.com/ghpvc/?username=AnderssonProgramming&label=Profile%20Views&color=0e75b6&style=flat)
 
