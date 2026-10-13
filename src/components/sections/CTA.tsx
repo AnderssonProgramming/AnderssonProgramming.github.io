@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Download, Mail, Check } from 'lucide-react';
-import { useLanguage, en, es, getCvPath } from '../../contexts/LanguageContext';
+import { Download, Mail, Check, FileText } from 'lucide-react';
+import { useLanguage, en, es, getCvPath, ATS_CV_PATH } from '../../contexts/LanguageContext';
 import { useTheme } from '../../contexts/ThemeContext';
 
 const CTA = () => {
@@ -47,6 +47,20 @@ const CTA = () => {
             >
               <Download className="w-4 h-4 sm:w-5 sm:h-5" />
               {t.cta.downloadCV}
+            </a>
+
+            <a
+              href={ATS_CV_PATH}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`flex items-center justify-center gap-2 px-6 sm:px-8 py-3 sm:py-4 border rounded-xl font-semibold text-sm sm:text-base transition-all duration-300 ${
+                isDark
+                  ? 'border-gray-600 hover:border-white text-white hover:bg-gray-800'
+                  : 'border-gray-400 hover:border-blue-600 text-gray-700 hover:text-blue-600 hover:bg-blue-50'
+              }`}
+            >
+              <FileText className="w-4 h-4 sm:w-5 sm:h-5" />
+              {t.cta.downloadAtsCV}
             </a>
 
             <button

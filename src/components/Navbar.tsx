@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Menu, X, Github, Linkedin } from 'lucide-react';
-import { useLanguage, en, getCvPath } from '../contexts/LanguageContext';
+import { useLanguage, en, getCvPath, ATS_CV_PATH } from '../contexts/LanguageContext';
 import { useTheme } from '../contexts/ThemeContext';
 import ThemeToggle from './ThemeToggle';
 
@@ -30,6 +30,9 @@ const Navbar = () => {
     { name: isEnglish ? en.nav.certifications : 'Certificaciones', href: 'certifications', isScroll: true, isExternal: false },
     { name: 'CV', href: getCvPath(isEnglish), isScroll: false, isExternal: true },
   ];
+
+  // The desktop bar is already full; the ATS CV is reachable there from Hero, CTA and Footer
+  const mobileNavLinks = [...navLinks, { name: en.nav.atsCV, href: ATS_CV_PATH, isScroll: false, isExternal: true }];
 
   const handleNavClick = (href: string) => {
     document.getElementById(href)?.scrollIntoView({ behavior: 'smooth' });
@@ -160,7 +163,7 @@ const Navbar = () => {
             className={`md:hidden py-4 border-t ${isDark ? 'border-gray-800' : 'border-gray-200'}`}
           >
             <div className="flex flex-col gap-4">
-              {navLinks.map((link) =>
+              {mobileNavLinks.map((link) =>
                 link.isScroll ? (
                   <button
                     key={link.name}

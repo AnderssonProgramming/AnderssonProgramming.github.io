@@ -74,7 +74,7 @@ const Experience = () => {
                     {isEven && (
                       <div className="hidden sm:block text-right pr-8">
                         <p className={`text-sm font-medium ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
-                          {item.startDate} {item.endDate && `– ${item.endDate}`}
+                          {item.startDate} – {item.endDate ?? t.experience.present}
                         </p>
                       </div>
                     )}
@@ -130,7 +130,7 @@ const Experience = () => {
                           {description}
                         </p>
                         <p className={`text-xs mt-3 font-medium ${isDark ? 'text-gray-500' : 'text-gray-500'}`}>
-                          {item.startDate} {item.endDate && `– ${item.endDate}`}
+                          {item.startDate} – {item.endDate ?? t.experience.present}
                         </p>
                       </div>
                     </motion.div>

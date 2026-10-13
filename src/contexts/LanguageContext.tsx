@@ -29,6 +29,9 @@ export const getCvPath = (isEnglish: boolean) =>
     ? '/CV - ANDERSSON D SANCHEZ M - EN.pdf'
     : '/CV - ANDERSSON D SANCHEZ M - ES.pdf';
 
+// Plain single-column CV that applicant tracking systems can parse reliably
+export const ATS_CV_PATH = '/Andersson_Sanchez_CV_ATS.pdf';
+
 // English translations only
 export const en = {
   // Navbar
@@ -42,14 +45,16 @@ export const en = {
     contact: 'Contact',
     cv: 'CV',
     viewCV: 'View CV',
+    atsCV: 'ATS CV',
   },
 
   // Hero
   hero: {
     badge: 'NASA Space Apps Global Finalist',
-    accentureBadge: 'Custom Software Engineer — QA Support at Accenture',
-    subtitle: 'QA Support Engineer & Full-Stack Developer',
+    accentureBadge: 'Custom Software Engineering Associate — QA Support at Accenture',
+    subtitle: 'QA Engineer at Accenture · Software Engineering Research Assistant · Full-Stack Developer',
     viewCV: 'View Professional CV',
+    viewAtsCV: 'ATS-Friendly CV',
     viewProjects: 'View Projects',
   },
 
@@ -57,21 +62,34 @@ export const en = {
   about: {
     titlePrefix: 'About',
     titleSuffix: 'Me',
-    bio: 'Custom Software Engineer — QA Support at Accenture, with deep expertise in quality engineering, test automation, enterprise architecture, cloud-native systems, and AI/ML. NASA Space Apps Global Finalist. 300+ GitHub followers, 67+ public repositories spanning full-stack development, distributed systems, machine learning, and DevSecOps.',
-    stats: [
-      { label: 'Public Repos', value: '67' },
-      { label: 'GitHub Followers', value: '300+' },
-      { label: 'Global Finalist', value: 'NASA' },
-      { label: 'Education', value: '2027' },
-    ],
+    intro: "I believe the best software isn't just written; it is carefully architected and rigorously tested.",
+    bio: "I'm a Custom Software Engineering Associate in QA Support at Accenture and a Research Assistant in Software Engineering at Escuela Colombiana de Ingeniería Julio Garavito. My background spans full-stack development, cloud-native systems, machine learning, and CI/CD automation, and my focus has grown toward software quality and system resilience: making sure what we ship is functional, secure, scalable, and ready for production.",
+    bio2: 'Outside work, I give back to the engineering community. I serve on the ACOFI University Committee, co-authored a paper and poster presented at WEEF 2026, and spent three semesters as an Academic Monitor before moving into research. I connect what we teach with current research and industry practice.',
+    photoCaption: 'WEEF 2026 (IFEES & GEDC) · Cartagena, Colombia',
+    stats: {
+      repos: 'Public Repositories',
+      followers: 'GitHub Followers',
+      nasa: { value: 'Top 45', label: 'NASA Space Apps · 18,000+ teams' },
+      roles: { value: '5', label: 'Professional & Academic Roles' },
+    },
+    honors: {
+      title: 'Honors & Recognition',
+      items: [
+        { icon: '🌍', title: 'Global Finalist, NASA Space Apps Challenge 2025', detail: 'Top 45 of 18,000+ teams worldwide with ECI Centauri, an AI exoplanet-detection platform' },
+        { icon: '📄', title: 'Co-author & Presenter, WEEF 2026', detail: 'Paper and poster at the World Engineering Education Forum (IFEES & GEDC), Cartagena' },
+        { icon: '🏛️', title: 'University Committee Member, ACOFI', detail: 'Asociación Colombiana de Facultades de Ingeniería' },
+        { icon: '🎓', title: 'Best Academic High School Graduate', detail: 'Gimnasio Corazón de María, Class of 2021' },
+      ],
+    },
     education: {
-      title: 'Systems Engineering',
+      title: 'B.S. Systems Engineering',
       school: 'Escuela Colombiana de Ingeniería Julio Garavito',
-      graduation: '2027',
+      period: 'Aug 2022 – Jun 2027 (expected)',
     },
     languages: {
-      title: 'English',
-      level: 'C1 Advanced (Bilingual)',
+      title: 'Languages',
+      level: 'Spanish (Native) · English (C1 Advanced)',
+      detail: 'Professional working proficiency in English',
     },
   },
 
@@ -80,6 +98,7 @@ export const en = {
     titlePrefix: 'Professional',
     titleSuffix: 'Journey',
     current: 'Current',
+    present: 'Present',
     milestone: 'Milestone',
   },
 
@@ -216,6 +235,7 @@ export const en = {
     title: 'Ready to collaborate?',
     subtitle: 'Open to new opportunities, challenging projects, and technical discussions. Let\'s build something great.',
     downloadCV: 'Download CV',
+    downloadAtsCV: 'ATS-Friendly CV',
     contact: 'Contact Me',
     copiedEmail: 'Email copied to clipboard!',
   },
@@ -227,10 +247,11 @@ export const en = {
 
   // Footer
   footer: {
-    description: 'Custom Software Engineer — QA Support at Accenture. NASA Space Apps Global Finalist. Building quality-driven, enterprise-grade solutions.',
+    description: 'Custom Software Engineering Associate (QA Support) at Accenture and Software Engineering Research Assistant at ECI. NASA Space Apps Global Finalist. Building quality-driven, enterprise-grade solutions.',
     quickLinks: 'Quick Links',
     contact: 'Contact',
     professionalCV: 'Professional CV',
+    atsCV: 'ATS-Friendly CV',
     rights: 'All rights reserved.',
     madeWith: 'Made with',
   },

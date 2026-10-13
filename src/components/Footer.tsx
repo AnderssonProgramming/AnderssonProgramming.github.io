@@ -1,5 +1,5 @@
 import { Github, Linkedin, Mail, Heart } from 'lucide-react';
-import { en, useLanguage, getCvPath } from '../contexts/LanguageContext';
+import { en, useLanguage, getCvPath, ATS_CV_PATH } from '../contexts/LanguageContext';
 import { useTheme } from '../contexts/ThemeContext';
 
 const Footer = () => {
@@ -76,6 +76,16 @@ const Footer = () => {
                 }`}
               >
                 {en.footer.professionalCV}
+              </a>
+              <a
+                href={ATS_CV_PATH}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`block transition-colors text-xs sm:text-sm ${
+                  isDark ? 'text-gray-400 hover:text-blue-400' : 'text-gray-600 hover:text-blue-600'
+                }`}
+              >
+                {en.footer.atsCV}
               </a>
             </div>
           </div>

@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
-import { Github, Linkedin, Mail, Download, ExternalLink, ChevronDown } from 'lucide-react';
-import { useLanguage, en, es, getCvPath } from '../../contexts/LanguageContext';
+import { Github, Linkedin, Mail, Download, ExternalLink, ChevronDown, FileText } from 'lucide-react';
+import { useLanguage, en, es, getCvPath, ATS_CV_PATH } from '../../contexts/LanguageContext';
 import { useTheme } from '../../contexts/ThemeContext';
 
 const Hero = () => {
@@ -25,6 +25,28 @@ const Hero = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
+          {/* Profile photo */}
+          <motion.div
+            className="relative mx-auto mb-6 sm:mb-8 w-24 h-24 sm:w-32 sm:h-32"
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.1 }}
+          >
+            <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-blue-500 via-purple-500 to-blue-400 animate-gradient p-[3px]">
+              <img
+                src="/profile-avatar.jpg"
+                alt="Andersson David Sánchez Méndez"
+                width={160}
+                height={160}
+                className={`w-full h-full rounded-full object-cover border-4 ${isDark ? 'border-[#0a0a0f]' : 'border-gray-50'}`}
+              />
+            </div>
+            <span
+              className={`absolute bottom-1 right-1 sm:bottom-2 sm:right-2 w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-green-500 border-2 ${isDark ? 'border-[#0a0a0f]' : 'border-gray-50'}`}
+              title="Open to opportunities"
+            ></span>
+          </motion.div>
+
           {/* Badge */}
           <motion.div
             className={`inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full mb-6 sm:mb-8 ${
@@ -115,6 +137,20 @@ const Hero = () => {
               <Download className="w-4 h-4 sm:w-5 sm:h-5" />
               {t.hero.viewCV}
               <ExternalLink className="w-3.5 h-3.5 sm:w-4 sm:h-4 opacity-0 group-hover:opacity-100 transition-opacity" />
+            </a>
+
+            <a
+              href={ATS_CV_PATH}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`flex items-center justify-center gap-2 w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 border rounded-xl font-semibold text-sm sm:text-base transition-all duration-300 hover:bg-purple-500/10 ${
+                isDark
+                  ? 'border-gray-700 hover:border-purple-500'
+                  : 'border-gray-300 hover:border-purple-500 text-gray-700'
+              }`}
+            >
+              <FileText className="w-4 h-4 sm:w-5 sm:h-5" />
+              {t.hero.viewAtsCV}
             </a>
 
             <button
