@@ -14,74 +14,88 @@ export interface ExperienceEntry {
 export const experience: ExperienceEntry[] = [
   {
     id: 'accenture',
-    title: { en: 'Custom Software Engineer — QA Support', es: 'Ingeniero de Software Personalizado — Soporte QA' },
-    company: 'Accenture',
-    position: { en: 'Quality Assurance & Test Automation', es: 'Aseguramiento de Calidad y Automatización de Pruebas' },
+    title: { en: 'Custom Software Engineering Associate — QA Support', es: 'Custom Software Engineering Associate — Soporte QA' },
+    company: 'Accenture Colombia',
+    position: { en: 'Quality Assurance · BPM Process Testing', es: 'Aseguramiento de Calidad · Pruebas de Procesos BPM' },
     startDate: 'Jul 2026',
     endDate: null,
     description: {
-      en: 'Providing QA support at a leading global consulting firm: test planning, functional and regression testing, defect triage, and test automation, applying enterprise architecture and full-stack expertise to strengthen software quality across the delivery lifecycle.',
-      es: 'Brindando soporte de QA en una firma de consultoría global líder: planeación de pruebas, testing funcional y de regresión, triage de defectos y automatización de pruebas, aplicando experiencia en arquitectura empresarial y full-stack para fortalecer la calidad del software en todo el ciclo de entrega.'
+      en: 'Quality assurance for multiple business processes using CAP and Bonita for process administration and BPM workflow management across Community and Enterprise environments. I analyze, design, and execute test cases across the end-to-end transactional flow to validate process quality and system behavior.',
+      es: 'Aseguramiento de calidad para múltiples procesos de negocio usando CAP y Bonita para administración de procesos y gestión de flujos BPM en entornos Community y Enterprise. Analizo, diseño y ejecuto casos de prueba a lo largo del flujo transaccional de extremo a extremo para validar la calidad de los procesos y el comportamiento del sistema.'
     },
     isCurrent: true,
     icon: '🚀'
   },
   {
+    id: 'research-assistant',
+    title: { en: 'Research Assistant – Software Engineering', es: 'Asistente de Investigación – Ingeniería de Software' },
+    company: 'Escuela Colombiana de Ingeniería Julio Garavito',
+    position: { en: 'Software Engineering Foundations Area', es: 'Área de Fundamentos de Ingeniería de Software' },
+    startDate: 'Oct 2026',
+    endDate: null,
+    description: {
+      en: 'Continuing my Teaching Assistant work with a stronger focus on research: reviewing literature, designing and running experiments, and documenting findings in software engineering. I still contribute to Data Models and Services (MYSD) and Object-Oriented Development (DOPO), bringing evidence-based tools and methodologies from current research and industry practice into student projects.',
+      es: 'Continúo mi trabajo como Asistente de Docencia con un mayor enfoque en investigación: revisión de literatura, diseño y ejecución de experimentos y documentación de hallazgos en ingeniería de software. Sigo contribuyendo a Modelos y Servicios de Datos (MYSD) y Desarrollo Orientado por Objetos (DOPO), llevando herramientas y metodologías basadas en evidencia de la investigación actual y la práctica industrial a los proyectos de los estudiantes.'
+    },
+    isCurrent: true,
+    icon: '🔬'
+  },
+  {
     id: 'monitor-fundamentals',
     title: { en: 'Academic Monitor – Software Engineering Fundamentals', es: 'Monitor Académico – Fundamentos de Ingeniería de Software' },
     company: 'Escuela Colombiana de Ingeniería Julio Garavito',
-    position: { en: 'Teaching Assistant', es: 'Asistente de Enseñanza' },
+    position: { en: 'Teaching Assistant · MYSD & DOPO', es: 'Asistente de Docencia · MYSD y DOPO' },
     startDate: 'Feb 2026',
-    endDate: null,
+    endDate: 'Sep 2026',
     description: {
-      en: 'Providing academic support in Data Models, Services, and Object-Oriented Development applied to industry standards and best practices.',
-      es: 'Brindando apoyo académico en Modelos de Datos, Servicios y Desarrollo Orientado a Objetos aplicados a estándares y mejores prácticas de la industria.'
+      en: 'Led the definition of tools, methodologies, technologies, and industry best practices used in student projects for Data Models and Services (MYSD) and Object-Oriented Development (DOPO), aligning academic work with real-world software engineering standards. Supported data modeling and SQL-based solutions in MYSD and object-oriented design with Java in DOPO, promoting clean architecture and maintainable code.',
+      es: 'Lideré la definición de herramientas, metodologías, tecnologías y mejores prácticas de la industria usadas en los proyectos de Modelos y Servicios de Datos (MYSD) y Desarrollo Orientado por Objetos (DOPO), alineando el trabajo académico con estándares reales de ingeniería de software. Apoyé el modelado de datos y soluciones SQL en MYSD y el diseño orientado a objetos con Java en DOPO, promoviendo arquitectura limpia y código mantenible.'
     },
-    isCurrent: true,
+    isCurrent: false,
     icon: '📚'
   },
   {
     id: 'monitor-oop',
     title: { en: 'Academic Monitor – Object-Oriented Programming', es: 'Monitor Académico – Programación Orientada a Objetos' },
     company: 'Escuela Colombiana de Ingeniería Julio Garavito',
-    position: { en: 'Teaching Assistant', es: 'Asistente de Enseñanza' },
+    position: { en: 'Teaching Assistant', es: 'Asistente de Docencia' },
     startDate: 'Aug 2025',
     endDate: 'Dec 2025',
     description: {
-      en: 'Taught Java OOP fundamentals to students, covering classes, interfaces, design patterns, and SOLID principles.',
-      es: 'Enseñé fundamentos de POO en Java a estudiantes, cubriendo clases, interfaces, patrones de diseño y principios SOLID.'
+      en: 'Supported students in applying core OOP principles in Java (encapsulation, inheritance, polymorphism, and abstraction), guiding the implementation of object-oriented solutions and promoting good coding practices, design principles, and SOLID.',
+      es: 'Apoyé a estudiantes en la aplicación de principios fundamentales de POO en Java (encapsulamiento, herencia, polimorfismo y abstracción), guiando la implementación de soluciones orientadas a objetos y promoviendo buenas prácticas de código, principios de diseño y SOLID.'
     },
     isCurrent: false,
     icon: '☕'
   },
   {
-    id: 'monitor-databases',
-    title: { en: 'Academic Monitor – Data Models and Databases', es: 'Monitor Académico – Modelos de Datos y Bases de Datos' },
-    company: 'Escuela Colombiana de Ingeniería Julio Garavito',
-    position: { en: 'Teaching Assistant', es: 'Asistente de Enseñanza' },
-    startDate: 'Feb 2025',
-    endDate: 'Jun 2025',
-    description: {
-      en: 'Assisted students with Oracle SQL Developer, relational database design, and complex data modeling concepts.',
-      es: 'Asistí a estudiantes con Oracle SQL Developer, diseño de bases de datos relacionales y conceptos complejos de modelado de datos.'
-    },
-    isCurrent: false,
-    icon: '🗄️'
-  },
-  {
     id: 'nasa-finalist',
     title: { en: 'NASA Space Apps Challenge 2025 – Global Finalist', es: 'NASA Space Apps Challenge 2025 – Finalista Global' },
-    company: 'NASA',
-    position: { en: 'AI/ML Engineer, Team Lead', es: 'Ingeniero de IA/ML, Líder del Equipo' },
-    startDate: 'Oct 2025',
+    company: 'NASA International Space Apps Challenge',
+    position: { en: 'Software Engineer · Team ECI Centauri', es: 'Ingeniero de Software · Equipo ECI Centauri' },
+    startDate: 'Sep 2025',
     endDate: 'Oct 2025',
     description: {
-      en: 'Led development of ECI-Centauri, an AI-powered exoplanet detection system with 3D visualization, Claude AI chatbot, and CNN model trained on NASA Kepler data. Selected as one of the top solutions globally.',
-      es: 'Dirigí el desarrollo de ECI-Centauri, un sistema de detección de exoplanetas impulsado por IA con visualización 3D, chatbot Claude AI y modelo CNN entrenado con datos de Kepler. Seleccionado como una de las mejores soluciones a nivel mundial.'
+      en: 'Global Finalist, top 45 of 18,000+ teams worldwide, in the advanced-difficulty challenge "A World Away: Hunting for Exoplanets with AI". I engineered the React + TypeScript interface with Three.js 3D models and real-time light-curve visualization, built the FastAPI backend serving CNN predictions trained on Kepler and TESS data, and set up Azure deployment with CI/CD pipelines for the global judging committee.',
+      es: 'Finalista Global, top 45 de más de 18.000 equipos en el mundo, en el reto de dificultad avanzada "A World Away: Hunting for Exoplanets with AI". Construí la interfaz en React + TypeScript con modelos 3D en Three.js y visualización de curvas de luz en tiempo real, el backend FastAPI que sirve predicciones de una CNN entrenada con datos de Kepler y TESS, y el despliegue en Azure con pipelines CI/CD para el comité evaluador global.'
     },
     isCurrent: false,
     isMilestone: true,
     icon: '🌍'
+  },
+  {
+    id: 'monitor-databases',
+    title: { en: 'Academic Monitor – Data Models and Databases', es: 'Monitor Académico – Modelos de Datos y Bases de Datos' },
+    company: 'Escuela Colombiana de Ingeniería Julio Garavito',
+    position: { en: 'Teaching Assistant', es: 'Asistente de Docencia' },
+    startDate: 'Feb 2025',
+    endDate: 'Jun 2025',
+    description: {
+      en: 'Guided students in relational database design, data modeling, and SQL development using Oracle SQL Developer, reinforcing fundamental database concepts.',
+      es: 'Guié a estudiantes en diseño de bases de datos relacionales, modelado de datos y desarrollo SQL con Oracle SQL Developer, reforzando conceptos fundamentales de bases de datos.'
+    },
+    isCurrent: false,
+    icon: '🗄️'
   },
   {
     id: 'acofi-member',
@@ -91,8 +105,8 @@ export const experience: ExperienceEntry[] = [
     startDate: 'Jan 2025',
     endDate: null,
     description: {
-      en: 'Active participant in Colombia\'s engineering faculty association, contributing to academic engineering initiatives and professional development.',
-      es: 'Participante activo en la asociación de facultades de ingeniería de Colombia, contribuyendo a iniciativas académicas de ingeniería y desarrollo profesional.'
+      en: 'Active member of Colombia\'s engineering faculty association, contributing to engineering education initiatives. Co-authored and presented a paper and poster at WEEF 2026 (IFEES & GEDC) in Cartagena.',
+      es: 'Miembro activo de la asociación de facultades de ingeniería de Colombia, contribuyendo a iniciativas de educación en ingeniería. Coautor y presentador de un artículo y póster en WEEF 2026 (IFEES & GEDC) en Cartagena.'
     },
     isCurrent: true,
     icon: '🏛️'
