@@ -18,6 +18,16 @@ export const certifications: Certification[] = [
     icon: '🌩️'
   },
   {
+    id: 'eci-frontend-program',
+    title: {
+      en: 'Frontend Development Technologies Program (AT&T, Google, GitHub)',
+      es: 'Programa de Tecnologías de Desarrollo Frontend (AT&T, Google, GitHub)'
+    },
+    issuer: 'Escuela Colombiana de Ingeniería Julio Garavito',
+    date: 'Dec 2025',
+    icon: '🖥️'
+  },
+  {
     id: 'google-cloud',
     title: {
       en: 'Google Cloud Computing Foundations',
@@ -66,5 +76,25 @@ export const certifications: Certification[] = [
     issuer: 'edX',
     date: 'Jul 2024',
     icon: '🐍'
+  },
+  {
+    id: 'cet-excel-intermediate',
+    title: {
+      en: 'Intermediate Excel and Analytical Capabilities Development',
+      es: 'Excel Intermedio y Desarrollo de Capacidades Analíticas'
+    },
+    issuer: 'Colsubsidio Educación Tecnológica (CET)',
+    date: 'Jun 2024',
+    icon: '📗'
+  },
+  {
+    id: 'mintic-data-science',
+    title: {
+      en: 'Data Science',
+      es: 'Ciencia de Datos'
+    },
+    issuer: 'MinTIC',
+    date: 'May 2024',
+    icon: '📊'
   }
 ];

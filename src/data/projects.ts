@@ -37,6 +37,72 @@ export const projects: Project[] = [
     ghStars: 3
   },
   {
+    id: 'agentic-security-auditor',
+    category: 'security',
+    title: 'Agentic Security Auditor',
+    description: {
+      en: 'Multi-agent security auditor for Node.js/TypeScript repositories built on LangGraph and Claude. Scans with npm audit, Trivy, Semgrep, and Gitleaks, triages findings by CVSS, auto-patches and re-validates fixes, then gates deployment to Netlify or the Play Store in CI.',
+      es: 'Auditor de seguridad multiagente para repositorios Node.js/TypeScript construido con LangGraph y Claude. Escanea con npm audit, Trivy, Semgrep y Gitleaks, prioriza hallazgos por CVSS, aplica y revalida parches automáticamente y controla el despliegue a Netlify o Play Store en CI.'
+    },
+    tags: ['Python', 'LangGraph', 'Claude', 'Multi-Agent', 'Trivy', 'Semgrep', 'Gitleaks', 'GitHub Actions'],
+    links: [
+      { name: 'Repository', url: 'https://github.com/AnderssonProgramming/agentic-security-auditor' }
+    ],
+    image: '🕵️',
+    featured: false,
+    ghStars: 0
+  },
+  {
+    id: 'compass-agentic-harness',
+    category: 'ai-ml',
+    title: 'Compass | Agentic Onboarding Assistant',
+    description: {
+      en: 'Conversational onboarding assistant for junior developers, built under an AI harness where the coding agent works to a written contract. React + TypeScript chat that runs on Claude or local Ollama engines, with streaming, persistence, Vitest coverage, and headless-Chrome verification.',
+      es: 'Asistente conversacional de onboarding para desarrolladores junior, construido bajo un arnés de IA donde el agente de código trabaja con un contrato escrito. Chat en React + TypeScript que funciona con Claude o motores locales de Ollama, con streaming, persistencia, pruebas con Vitest y verificación con Chrome headless.'
+    },
+    tags: ['React', 'TypeScript', 'Claude API', 'Ollama', 'Vite', 'Vitest', 'Agentic Coding'],
+    links: [
+      { name: 'Live Demo', url: 'https://agentichs.netlify.app' },
+      { name: 'Repository', url: 'https://github.com/AnderssonProgramming/agentic-harness' }
+    ],
+    image: '🧭',
+    featured: false,
+    ghStars: 0
+  },
+  {
+    id: 'macenplast-voice-picking',
+    category: 'fullstack',
+    title: 'Macenplast | Voice-Guided Warehouse Picking',
+    description: {
+      en: 'Voice-guided picking system for a real warehouse: spoken Spanish pick instructions over a Bluetooth headset, barcode confirmation with Poka-Yoke blocking to prevent picking errors, and an offline-capable PWA. FastAPI + PostgreSQL backend, React/TypeScript frontend, and ElevenLabs text-to-speech.',
+      es: 'Sistema de picking guiado por voz para una bodega real: instrucciones habladas en español a través de un audífono Bluetooth, confirmación por código de barras con bloqueo Poka-Yoke para evitar errores y una PWA con soporte offline. Backend FastAPI + PostgreSQL, frontend React/TypeScript y texto a voz con ElevenLabs.'
+    },
+    tags: ['FastAPI', 'PostgreSQL', 'React', 'TypeScript', 'PWA', 'ElevenLabs', 'Docker Compose'],
+    links: [
+      { name: 'Live Demo', url: 'https://macenplast-voice-picking.vercel.app' },
+      { name: 'Repository', url: 'https://github.com/AnderssonProgramming/macenplast-voice-picking' }
+    ],
+    image: '🎧',
+    featured: false,
+    ghStars: 0
+  },
+  {
+    id: 'logiflow',
+    category: 'cloud-architecture',
+    title: 'LogiFlow | Real-Time Fleet Routing',
+    description: {
+      en: 'Cloud-native monorepo for an AI-powered fleet routing platform that solves the Vehicle Routing Problem in real time for Colombian logistics. NestJS microservices over gRPC and WebSockets, VROOM optimization, n8n automation, PostgreSQL and Redis, provisioned with Terraform on Azure with automated CI/CD.',
+      es: 'Monorepo cloud-native de una plataforma de ruteo de flotas con IA que resuelve el Problema de Ruteo de Vehículos en tiempo real para la logística colombiana. Microservicios NestJS sobre gRPC y WebSockets, optimización con VROOM, automatización con n8n, PostgreSQL y Redis, aprovisionado con Terraform en Azure con CI/CD automatizado.'
+    },
+    tags: ['NestJS', 'TypeScript', 'gRPC', 'WebSockets', 'VROOM', 'n8n', 'Terraform', 'Azure'],
+    links: [
+      { name: 'Repository', url: 'https://github.com/AnderssonProgramming/logiflow-cybersecurity-seminar' }
+    ],
+    image: '🚚',
+    featured: false,
+    ghStars: 0
+  },
+  {
     id: 'secure-application-design',
     category: 'security',
     title: 'Secure Application Design',

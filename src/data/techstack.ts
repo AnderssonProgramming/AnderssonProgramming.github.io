@@ -21,6 +21,8 @@ export const technologies: Technology[] = [
   { name: 'NestJS', icon: '🐦', category: 'framework' },
   { name: 'FastAPI', icon: '⚡', category: 'framework' },
   { name: 'Vue.js', icon: '💚', category: 'framework' },
+  { name: 'Angular', icon: '🅰️', category: 'framework' },
+  { name: 'gRPC', icon: '📡', category: 'framework' },
 
   // Data Visualization & 3D
   { name: 'Three.js', icon: '🎮', category: 'framework' },
@@ -32,6 +34,7 @@ export const technologies: Technology[] = [
   { name: 'Oracle SQL', icon: '🏢', category: 'database' },
   { name: 'DynamoDB', icon: '🗂️', category: 'database' },
   { name: 'Supabase', icon: '🔐', category: 'database' },
+  { name: 'Redis', icon: '🟥', category: 'database' },
 
   // Cloud & DevOps
   { name: 'AWS', icon: '🔶', category: 'cloud' },
@@ -51,8 +54,20 @@ export const technologies: Technology[] = [
   { name: 'HuggingFace', icon: '🤗', category: 'ml' },
   { name: 'LangChain', icon: '🔗', category: 'ml' },
   { name: 'Pinecone', icon: '📍', category: 'ml' },
+  { name: 'LangGraph', icon: '🕸️', category: 'ml' },
+  { name: 'Claude API', icon: '✳️', category: 'ml' },
+  { name: 'Ollama', icon: '🦙', category: 'ml' },
   { name: 'NumPy', icon: '🔢', category: 'ml' },
   { name: 'Pandas', icon: '🐼', category: 'ml' },
+
+  // QA & Security
+  { name: 'Bonita BPM', icon: '🔀', category: 'tool' },
+  { name: 'CAP', icon: '🧩', category: 'tool' },
+  { name: 'JUnit', icon: '✅', category: 'tool' },
+  { name: 'Vitest', icon: '🧪', category: 'tool' },
+  { name: 'Semgrep', icon: '🔎', category: 'tool' },
+  { name: 'Trivy', icon: '🛡️', category: 'tool' },
+  { name: 'OWASP ZAP', icon: '⚡', category: 'tool' },
 
   // Tools & Infrastructure
   { name: 'Git', icon: '📚', category: 'tool' },
