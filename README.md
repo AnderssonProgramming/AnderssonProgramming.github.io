@@ -219,8 +219,7 @@ This is my **enterprise-grade professional portfolio** — a modern, high-perfor
 │   ├── 🖼️ profile-logo.jfif          # Navbar / footer logo
 │   ├── 🖼️ eci-centauri-logo.png      # NASA Space Apps badge
 │   ├── 🖼️ favicon.svg                # Site favicon
-│   ├── 📄 CV - ANDERSSON D SANCHEZ M - EN.pdf
-│   ├── 📄 CV - ANDERSSON D SANCHEZ M - ES.pdf
+│   ├── 📄 CV - ANDERSSON D SANCHEZ M - EN.pdf  # Designed CV
 │   └── 📄 Andersson_Sanchez_CV_ATS.pdf  # ATS-friendly CV
 ├── 📂 src/
 │   ├── 📂 components/
