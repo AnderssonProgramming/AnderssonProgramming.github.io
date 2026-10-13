@@ -2,15 +2,15 @@
 
 # 🚀 Andersson David Sánchez Méndez
 
-### Custom Software Engineer — QA Support at Accenture | NASA Space Apps Global Finalist
+### Custom Software Engineering Associate — QA Support at Accenture | Research Assistant at ECI | NASA Space Apps Global Finalist
 
 [![Portfolio](https://img.shields.io/badge/🌐_Portfolio-Live-blue?style=for-the-badge)](https://anderssonprogramming.github.io)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-anderssonsm-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/anderssonsm)
-[![GitHub](https://img.shields.io/badge/GitHub-67_Repos_|_300+_Followers-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/AnderssonProgramming)
+[![GitHub](https://img.shields.io/badge/GitHub-84_Repos_|_290+_Followers-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/AnderssonProgramming)
 
 <br/>
 
-<a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3000&pause=1000&color=3B82F6&center=true&vCenter=true&random=false&width=700&lines=Custom+Software+Engineer+%E2%80%94+QA+Support+at+Accenture;NASA+Space+Apps+Global+Finalist;Quality+Engineering+%26+Test+Automation;Full-Stack+Developer+%26+Systems+Engineering+Student;Enterprise+Architecture+%26+Cloud+Native+Systems" alt="Typing SVG" /></a>
+<a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3000&pause=1000&color=3B82F6&center=true&vCenter=true&random=false&width=700&lines=Custom+Software+Engineer+%E2%80%94+QA+Support+at+Accenture;NASA+Space+Apps+Global+Finalist;Quality+Engineering+%26+Test+Automation;Software+Engineering+Research+Assistant;Full-Stack+Developer+%26+Systems+Engineering+Student;Enterprise+Architecture+%26+Cloud+Native+Systems" alt="Typing SVG" /></a>
 
 <br/>
 
@@ -32,7 +32,7 @@
 
 This is my **enterprise-grade professional portfolio** — a modern, high-performance single-page application showcasing expertise in **quality engineering, full-stack development, cloud architecture, enterprise systems, and AI/ML**. Built with React 19, TypeScript, Tailwind CSS v4, and Framer Motion, designed to reflect professional standards from industry leaders like Accenture, Apple, and AWS.
 
-**67+ public repositories | 300+ GitHub followers | NASA Space Apps Global Finalist**
+**84 public repositories | 290+ GitHub followers | NASA Space Apps Global Finalist (top 45 of 18,000+ teams)**
 
 <div align="center">
 
@@ -54,22 +54,24 @@ This is my **enterprise-grade professional portfolio** — a modern, high-perfor
 
 ## 👨‍💼 Professional Profile
 
-**Role:** Custom Software Engineer — **QA Support** at Accenture (Jul 2026–Present)  
-**Education:** Systems Engineering, Escuela Colombiana de Ingeniería Julio Garavito (Graduating 2027)  
+**Role:** Custom Software Engineering Associate — **QA Support** at Accenture (Jul 2026–Present)  
+**Research:** Research Assistant, Software Engineering Foundations — Escuela Colombiana de Ingeniería (Oct 2026–Present)  
+**Education:** Systems Engineering, Escuela Colombiana de Ingeniería Julio Garavito (Aug 2022 – Jun 2027)  
 **Languages:** Spanish (native), English C1 Advanced (Bilingual)  
 **Expertise:** Quality Engineering & Test Automation, Enterprise Architecture, Cloud-Native Systems, Full-Stack Development, AI/ML, DevSecOps  
-**Achievements:** NASA Space Apps Challenge 2025 Global Finalist, 67 public repositories, 300+ GitHub followers
+**Achievements:** NASA Space Apps Challenge 2025 Global Finalist (top 45 of 18,000+ teams), co-author & presenter at WEEF 2026, Best Academic High School Graduate
 
 ### 🧭 Professional Journey
 
 | Period | Role | Organization |
 |--------|------|--------------|
-| **Jul 2026 – Present** | 🚀 Custom Software Engineer — QA Support | Accenture |
-| **Feb 2026 – Present** | 📚 Academic Monitor — Software Engineering Fundamentals | Escuela Colombiana de Ingeniería Julio Garavito |
-| **Jan 2025 – Present** | 🏛️ University Committee Member | ACOFI (Asociación Colombiana de Facultades de Ingeniería) |
-| **Oct 2025** | 🌍 NASA Space Apps Challenge 2025 — **Global Finalist** (AI/ML Engineer, Team Lead) | NASA |
+| **Jul 2026 – Present** | 🚀 Custom Software Engineering Associate — QA Support | Accenture Colombia |
+| **Oct 2026 – Present** | 🔬 Research Assistant — Software Engineering | Escuela Colombiana de Ingeniería Julio Garavito |
+| **Feb 2026 – Sep 2026** | 📚 Academic Monitor — Software Engineering Fundamentals (MYSD & DOPO) | Escuela Colombiana de Ingeniería Julio Garavito |
 | **Aug 2025 – Dec 2025** | ☕ Academic Monitor — Object-Oriented Programming | Escuela Colombiana de Ingeniería Julio Garavito |
+| **Sep 2025 – Oct 2025** | 🌍 NASA Space Apps Challenge 2025 — **Global Finalist**, top 45 of 18,000+ teams (Software Engineer, ECI Centauri) | NASA |
 | **Feb 2025 – Jun 2025** | 🗄️ Academic Monitor — Data Models and Databases | Escuela Colombiana de Ingeniería Julio Garavito |
+| **Jan 2025 – Present** | 🏛️ University Committee Member | ACOFI (Asociación Colombiana de Facultades de Ingeniería) |
 
 ---
 
@@ -210,12 +212,16 @@ This is my **enterprise-grade professional portfolio** — a modern, high-perfor
 ├── 📂 .github/workflows/
 │   └── 📄 deploy.yml                 # GitHub Actions CI/CD → GitHub Pages
 ├── 📂 public/
-│   ├── 🖼️ profile.png                # Open Graph / social preview image
-│   ├── 🖼️ profile-logo.jfif          # Profile photo
+│   ├── 🖼️ profile.jpg                # Original profile photo (WEEF 2026)
+│   ├── 🖼️ profile-portrait.jpg       # About section portrait (3:4 crop)
+│   ├── 🖼️ profile-avatar.jpg         # Hero avatar
+│   ├── 🖼️ og-image.jpg               # Open Graph / social preview image (1200×630)
+│   ├── 🖼️ profile-logo.jfif          # Navbar / footer logo
 │   ├── 🖼️ eci-centauri-logo.png      # NASA Space Apps badge
 │   ├── 🖼️ favicon.svg                # Site favicon
 │   ├── 📄 CV - ANDERSSON D SANCHEZ M - EN.pdf
-│   └── 📄 CV - ANDERSSON D SANCHEZ M - ES.pdf
+│   ├── 📄 CV - ANDERSSON D SANCHEZ M - ES.pdf
+│   └── 📄 Andersson_Sanchez_CV_ATS.pdf  # ATS-friendly CV
 ├── 📂 src/
 │   ├── 📂 components/
 │   │   ├── 📄 Navbar.tsx             # Navigation with smooth scroll
@@ -411,16 +417,22 @@ Twelve university-level courses spanning enterprise systems, distributed computi
 | Credential | Issuer | Date |
 |-----------|--------|------|
 | 🌩️ **Cloud Foundations, Generative AI Foundations, Machine Learning Foundations** (3 courses) | AWS Academy | Jul 2026 |
+| 🖥️ **Frontend Development Technologies Program (AT&T, Google, GitHub)** | Escuela Colombiana de Ingeniería Julio Garavito | Dec 2025 |
 | ☁️ **Google Cloud Computing Foundations** | Google Cloud | Jul 2025 |
 | 🧠 **AI Generation: The ABC of Generative AI** | Microsoft | Jul 2025 |
 | 🏗️ **AWS Academy Cloud Architecting** | AWS Academy | May 2025 |
 | 🗄️ **Modeling and Theory, Relational Databases and SQL, Advanced Topics in SQL, Semistructured Data** (4 courses) | edX | Jul 2024 |
 | 🐍 **Python for Computer Science** | edX | Jul 2024 |
+| 📗 **Intermediate Excel and Analytical Capabilities Development** | Colsubsidio Educación Tecnológica (CET) | Jun 2024 |
+| 📊 **Data Science** | MinTIC | May 2024 |
 
 **Recognition**
 
-- 🌍 **NASA Space Apps Challenge 2025 — Global Finalist** (ECI-Centauri, AI/ML Engineer & Team Lead)
+- 🌍 **NASA Space Apps Challenge 2025 — Global Finalist** (top 45 of 18,000+ teams, ECI Centauri)
+- 📄 **WEEF 2026 (IFEES & GEDC), Cartagena** — Co-author and presenter of a paper and poster
+- 🔬 **Research Assistant** — Software Engineering Foundations, Escuela Colombiana de Ingeniería
 - 🎓 **Academic Monitor** — Escuela Colombiana de Ingeniería (Software Engineering Fundamentals, POOB, MBDA)
+- 🏅 **Best Academic High School Graduate** — Gimnasio Corazón de María (2021)
 - 📊 **ACOFI University Committee** — Member
 
 ---
@@ -462,7 +474,7 @@ Twelve university-level courses spanning enterprise systems, distributed computi
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-anderssonsm-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/anderssonsm)
 
-[![GitHub](https://img.shields.io/badge/GitHub-67_Repositories-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/AnderssonProgramming)
+[![GitHub](https://img.shields.io/badge/GitHub-84_Repositories-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/AnderssonProgramming)
 
 </div>
 
@@ -480,7 +492,7 @@ This project is open source and available under the **[MIT License](LICENSE)**.
 
 Made with ❤️ and ☕ by **Andersson David Sánchez Méndez**
 
-**Custom Software Engineer — QA Support at Accenture | NASA Space Apps Global Finalist**
+**Custom Software Engineering Associate — QA Support at Accenture | Research Assistant at ECI | NASA Space Apps Global Finalist**
 
 ![Visitors](https://komarev.com/ghpvc/?username=AnderssonProgramming&label=Profile%20Views&color=0e75b6&style=flat)
 
