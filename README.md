@@ -54,7 +54,7 @@ This is my **enterprise-grade professional portfolio** — a modern, high-perfor
 
 ## 👨‍💼 Professional Profile
 
-**Role:** Custom Software Engineering Associate — **QA Support** at Accenture (Jul 2026–Present)  
+**Role:** Custom Software Engineering Associate — **QA Support** at Accenture, BBVA Project (Jul 2026–Present)  
 **Research:** Research Assistant, Software Engineering Foundations — Escuela Colombiana de Ingeniería (Oct 2026–Present)  
 **Education:** Systems Engineering, Escuela Colombiana de Ingeniería Julio Garavito (Aug 2022 – Jun 2027)  
 **Languages:** Spanish (native), English C1 Advanced (Bilingual)  
@@ -65,7 +65,7 @@ This is my **enterprise-grade professional portfolio** — a modern, high-perfor
 
 | Period | Role | Organization |
 |--------|------|--------------|
-| **Jul 2026 – Present** | 🚀 Custom Software Engineering Associate — QA Support | Accenture Colombia |
+| **Jul 2026 – Present** | 🚀 Custom Software Engineering Associate — QA Support (BBVA Project) | Accenture Colombia |
 | **Oct 2026 – Present** | 🔬 Research Assistant — Software Engineering | Escuela Colombiana de Ingeniería Julio Garavito |
 | **Feb 2026 – Sep 2026** | 📚 Academic Monitor — Software Engineering Fundamentals (MYSD & DOPO) | Escuela Colombiana de Ingeniería Julio Garavito |
 | **Aug 2025 – Dec 2025** | ☕ Academic Monitor — Object-Oriented Programming | Escuela Colombiana de Ingeniería Julio Garavito |

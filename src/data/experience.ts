@@ -15,13 +15,13 @@ export const experience: ExperienceEntry[] = [
   {
     id: 'accenture',
     title: { en: 'Custom Software Engineering Associate — QA Support', es: 'Custom Software Engineering Associate — Soporte QA' },
-    company: 'Accenture Colombia',
+    company: 'Accenture Colombia · BBVA Project',
     position: { en: 'Quality Assurance · BPM Process Testing', es: 'Aseguramiento de Calidad · Pruebas de Procesos BPM' },
     startDate: 'Jul 2026',
     endDate: null,
     description: {
-      en: 'Quality assurance for multiple business processes using CAP and Bonita for process administration and BPM workflow management across Community and Enterprise environments. I analyze, design, and execute test cases across the end-to-end transactional flow to validate process quality and system behavior.',
-      es: 'Aseguramiento de calidad para múltiples procesos de negocio usando CAP y Bonita para administración de procesos y gestión de flujos BPM en entornos Community y Enterprise. Analizo, diseño y ejecuto casos de prueba a lo largo del flujo transaccional de extremo a extremo para validar la calidad de los procesos y el comportamiento del sistema.'
+      en: 'Quality assurance for multiple business processes on the BBVA project, using CAP and Bonita for process administration and BPM workflow management across Community and Enterprise environments. I analyze, design, and execute test cases across the end-to-end transactional flow to validate process quality and system behavior.',
+      es: 'Aseguramiento de calidad para múltiples procesos de negocio en el proyecto BBVA, usando CAP y Bonita para administración de procesos y gestión de flujos BPM en entornos Community y Enterprise. Analizo, diseño y ejecuto casos de prueba a lo largo del flujo transaccional de extremo a extremo para validar la calidad de los procesos y el comportamiento del sistema.'
     },
     isCurrent: true,
     icon: '🚀'
