@@ -36,7 +36,7 @@ const Experience = () => {
           <motion.div variants={fadeInUp} className="text-center mb-10 sm:mb-16">
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6">
               <span className={isDark ? 'text-gray-400' : 'text-gray-500'}>{t.experience.titlePrefix}</span>{' '}
-              <span className="bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">{t.experience.titleSuffix}</span>
+              <span className="text-blue-500">{t.experience.titleSuffix}</span>
             </h2>
           </motion.div>
 
@@ -44,7 +44,7 @@ const Experience = () => {
           <div className="relative">
             {/* Vertical line */}
             <div className={`absolute left-4 sm:left-1/2 sm:-translate-x-1/2 top-0 bottom-0 w-1 ${
-              isDark ? 'bg-gradient-to-b from-blue-500/50 to-purple-500/50' : 'bg-gradient-to-b from-blue-400 to-purple-400'
+              isDark ? 'bg-gradient-to-b from-blue-500/50 to-orange-500/50' : 'bg-gradient-to-b from-blue-400 to-orange-400'
             }`}></div>
 
             {/* Timeline Items */}
@@ -64,7 +64,7 @@ const Experience = () => {
                     {/* Circle marker */}
                     <div className={`absolute left-0 sm:left-1/2 sm:-translate-x-1/2 -translate-y-1 sm:translate-y-0 w-10 h-10 rounded-full border-4 ${
                       isDark
-                        ? 'bg-[#0a0a0f] border-blue-500'
+                        ? 'bg-gray-950 border-blue-500'
                         : 'bg-gray-50 border-blue-400'
                     } flex items-center justify-center z-10`}>
                       <span className="text-lg">{item.icon}</span>
@@ -117,7 +117,7 @@ const Experience = () => {
                           )}
                         </div>
 
-                        <h3 className={`text-lg sm:text-xl font-bold mb-1 ${isDark ? 'text-white' : 'text-gray-900'}`}>
+                        <h3 className={`text-lg sm:text-xl font-bold mb-1 ${isDark ? 'text-gray-100' : 'text-gray-900'}`}>
                           {title}
                         </h3>
                         <p className={`text-sm font-medium mb-2 ${isDark ? 'text-blue-400' : 'text-blue-600'}`}>
@@ -129,7 +129,7 @@ const Experience = () => {
                         <p className={`text-xs sm:text-sm leading-relaxed ${isDark ? 'text-gray-500' : 'text-gray-600'}`}>
                           {description}
                         </p>
-                        <p className={`text-xs mt-3 font-medium ${isDark ? 'text-gray-500' : 'text-gray-500'}`}>
+                        <p className={`text-xs mt-3 font-medium ${isDark ? 'text-gray-500' : 'text-gray-600'}`}>
                           {item.startDate} – {item.endDate ?? t.experience.present}
                         </p>
                       </div>

@@ -15,7 +15,7 @@ const Hero = () => {
         isDark ? 'bg-blue-600/20' : 'bg-blue-400/20'
       }`}></div>
       <div className={`absolute bottom-1/4 right-1/4 w-48 sm:w-72 md:w-96 h-48 sm:h-72 md:h-96 rounded-full blur-3xl ${
-        isDark ? 'bg-purple-600/20' : 'bg-purple-400/20'
+        isDark ? 'bg-orange-500/15' : 'bg-orange-400/20'
       }`}></div>
 
       <div className="container mx-auto px-4 sm:px-6 pt-24 sm:pt-20 relative z-10">
@@ -32,17 +32,17 @@ const Hero = () => {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.1 }}
           >
-            <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-blue-500 via-purple-500 to-blue-400 animate-gradient p-[3px]">
+            <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-blue-500 to-orange-500 p-[3px]">
               <img
                 src="/profile-avatar.jpg"
                 alt="Andersson David Sánchez Méndez"
                 width={160}
                 height={160}
-                className={`w-full h-full rounded-full object-cover border-4 ${isDark ? 'border-[#0a0a0f]' : 'border-gray-50'}`}
+                className={`w-full h-full rounded-full object-cover border-4 ${isDark ? 'border-gray-950' : 'border-gray-50'}`}
               />
             </div>
             <span
-              className={`absolute bottom-1 right-1 sm:bottom-2 sm:right-2 w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-green-500 border-2 ${isDark ? 'border-[#0a0a0f]' : 'border-gray-50'}`}
+              className={`absolute bottom-1 right-1 sm:bottom-2 sm:right-2 w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-green-500 border-2 ${isDark ? 'border-gray-950' : 'border-gray-50'}`}
               title="Open to opportunities"
             ></span>
           </motion.div>
@@ -92,19 +92,15 @@ const Hero = () => {
 
           {/* Name */}
           <motion.h1
-            className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black mb-4 sm:mb-6 leading-tight tracking-tight"
+            className="font-display font-normal text-[2.75rem] sm:text-6xl md:text-7xl lg:text-8xl mb-4 sm:mb-6 leading-[1.1] tracking-tight"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
           >
-            <span className={`block bg-clip-text text-transparent pb-1 sm:pb-2 ${
-              isDark
-                ? 'bg-gradient-to-r from-white via-blue-100 to-white'
-                : 'bg-gradient-to-r from-gray-900 via-blue-900 to-gray-900'
-            }`}>
+            <span className={`block pb-1 sm:pb-2 ${isDark ? 'text-gray-100' : 'text-gray-900'}`}>
               ANDERSSON DAVID
             </span>
-            <span className="block bg-gradient-to-r from-blue-400 via-blue-500 to-purple-500 bg-clip-text text-transparent animate-gradient">
+            <span className="block text-blue-500">
               SÁNCHEZ MÉNDEZ
             </span>
           </motion.h1>
@@ -143,10 +139,10 @@ const Hero = () => {
               href={ATS_CV_PATH}
               target="_blank"
               rel="noopener noreferrer"
-              className={`flex items-center justify-center gap-2 w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 border rounded-xl font-semibold text-sm sm:text-base transition-all duration-300 hover:bg-purple-500/10 ${
+              className={`flex items-center justify-center gap-2 w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 border rounded-xl font-semibold text-sm sm:text-base transition-all duration-300 hover:bg-blue-500/10 ${
                 isDark
-                  ? 'border-gray-700 hover:border-purple-500'
-                  : 'border-gray-300 hover:border-purple-500 text-gray-700'
+                  ? 'border-gray-700 hover:border-blue-500'
+                  : 'border-gray-300 hover:border-blue-500 text-gray-700'
               }`}
             >
               <FileText className="w-4 h-4 sm:w-5 sm:h-5" />

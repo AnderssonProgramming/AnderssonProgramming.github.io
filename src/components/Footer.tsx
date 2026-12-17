@@ -1,5 +1,5 @@
 import { Github, Linkedin, Mail, Heart } from 'lucide-react';
-import { en, useLanguage, getCvPath, ATS_CV_PATH } from '../contexts/LanguageContext';
+import { en, useLanguage, getCvPath, ATS_CV_PATH, ATHLETE_SITE_PATH } from '../contexts/LanguageContext';
 import { useTheme } from '../contexts/ThemeContext';
 
 const Footer = () => {
@@ -8,7 +8,7 @@ const Footer = () => {
   const { isEnglish } = useLanguage();
 
   return (
-    <footer className={`border-t ${isDark ? 'bg-[#050508] border-gray-800' : 'bg-white border-gray-200'}`}>
+    <footer className={`border-t ${isDark ? 'bg-gray-950 border-gray-800' : 'bg-white border-gray-200'}`}>
       <div className="container mx-auto px-4 sm:px-6 py-8 sm:py-12">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8">
           {/* Brand */}
@@ -20,7 +20,7 @@ const Footer = () => {
                 className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl object-cover border-2 border-blue-500"
               />
               <span className="font-bold text-lg sm:text-xl">
-                <span className={isDark ? 'text-white' : 'text-gray-900'}>Andersson</span>
+                <span className={isDark ? 'text-gray-100' : 'text-gray-900'}>Andersson</span>
                 <span className="text-blue-400">.dev</span>
               </span>
             </div>
@@ -31,7 +31,7 @@ const Footer = () => {
 
           {/* Quick Links */}
           <div>
-            <h3 className={`font-semibold mb-3 sm:mb-4 text-sm sm:text-base ${isDark ? 'text-white' : 'text-gray-900'}`}>
+            <h3 className={`font-semibold mb-3 sm:mb-4 text-sm sm:text-base ${isDark ? 'text-gray-100' : 'text-gray-900'}`}>
               {en.footer.quickLinks}
             </h3>
             <div className="space-y-2">
@@ -87,12 +87,20 @@ const Footer = () => {
               >
                 {en.footer.atsCV}
               </a>
+              <a
+                href={ATHLETE_SITE_PATH}
+                className={`block pt-2 font-mono uppercase tracking-wider text-[11px] sm:text-xs transition-colors ${
+                  isDark ? 'text-orange-400 hover:text-orange-300' : 'text-orange-700 hover:text-orange-800'
+                }`}
+              >
+                {en.footer.offTheClock}
+              </a>
             </div>
           </div>
 
           {/* Contact */}
           <div>
-            <h3 className={`font-semibold mb-3 sm:mb-4 text-sm sm:text-base ${isDark ? 'text-white' : 'text-gray-900'}`}>
+            <h3 className={`font-semibold mb-3 sm:mb-4 text-sm sm:text-base ${isDark ? 'text-gray-100' : 'text-gray-900'}`}>
               {en.footer.contact}
             </h3>
             <div className="space-y-2 sm:space-y-3">
@@ -110,7 +118,7 @@ const Footer = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`flex items-center gap-2 transition-colors text-xs sm:text-sm ${
-                  isDark ? 'text-gray-400 hover:text-white' : 'text-gray-600 hover:text-gray-900'
+                  isDark ? 'text-gray-400 hover:text-gray-100' : 'text-gray-600 hover:text-gray-900'
                 }`}
               >
                 <Github className="w-3.5 h-3.5 sm:w-4 sm:h-4" />

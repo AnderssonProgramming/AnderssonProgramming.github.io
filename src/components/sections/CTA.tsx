@@ -18,7 +18,7 @@ const CTA = () => {
 
   return (
     <section className="py-16 sm:py-24 relative overflow-hidden">
-      <div className={`absolute inset-0 ${isDark ? 'bg-gradient-to-r from-blue-600/10 to-purple-600/10' : 'bg-gradient-to-r from-blue-100 to-purple-100'}`}></div>
+      <div className={`absolute inset-0 ${isDark ? 'bg-gradient-to-r from-blue-600/10 to-orange-500/10' : 'bg-gradient-to-r from-blue-100 to-orange-100'}`}></div>
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
         <motion.div
           className="max-w-3xl mx-auto text-center"
@@ -27,7 +27,7 @@ const CTA = () => {
           viewport={{ once: false, amount: 0.1 }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className={`text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6 ${isDark ? 'text-white' : 'text-gray-900'}`}>
+          <h2 className={`text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6 ${isDark ? 'text-gray-100' : 'text-gray-900'}`}>
             {t.cta.title}
           </h2>
           <p className={`text-base sm:text-lg mb-6 sm:mb-8 px-2 ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
@@ -41,7 +41,7 @@ const CTA = () => {
               rel="noopener noreferrer"
               className={`flex items-center justify-center gap-2 px-6 sm:px-8 py-3 sm:py-4 rounded-xl font-semibold text-sm sm:text-base transition-all duration-300 ${
                 isDark
-                  ? 'bg-white text-black hover:bg-gray-100'
+                  ? 'bg-gray-100 text-gray-950 hover:bg-white'
                   : 'bg-blue-600 text-white hover:bg-blue-700'
               }`}
             >
@@ -55,7 +55,7 @@ const CTA = () => {
               rel="noopener noreferrer"
               className={`flex items-center justify-center gap-2 px-6 sm:px-8 py-3 sm:py-4 border rounded-xl font-semibold text-sm sm:text-base transition-all duration-300 ${
                 isDark
-                  ? 'border-gray-600 hover:border-white text-white hover:bg-gray-800'
+                  ? 'border-gray-600 hover:border-gray-100 text-gray-100 hover:bg-gray-800'
                   : 'border-gray-400 hover:border-blue-600 text-gray-700 hover:text-blue-600 hover:bg-blue-50'
               }`}
             >
@@ -67,7 +67,7 @@ const CTA = () => {
               onClick={handleCopyEmail}
               className={`flex items-center justify-center gap-2 px-6 sm:px-8 py-3 sm:py-4 border rounded-xl font-semibold text-sm sm:text-base transition-all duration-300 ${
                 isDark
-                  ? 'border-gray-600 hover:border-white text-white hover:bg-gray-800'
+                  ? 'border-gray-600 hover:border-gray-100 text-gray-100 hover:bg-gray-800'
                   : 'border-gray-400 hover:border-blue-600 text-gray-700 hover:text-blue-600 hover:bg-blue-50'
               }`}
             >

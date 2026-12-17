@@ -32,6 +32,9 @@ export const getCvPath = (isEnglish: boolean) =>
 // Plain single-column CV that applicant tracking systems can parse reliably
 export const ATS_CV_PATH = '/Andersson_Sanchez_CV_ATS.pdf';
 
+// Sister site (my-profile-mvp): same origin, same brand tokens
+export const ATHLETE_SITE_PATH = '/my-profile-mvp/';
+
 // English translations only
 export const en = {
   // Navbar
@@ -252,6 +255,7 @@ export const en = {
     contact: 'Contact',
     professionalCV: 'Professional CV',
     atsCV: 'ATS-Friendly CV',
+    offTheClock: 'Off the clock: Gym · HYROX · Basketball →',
     rights: 'All rights reserved.',
     madeWith: 'Made with',
   },

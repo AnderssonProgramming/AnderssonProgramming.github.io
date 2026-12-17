@@ -51,7 +51,7 @@ const TechStack = () => {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
         >
-          <p className={`uppercase tracking-widest text-xs sm:text-sm ${isDark ? 'text-gray-500' : 'text-gray-600'}`}>
+          <p className={`font-mono uppercase tracking-widest text-xs sm:text-sm ${isDark ? 'text-gray-500' : 'text-gray-600'}`}>
             {isEnglish ? en.techstack.title : 'Tecnologías que domino'}
           </p>
         </motion.div>
@@ -61,12 +61,12 @@ const TechStack = () => {
           {/* Gradient masks */}
           <div className={`absolute left-0 top-0 bottom-0 w-16 sm:w-32 z-10 ${
             isDark 
-              ? 'bg-gradient-to-r from-[#0a0a0f] to-transparent' 
+              ? 'bg-gradient-to-r from-gray-950 to-transparent' 
               : 'bg-gradient-to-r from-gray-100 to-transparent'
           }`}></div>
           <div className={`absolute right-0 top-0 bottom-0 w-16 sm:w-32 z-10 ${
             isDark 
-              ? 'bg-gradient-to-l from-[#0a0a0f] to-transparent' 
+              ? 'bg-gradient-to-l from-gray-950 to-transparent' 
               : 'bg-gradient-to-l from-gray-100 to-transparent'
           }`}></div>
 

@@ -23,8 +23,8 @@ const ProjectCard = ({ title, description, tags, image, links, featured }: Proje
       className={`group relative overflow-hidden rounded-xl sm:rounded-2xl border transition-all duration-500 hover:scale-[1.02] ${
         featured 
           ? isDark 
-            ? 'border-blue-500/50 bg-gradient-to-br from-blue-900/20 to-purple-900/20' 
-            : 'border-blue-400 bg-gradient-to-br from-blue-100 to-purple-100 shadow-lg'
+            ? 'border-blue-500/50 bg-gradient-to-br from-blue-900/20 to-orange-900/10' 
+            : 'border-blue-400 bg-gradient-to-br from-blue-50 to-orange-50 shadow-lg'
           : isDark 
             ? 'border-gray-800 bg-gray-900/50 hover:border-blue-500/30' 
             : 'border-gray-200 bg-white shadow-sm hover:border-blue-400 hover:shadow-md'
@@ -32,7 +32,7 @@ const ProjectCard = ({ title, description, tags, image, links, featured }: Proje
     >
       {/* Featured Badge */}
       {featured && (
-        <div className="absolute top-3 right-3 sm:top-4 sm:right-4 z-10 px-2 sm:px-3 py-1 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full text-[10px] sm:text-xs font-semibold text-white">
+        <div className="absolute top-3 right-3 sm:top-4 sm:right-4 z-10 px-2 sm:px-3 py-1 bg-orange-500 rounded-full text-[10px] sm:text-xs font-semibold text-gray-950">
           🏆 NASA Global Finalist
         </div>
       )}

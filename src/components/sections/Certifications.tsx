@@ -36,7 +36,7 @@ const Certifications = () => {
           <motion.div variants={fadeInUp} className="text-center mb-10 sm:mb-16">
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6">
               <span className={isDark ? 'text-gray-400' : 'text-gray-500'}>{t.certifications.titlePrefix}</span>{' '}
-              <span className="bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">{t.certifications.titleSuffix}</span>
+              <span className="text-blue-500">{t.certifications.titleSuffix}</span>
             </h2>
             <p className={`text-base sm:text-lg max-w-2xl mx-auto px-2 ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
               {t.certifications.subtitle}
@@ -69,7 +69,7 @@ const Certifications = () => {
                       {cert.icon}
                     </div>
                     <div className="flex-1">
-                      <h3 className={`text-lg sm:text-xl font-bold mb-1 ${isDark ? 'text-white' : 'text-gray-900'}`}>
+                      <h3 className={`text-lg sm:text-xl font-bold mb-1 ${isDark ? 'text-gray-100' : 'text-gray-900'}`}>
                         {title}
                       </h3>
                       <p className={`text-sm font-medium ${isDark ? 'text-blue-400' : 'text-blue-600'}`}>

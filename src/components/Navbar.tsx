@@ -46,7 +46,7 @@ const Navbar = () => {
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled 
           ? isDark 
-            ? 'bg-[#0a0a0f]/90 backdrop-blur-xl border-b border-gray-800' 
+            ? 'bg-gray-950/90 backdrop-blur-xl border-b border-gray-800' 
             : 'bg-white/90 backdrop-blur-xl border-b border-gray-200 shadow-sm'
           : 'bg-transparent'
       }`}
@@ -61,7 +61,7 @@ const Navbar = () => {
               className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl object-cover border-2 border-blue-500"
             />
             <span className="font-bold text-lg sm:text-xl hidden sm:block">
-              <span className={isDark ? 'text-white' : 'text-gray-900'}>Andersson</span>
+              <span className={isDark ? 'text-gray-100' : 'text-gray-900'}>Andersson</span>
               <span className="text-blue-500">.dev</span>
             </span>
           </Link>
@@ -115,7 +115,7 @@ const Navbar = () => {
               target="_blank"
               rel="noopener noreferrer"
               className={`p-2 transition-colors ${
-                isDark ? 'text-gray-400 hover:text-white' : 'text-gray-500 hover:text-gray-900'
+                isDark ? 'text-gray-400 hover:text-gray-100' : 'text-gray-500 hover:text-gray-900'
               }`}
               aria-label="GitHub"
             >
@@ -209,7 +209,7 @@ const Navbar = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`p-2 transition-colors ${
-                    isDark ? 'text-gray-400 hover:text-white' : 'text-gray-500 hover:text-gray-900'
+                    isDark ? 'text-gray-400 hover:text-gray-100' : 'text-gray-500 hover:text-gray-900'
                   }`}
                   aria-label="GitHub"
                 >

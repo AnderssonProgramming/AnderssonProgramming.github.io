@@ -15,7 +15,7 @@ const Home = () => {
 
   return (
     <div className={`min-h-screen overflow-x-hidden transition-colors duration-300 ${
-      isDark ? 'bg-[#0a0a0f] text-white' : 'bg-gray-50 text-gray-900'
+      isDark ? 'bg-gray-950 text-gray-100' : 'bg-gray-50 text-gray-900'
     }`}>
       <Navbar />
       <Hero />

@@ -37,7 +37,7 @@ const Coursework = () => {
           <motion.div variants={fadeInUp} className="text-center mb-10 sm:mb-16">
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6">
               <span className={isDark ? 'text-gray-400' : 'text-gray-500'}>{t.coursework.titlePrefix}</span>{' '}
-              <span className="bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">{t.coursework.titleSuffix}</span>
+              <span className="text-blue-500">{t.coursework.titleSuffix}</span>
             </h2>
             <p className={`text-base sm:text-lg max-w-3xl mx-auto px-2 ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
               {t.coursework.subtitle}
@@ -60,7 +60,7 @@ const Coursework = () => {
                 }`}
               >
                 {/* Course Name */}
-                <h3 className={`text-base sm:text-lg font-bold mb-2 sm:mb-3 ${isDark ? 'text-white' : 'text-gray-900'}`}>
+                <h3 className={`text-base sm:text-lg font-bold mb-2 sm:mb-3 ${isDark ? 'text-gray-100' : 'text-gray-900'}`}>
                   {course.name}
                 </h3>
 
@@ -76,7 +76,7 @@ const Coursework = () => {
 
                 {/* Skills */}
                 <div className="mb-4">
-                  <p className={`text-xs sm:text-sm font-semibold mb-2 ${isDark ? 'text-purple-400' : 'text-purple-600'}`}>
+                  <p className={`text-xs sm:text-sm font-semibold mb-2 ${isDark ? 'text-orange-400' : 'text-orange-700'}`}>
                     Skills:
                   </p>
                   <div className="flex flex-wrap gap-1.5 sm:gap-2">
@@ -132,7 +132,7 @@ const Coursework = () => {
                 className="w-12 h-12 sm:w-14 sm:h-14 object-contain"
               />
             </div>
-            <h4 className={`text-lg sm:text-xl font-bold mb-2 ${isDark ? 'text-white' : 'text-gray-900'}`}>
+            <h4 className={`text-lg sm:text-xl font-bold mb-2 ${isDark ? 'text-gray-100' : 'text-gray-900'}`}>
               Escuela Colombiana de Ingeniería Julio Garavito
             </h4>
             <p className={`text-sm ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>

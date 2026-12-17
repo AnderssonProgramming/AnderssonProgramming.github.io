@@ -48,7 +48,7 @@ const About = () => {
           : 'bg-white border-gray-200 hover:border-blue-400 shadow-sm hover:shadow-md'
       }`}
     >
-      <div className="text-3xl sm:text-4xl font-black bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent mb-2">
+      <div className="text-3xl sm:text-4xl font-black text-blue-500 mb-2">
         {value}
       </div>
       <div className={`text-xs sm:text-sm font-medium ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
@@ -71,14 +71,14 @@ const About = () => {
           <motion.div variants={fadeInUp} className="text-center mb-10 sm:mb-14">
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold">
               <span className={isDark ? 'text-gray-400' : 'text-gray-500'}>{t.about.titlePrefix}</span>{' '}
-              <span className="bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">{t.about.titleSuffix}</span>
+              <span className="text-blue-500">{t.about.titleSuffix}</span>
             </h2>
           </motion.div>
 
           {/* Photo + Bio */}
           <div className="grid grid-cols-1 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-8 sm:gap-12 items-center mb-12 sm:mb-16">
             <motion.figure variants={fadeInUp} className="relative mx-auto w-full max-w-xs md:max-w-none">
-              <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-blue-500/40 via-purple-500/30 to-transparent blur-2xl" aria-hidden="true"></div>
+              <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-blue-500/40 via-orange-500/20 to-transparent blur-2xl" aria-hidden="true"></div>
               <div className={`relative overflow-hidden rounded-3xl border p-1.5 ${
                 isDark ? 'border-gray-800 bg-gray-900/60' : 'border-gray-200 bg-white shadow-lg'
               }`}>
@@ -91,13 +91,13 @@ const About = () => {
                   className="w-full aspect-[3/4] object-cover rounded-[1.25rem]"
                 />
               </div>
-              <figcaption className={`relative mt-3 text-center text-xs ${isDark ? 'text-gray-500' : 'text-gray-500'}`}>
+              <figcaption className={`relative mt-3 text-center text-xs ${isDark ? 'text-gray-500' : 'text-gray-600'}`}>
                 {t.about.photoCaption}
               </figcaption>
             </motion.figure>
 
             <motion.div variants={fadeInUp} className="text-center md:text-left">
-              <p className={`text-xl sm:text-2xl font-semibold leading-snug mb-5 ${isDark ? 'text-white' : 'text-gray-900'}`}>
+              <p className={`text-xl sm:text-2xl font-semibold leading-snug mb-5 ${isDark ? 'text-gray-100' : 'text-gray-900'}`}>
                 {t.about.intro}
               </p>
               <p className={`text-base sm:text-lg leading-relaxed mb-4 ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
@@ -120,7 +120,7 @@ const About = () => {
                   </span>
                 </span>
                 <span className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold ${
-                  isDark ? 'bg-purple-500/10 border border-purple-500/20 text-purple-300' : 'bg-purple-50 border border-purple-200 text-purple-700'
+                  isDark ? 'bg-orange-500/10 border border-orange-500/20 text-orange-300' : 'bg-orange-50 border border-orange-200 text-orange-700'
                 }`}>
                   <FlaskConical className="w-4 h-4" />
                   Research Assistant at ECI
@@ -171,7 +171,7 @@ const About = () => {
 
           {/* Honors & Recognition */}
           <motion.div variants={fadeInUp} className="mb-12 sm:mb-16">
-            <h3 className={`text-xl sm:text-2xl font-bold mb-5 sm:mb-6 text-center ${isDark ? 'text-white' : 'text-gray-900'}`}>
+            <h3 className={`text-xl sm:text-2xl font-bold mb-5 sm:mb-6 text-center ${isDark ? 'text-gray-100' : 'text-gray-900'}`}>
               {t.about.honors.title}
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
@@ -186,7 +186,7 @@ const About = () => {
                 >
                   <span className="text-2xl sm:text-3xl leading-none" aria-hidden="true">{honor.icon}</span>
                   <div>
-                    <p className={`font-semibold text-sm sm:text-base mb-1 ${isDark ? 'text-white' : 'text-gray-900'}`}>
+                    <p className={`font-semibold text-sm sm:text-base mb-1 ${isDark ? 'text-gray-100' : 'text-gray-900'}`}>
                       {honor.title}
                     </p>
                     <p className={`text-xs sm:text-sm ${isDark ? 'text-gray-500' : 'text-gray-600'}`}>
@@ -223,7 +223,7 @@ const About = () => {
               <p className={`text-sm mb-1 ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
                 {t.about.education.school}
               </p>
-              <p className={`text-xs ${isDark ? 'text-gray-500' : 'text-gray-500'}`}>
+              <p className={`text-xs ${isDark ? 'text-gray-500' : 'text-gray-600'}`}>
                 {t.about.education.period}
               </p>
             </motion.div>
@@ -238,7 +238,7 @@ const About = () => {
               }`}
             >
               <div className={`w-14 h-14 rounded-xl flex items-center justify-center mb-4 ${
-                isDark ? 'bg-purple-500/10 text-purple-400' : 'bg-purple-100 text-purple-600'
+                isDark ? 'bg-orange-500/10 text-orange-400' : 'bg-orange-100 text-orange-700'
               }`}>
                 <Award className="w-8 h-8" />
               </div>
@@ -248,7 +248,7 @@ const About = () => {
               <p className={`text-sm mb-1 ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
                 {t.about.languages.level}
               </p>
-              <p className={`text-xs ${isDark ? 'text-gray-500' : 'text-gray-500'}`}>
+              <p className={`text-xs ${isDark ? 'text-gray-500' : 'text-gray-600'}`}>
                 {t.about.languages.detail}
               </p>
             </motion.div>
