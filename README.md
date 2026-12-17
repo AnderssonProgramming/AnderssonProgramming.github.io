@@ -229,6 +229,8 @@ npm run lighthouse            # Lighthouse CI against dist/ (set CHROME_PATH if 
 
 The cross-site tests serve both sites from one origin, like GitHub Pages (`scripts/serve-sites.mjs` on port 4175). They need the athlete site built in `../my-profile-mvp/dist` (or `SIBLING_DIST`) and skip otherwise.
 
+Screenshots render differently per OS. Linux baselines for CI come from the manual **Update visual baselines** workflow, which commits them to the branch it runs on.
+
 ### Cross-site view transitions
 
 The portfolio and the athlete site share an origin, so navigating between them is animated with cross-document view transitions (`src/styles/site-transitions.css`, `src/lib/site-transitions.ts`; the athlete site keeps identical copies):
@@ -240,14 +242,12 @@ The portfolio and the athlete site share an origin, so navigating between them i
 
 ### Hero splat
 
-Both heroes show the same cloud of soft Gaussian points, lit blue here and orange on the athlete site (, identical in both repos). It is a **placeholder**: a generated jump-shot figure, to be replaced by a real Gaussian-splat scan.
+Both heroes show the same cloud of soft Gaussian points, lit blue here and orange on the athlete site (`src/lib/splat.ts`, identical in both repos). It is a **placeholder**: a generated jump-shot figure, to be replaced by a real Gaussian-splat scan.
 
-- **Portfolio:** plain WebGL2 (), no 3D library. Shown on screens 1360px and wider, and the loop pauses off screen or in a hidden tab. It dissolves as the hero scrolls away.
+- **Portfolio:** plain WebGL2 (`src/components/SplatHero.tsx`), no 3D library. Shown on screens 1360px and wider, and the loop pauses off screen or in a hidden tab. It dissolves as the hero scrolls away.
 - **Athlete site:** drawn inside the existing three.js stage, so there's no second WebGL context.
-- **Quality tiers:**  covers no WebGL2, data saver or a software renderer, and shows the poster  instead.  covers reduced motion and draws one frame.  and  change the point count and resolution.
-- **Overrides:**  forces a tier, for tests and debugging. Visual baselines use , so screenshots don't depend on the GPU.
-
-Screenshots render differently per OS. Linux baselines for CI come from the manual **Update visual baselines** workflow, which commits them to the branch it runs on.
+- **Quality tiers:** `off` covers no WebGL2, data saver or a software renderer, and shows the poster `public/splat/poster.webp` instead. `still` covers reduced motion and draws one frame. `low` and `high` change the point count and resolution.
+- **Overrides:** `?splat=off|still|low|high` forces a tier, for tests and debugging. Visual baselines use `?splat=off`, so screenshots don't depend on the GPU.
 
 ---
 
