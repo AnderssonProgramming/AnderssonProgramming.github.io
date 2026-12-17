@@ -213,9 +213,10 @@ Every pull request and push to `main` runs the **Quality** workflow (`.github/wo
 |---|---|---|
 | End-to-end | Playwright (desktop + Pixel 7) | Content matches `profile.json`, project filters, CVs and `/profile.json` served, images load, safe external links, no console errors |
 | Case studies | Playwright | Every case study renders with its own static HTML and share tags, card → page → back, pager, 404, YouTube loads only on click |
+| Cross-site transitions | Playwright | Portfolio ↔ athlete site: circle reveal from the click, logo and play-card morphs, app already rendered on reveal, plain navigation under reduced motion |
 | Theme | Playwright | Follows the OS until toggled, saved choice wins, theme painted before any app JavaScript (no flash) |
 | Accessibility | axe-core | WCAG 2.1 A/AA + best practices, whole page, dark and light |
-| Visual regression | Playwright screenshots | Hero (both themes), timeline and a case-study header, pixel-exact per OS |
+| Visual regression | Playwright screenshots | Hero (both themes), timeline and a case-study header, per OS, within 150 changed pixels |
 | Performance & SEO | Lighthouse CI | Accessibility 100, SEO 100, best practices ≥ 90, performance ≥ 60, CLS ≤ 0.1 (`lighthouserc.json`) |
 
 ```bash
@@ -224,6 +225,17 @@ npm run test:visual           # screenshot comparison (Windows baselines are com
 npm run test:visual -- --update-snapshots   # after an intended visual change
 npm run lighthouse            # Lighthouse CI against dist/ (set CHROME_PATH if Chrome isn't found)
 ```
+
+The cross-site tests serve both sites from one origin, like GitHub Pages (`scripts/serve-sites.mjs` on port 4175). They need the athlete site built in `../my-profile-mvp/dist` (or `SIBLING_DIST`) and skip otherwise.
+
+### Cross-site view transitions
+
+The portfolio and the athlete site share an origin, so navigating between them is animated with cross-document view transitions (`src/styles/site-transitions.css`, `src/lib/site-transitions.ts`; the athlete site keeps identical copies):
+
+- the arriving site expands in a circle from where the visitor clicked;
+- the logo morphs from one navbar to the other, and an athlete-site play card morphs into its case study's header;
+- when arriving from the other site, the entry script blocks rendering and the app renders synchronously, so the transition reveals the finished page. Direct visits are not blocked;
+- visitors who prefer reduced motion get ordinary navigation.
 
 Screenshots render differently per OS. Linux baselines for CI come from the manual **Update visual baselines** workflow, which commits them to the branch it runs on.
 

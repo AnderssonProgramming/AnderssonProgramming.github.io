@@ -53,7 +53,7 @@ const Navbar = () => {
       <div className="container mx-auto px-4 sm:px-6">
         <div className="flex items-center justify-between h-16 sm:h-20">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
+          <Link to="/" className="site-logo flex items-center gap-2 hover:opacity-80 transition-opacity">
             <img
               src="/profile-logo.jfif"
               alt="Andersson Logo"
