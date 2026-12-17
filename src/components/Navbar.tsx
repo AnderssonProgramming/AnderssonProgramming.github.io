@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react';
+import profile from '../content/profile.json';
 import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Menu, X, Github, Linkedin } from 'lucide-react';
-import { useLanguage, en, getCvPath, ATS_CV_PATH } from '../contexts/LanguageContext';
+import { copy, CV_PATH, ATS_CV_PATH } from '../content/copy';
 import { useTheme } from '../contexts/ThemeContext';
 import ThemeToggle from './ThemeToggle';
 
@@ -10,7 +11,6 @@ const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
-  const { isEnglish } = useLanguage();
   const { isDark } = useTheme();
 
   useEffect(() => {
@@ -22,17 +22,17 @@ const Navbar = () => {
   }, []);
 
   const navLinks = [
-    { name: isEnglish ? en.nav.home : 'Inicio', href: '/', isScroll: false, isExternal: false },
-    { name: isEnglish ? en.nav.about : 'Sobre Mí', href: 'about', isScroll: true, isExternal: false },
-    { name: isEnglish ? en.nav.experience : 'Experiencia', href: 'experience', isScroll: true, isExternal: false },
-    { name: isEnglish ? en.nav.coursework : 'Coursework', href: 'coursework', isScroll: true, isExternal: false },
-    { name: isEnglish ? en.nav.projects : 'Proyectos', href: 'projects', isScroll: true, isExternal: false },
-    { name: isEnglish ? en.nav.certifications : 'Certificaciones', href: 'certifications', isScroll: true, isExternal: false },
-    { name: 'CV', href: getCvPath(isEnglish), isScroll: false, isExternal: true },
+    { name: copy.nav.home, href: '/', isScroll: false, isExternal: false },
+    { name: copy.nav.about, href: 'about', isScroll: true, isExternal: false },
+    { name: copy.nav.experience, href: 'experience', isScroll: true, isExternal: false },
+    { name: copy.nav.coursework, href: 'coursework', isScroll: true, isExternal: false },
+    { name: copy.nav.projects, href: 'projects', isScroll: true, isExternal: false },
+    { name: copy.nav.certifications, href: 'certifications', isScroll: true, isExternal: false },
+    { name: 'CV', href: CV_PATH, isScroll: false, isExternal: true },
   ];
 
   // The desktop bar is already full; the ATS CV is reachable there from Hero, CTA and Footer
-  const mobileNavLinks = [...navLinks, { name: en.nav.atsCV, href: ATS_CV_PATH, isScroll: false, isExternal: true }];
+  const mobileNavLinks = [...navLinks, { name: copy.nav.atsCV, href: ATS_CV_PATH, isScroll: false, isExternal: true }];
 
   const handleNavClick = (href: string) => {
     document.getElementById(href)?.scrollIntoView({ behavior: 'smooth' });
@@ -111,7 +111,7 @@ const Navbar = () => {
           <div className="hidden md:flex items-center gap-3">
             <ThemeToggle />
             <a
-              href="https://github.com/AnderssonProgramming"
+              href={profile.links.github}
               target="_blank"
               rel="noopener noreferrer"
               className={`p-2 transition-colors ${
@@ -122,7 +122,7 @@ const Navbar = () => {
               <Github className="w-5 h-5" />
             </a>
             <a
-              href="https://www.linkedin.com/in/anderssonsm"
+              href={profile.links.linkedin}
               target="_blank"
               rel="noopener noreferrer"
               className={`p-2 transition-colors ${
@@ -133,12 +133,12 @@ const Navbar = () => {
               <Linkedin className="w-5 h-5" />
             </a>
             <a
-              href={getCvPath(isEnglish)}
+              href={CV_PATH}
               target="_blank"
               rel="noopener noreferrer"
               className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium transition-colors"
             >
-              {isEnglish ? en.nav.viewCV : 'Ver CV'}
+              {copy.nav.viewCV}
             </a>
           </div>
 
@@ -146,8 +146,12 @@ const Navbar = () => {
           <div className="flex md:hidden items-center gap-2">
             <ThemeToggle />
             <button
+              type="button"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className={`p-2 ${isDark ? 'text-gray-400' : 'text-gray-600'}`}
+              aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={isMobileMenuOpen}
+              aria-controls="mobile-menu"
             >
               {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -157,6 +161,7 @@ const Navbar = () => {
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
           <motion.div
+            id="mobile-menu"
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
@@ -205,7 +210,7 @@ const Navbar = () => {
               )}
               <div className={`flex gap-4 pt-4 border-t ${isDark ? 'border-gray-800' : 'border-gray-200'}`}>
                 <a
-                  href="https://github.com/AnderssonProgramming"
+                  href={profile.links.github}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`p-2 transition-colors ${
@@ -216,7 +221,7 @@ const Navbar = () => {
                   <Github className="w-5 h-5" />
                 </a>
                 <a
-                  href="https://www.linkedin.com/in/anderssonsm"
+                  href={profile.links.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`p-2 transition-colors ${

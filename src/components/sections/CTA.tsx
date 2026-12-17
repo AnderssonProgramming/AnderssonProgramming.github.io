@@ -1,17 +1,17 @@
 import { useState } from 'react';
+import profile from '../../content/profile.json';
 import { motion } from 'framer-motion';
 import { Download, Mail, Check, FileText } from 'lucide-react';
-import { useLanguage, en, es, getCvPath, ATS_CV_PATH } from '../../contexts/LanguageContext';
+import { copy, CV_PATH, ATS_CV_PATH } from '../../content/copy';
 import { useTheme } from '../../contexts/ThemeContext';
 
 const CTA = () => {
-  const { isEnglish } = useLanguage();
   const { isDark } = useTheme();
-  const t = isEnglish ? en : es;
+  const t = copy;
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText('anderssondavidsanchez@gmail.com');
+    navigator.clipboard.writeText(profile.person.email);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -24,7 +24,7 @@ const CTA = () => {
           className="max-w-3xl mx-auto text-center"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.1 }}
+          viewport={{ once: true, amount: 0.1 }}
           transition={{ duration: 0.6 }}
         >
           <h2 className={`text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6 ${isDark ? 'text-gray-100' : 'text-gray-900'}`}>
@@ -36,7 +36,7 @@ const CTA = () => {
 
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center px-4">
             <a
-              href={getCvPath(isEnglish)}
+              href={CV_PATH}
               target="_blank"
               rel="noopener noreferrer"
               className={`flex items-center justify-center gap-2 px-6 sm:px-8 py-3 sm:py-4 rounded-xl font-semibold text-sm sm:text-base transition-all duration-300 ${
@@ -87,12 +87,12 @@ const CTA = () => {
 
           <div className={`mt-8 sm:mt-10 pt-8 sm:pt-10 border-t ${isDark ? 'border-gray-700' : 'border-gray-300'}`}>
             <p className={`text-xs sm:text-sm ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
-              {isEnglish ? "Or contact me directly:" : "O contáctame directamente:"}{' '}
+              {t.cta.contactDirectly}{' '}
               <a
-                href="mailto:anderssondavidsanchez@gmail.com"
+                href={`mailto:${profile.person.email}`}
                 className={`font-semibold ${isDark ? 'text-blue-400 hover:text-blue-300' : 'text-blue-600 hover:text-blue-700'}`}
               >
-                anderssondavidsanchez@gmail.com
+                {profile.person.email}
               </a>
             </p>
           </div>

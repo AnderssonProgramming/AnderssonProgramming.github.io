@@ -46,7 +46,7 @@ This is my **enterprise-grade professional portfolio** — a modern, high-perfor
 | 🎬 **Animated** | Smooth Framer Motion animations with accessibility (prefers-reduced-motion) |
 | 🌙 **Dark/Light Theme** | Persistent theme with localStorage, respects system preference |
 | 📊 **8 Sections** | Hero → About → Experience → Coursework → Tech Stack → Projects → Certifications → CTA |
-| 📄 **Professional CV** | Downloadable PDF in English and Spanish, print-ready formatting |
+| 📄 **Professional CV** | Designed PDF plus an ATS-friendly version, print-ready formatting |
 
 </div>
 
@@ -226,7 +226,6 @@ This is my **enterprise-grade professional portfolio** — a modern, high-perfor
 │   │   ├── 📄 Navbar.tsx             # Navigation with smooth scroll
 │   │   ├── 📄 Footer.tsx             # Footer with links & socials
 │   │   ├── 📄 ThemeToggle.tsx        # Dark/Light theme switcher
-│   │   ├── 📄 ProjectCard.tsx        # Reusable project card
 │   │   ├── 📄 TechStack.tsx          # Animated tech marquee
 │   │   └── 📂 sections/
 │   │       ├── 📄 Hero.tsx           # Hero section with badges
@@ -236,18 +235,22 @@ This is my **enterprise-grade professional portfolio** — a modern, high-perfor
 │   │       ├── 📄 Projects.tsx       # Filterable project grid (12 projects)
 │   │       ├── 📄 Certifications.tsx # Industry certifications
 │   │       └── 📄 CTA.tsx            # Call-to-action section
+│   ├── 📂 content/
+│   │   ├── 📄 profile.json           # Shared facts (roles, dates, projects, links), published at /profile.json
+│   │   └── 📄 copy.ts                # Site copy (English) + CV paths
 │   ├── 📂 data/
-│   │   ├── 📄 projects.ts            # Project catalog + categories
-│   │   ├── 📄 experience.ts          # Professional timeline entries
+│   │   ├── 📄 projects.ts            # Typed view of profile.json projects + categories
+│   │   ├── 📄 experience.ts          # Typed view of profile.json timeline + date formatting
 │   │   ├── 📄 certifications.ts      # Certification records
 │   │   └── 📄 techstack.ts           # Technology list by category
 │   ├── 📂 contexts/
-│   │   ├── 📄 LanguageContext.tsx    # Content strings (English) + CV paths
-│   │   └── 📄 ThemeContext.tsx       # Dark/Light theme state
+│   │   └── 📄 ThemeContext.tsx       # Dark/Light theme state (follows the OS until toggled)
 │   ├── 📂 pages/
 │   │   └── 📄 Home.tsx               # Single-page composition of all sections
 │   ├── 📄 App.tsx                    # Router shell (HashRouter)
-│   ├── 📄 index.css                  # Global styles & animations
+│   ├── 📂 styles/
+│   │   └── 📄 brand-tokens.css       # Brand tokens shared with my-profile-mvp
+│   ├── 📄 index.css                  # Tailwind theme mapped to brand tokens, global styles
 │   └── 📄 main.tsx                   # React entry point
 ├── 📄 index.html                     # HTML template + SEO/Open Graph meta
 ├── 📄 package.json                   # Dependencies
@@ -318,7 +321,7 @@ npm run lint
 
 ### Theme System
 
-- **Dark Mode:** Default primary theme (`#0A0A0F` background with blue/purple accents)
+- **Dark Mode:** Default primary theme (`#07070A` ink background, warm neutrals, brand blue with orange accents; see `src/styles/brand-tokens.css`)
 - **Light Mode:** Professional light variant (`#F9FAFB` background)
 - **Persistence:** Theme preference saved to localStorage
 - **System Preference:** Respects `prefers-color-scheme` media query on first visit

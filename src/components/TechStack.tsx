@@ -1,9 +1,8 @@
 import { motion } from 'framer-motion';
-import { useLanguage, en } from '../contexts/LanguageContext';
+import { copy } from '../content/copy';
 import { useTheme } from '../contexts/ThemeContext';
 
 const TechStack = () => {
-  const { isEnglish } = useLanguage();
   const { isDark } = useTheme();
   const technologies = [
     // Web Development
@@ -52,7 +51,7 @@ const TechStack = () => {
           viewport={{ once: true }}
         >
           <p className={`font-mono uppercase tracking-widest text-xs sm:text-sm ${isDark ? 'text-gray-500' : 'text-gray-600'}`}>
-            {isEnglish ? en.techstack.title : 'Tecnologías que domino'}
+            {copy.techstack.title}
           </p>
         </motion.div>
 

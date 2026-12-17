@@ -1,12 +1,12 @@
 import { motion } from 'framer-motion';
+import profile from '../../content/profile.json';
 import { Github, Linkedin, Mail, Download, ExternalLink, ChevronDown, FileText } from 'lucide-react';
-import { useLanguage, en, es, getCvPath, ATS_CV_PATH } from '../../contexts/LanguageContext';
+import { copy, CV_PATH, ATS_CV_PATH } from '../../content/copy';
 import { useTheme } from '../../contexts/ThemeContext';
 
 const Hero = () => {
-  const { isEnglish } = useLanguage();
   const { isDark } = useTheme();
-  const t = isEnglish ? en : es;
+  const t = copy;
 
   return (
     <section className={`relative min-h-screen flex items-center justify-center px-4 sm:px-6 ${isDark ? 'bg-grid' : 'bg-grid-light'}`}>
@@ -125,7 +125,7 @@ const Hero = () => {
             transition={{ delay: 0.7 }}
           >
             <a
-              href={getCvPath(isEnglish)}
+              href={CV_PATH}
               target="_blank"
               rel="noopener noreferrer"
               className="group flex items-center justify-center gap-2 w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 text-white rounded-xl font-semibold text-sm sm:text-base transition-all duration-300 transform hover:scale-105 glow"
@@ -169,7 +169,7 @@ const Hero = () => {
             transition={{ delay: 0.9 }}
           >
             <a
-              href="https://github.com/AnderssonProgramming"
+              href={profile.links.github}
               target="_blank"
               rel="noopener noreferrer"
               className={`p-2.5 sm:p-3 rounded-xl transition-all duration-300 hover:scale-110 ${
@@ -182,7 +182,7 @@ const Hero = () => {
               <Github className={`w-5 h-5 sm:w-6 sm:h-6 ${isDark ? '' : 'text-gray-700'}`} />
             </a>
             <a
-              href="https://www.linkedin.com/in/anderssonsm"
+              href={profile.links.linkedin}
               target="_blank"
               rel="noopener noreferrer"
               className={`p-2.5 sm:p-3 rounded-xl transition-all duration-300 hover:scale-110 ${
@@ -195,7 +195,7 @@ const Hero = () => {
               <Linkedin className="w-5 h-5 sm:w-6 sm:h-6" />
             </a>
             <a
-              href="mailto:anderssondavidsanchez@gmail.com"
+              href={`mailto:${profile.person.email}`}
               className={`p-2.5 sm:p-3 rounded-xl transition-all duration-300 hover:scale-110 ${
                 isDark
                   ? 'bg-gray-800/50 hover:bg-gray-700'

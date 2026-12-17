@@ -1,42 +1,25 @@
-import { createContext, useContext } from 'react';
-import type { ReactNode } from 'react';
+import profile from './profile.json';
 
-interface LanguageContextType {
-  language: 'en';
-  isEnglish: boolean;
-}
+/*
+ * Site copy for the portfolio (English only). Facts shared with the athlete site
+ * (headline, roles, achievements, links) come from profile.json, so the two sites
+ * can't disagree. Wording that only this site uses lives here.
+ */
 
-const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
+const nasa = profile.achievements.nasaSpaceApps;
+// Every non-milestone entry in the experience timeline is a role
+const roleCount = profile.experience.filter((e) => !e.milestone).length;
 
-export const LanguageProvider = ({ children }: { children: ReactNode }) => {
-  return (
-    <LanguageContext.Provider value={{ language: 'en', isEnglish: true }}>
-      {children}
-    </LanguageContext.Provider>
-  );
-};
+/** Root-relative path of a URL on this site, e.g. a CV in /public */
+const sitePath = (url: string) => decodeURI(new URL(url).pathname);
 
-export const useLanguage = () => {
-  const context = useContext(LanguageContext);
-  if (context === undefined) {
-    throw new Error('useLanguage must be used within a LanguageProvider');
-  }
-  return context;
-};
-
-export const getCvPath = (isEnglish: boolean) =>
-  isEnglish
-    ? '/CV - ANDERSSON D SANCHEZ M - EN.pdf'
-    : '/CV - ANDERSSON D SANCHEZ M - ES.pdf';
-
+export const CV_PATH = sitePath(profile.links.cv);
 // Plain single-column CV that applicant tracking systems can parse reliably
-export const ATS_CV_PATH = '/Andersson_Sanchez_CV_ATS.pdf';
-
+export const ATS_CV_PATH = sitePath(profile.links.atsCv);
 // Sister site (my-profile-mvp): same origin, same brand tokens
-export const ATHLETE_SITE_PATH = '/my-profile-mvp/';
+export const ATHLETE_SITE_PATH = sitePath(profile.links.athlete);
 
-// English translations only
-export const en = {
+export const copy = {
   // Navbar
   nav: {
     home: 'Home',
@@ -55,7 +38,7 @@ export const en = {
   hero: {
     badge: 'NASA Space Apps Global Finalist',
     accentureBadge: 'Custom Software Engineering Associate — QA Support at Accenture',
-    subtitle: 'QA Engineer at Accenture · Software Engineering Research Assistant · Full-Stack Developer',
+    subtitle: profile.headline.join(' · '),
     viewCV: 'View Professional CV',
     viewAtsCV: 'ATS-Friendly CV',
     viewProjects: 'View Projects',
@@ -72,8 +55,8 @@ export const en = {
     stats: {
       repos: 'Public Repositories',
       followers: 'GitHub Followers',
-      nasa: { value: 'Top 45', label: 'NASA Space Apps · 18,000+ teams' },
-      roles: { value: '5', label: 'Professional & Academic Roles' },
+      nasa: { value: `Top ${nasa.rank}`, label: `NASA Space Apps · ${nasa.teams} teams` },
+      roles: { value: String(roleCount), label: 'Professional & Academic Roles' },
     },
     honors: {
       title: 'Honors & Recognition',
@@ -238,6 +221,7 @@ export const en = {
     title: 'Ready to collaborate?',
     subtitle: 'Open to new opportunities, challenging projects, and technical discussions. Let\'s build something great.',
     downloadCV: 'Download CV',
+    contactDirectly: 'Or contact me directly:',
     downloadAtsCV: 'ATS-Friendly CV',
     contact: 'Contact Me',
     copiedEmail: 'Email copied to clipboard!',
@@ -260,7 +244,3 @@ export const en = {
     madeWith: 'Made with',
   },
 };
-
-// English-only: provide 'es' as alias to 'en' for backwards compatibility
-// This way all isEnglish ternaries will show English content
-export const es = en;

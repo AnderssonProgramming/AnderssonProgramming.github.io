@@ -1,13 +1,12 @@
 import { motion } from 'framer-motion';
 import { ClipboardCheck, Code2, Cpu, Database, Shield, Award, BookOpen, FlaskConical } from 'lucide-react';
-import { useLanguage, en, es } from '../../contexts/LanguageContext';
+import { copy } from '../../content/copy';
 import { useTheme } from '../../contexts/ThemeContext';
 import { useGitHubStats } from '../../hooks/useGitHubStats';
 
 const About = () => {
-  const { isEnglish } = useLanguage();
   const { isDark } = useTheme();
-  const t = isEnglish ? en : es;
+  const t = copy;
   const github = useGitHubStats();
 
   const stats = [
@@ -64,7 +63,7 @@ const About = () => {
           className="max-w-5xl mx-auto"
           initial="initial"
           whileInView="animate"
-          viewport={{ once: false, amount: 0.1 }}
+          viewport={{ once: true, amount: 0.1 }}
           variants={staggerContainer}
         >
           {/* Section Header */}

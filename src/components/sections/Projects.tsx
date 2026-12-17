@@ -2,14 +2,13 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Github, ExternalLink } from 'lucide-react';
 import type { ProjectCategory } from '../../data/projects';
-import { useLanguage, en, es } from '../../contexts/LanguageContext';
+import { copy } from '../../content/copy';
 import { useTheme } from '../../contexts/ThemeContext';
 import { projects } from '../../data/projects';
 
 const Projects = () => {
-  const { isEnglish } = useLanguage();
   const { isDark } = useTheme();
-  const t = isEnglish ? en : es;
+  const t = copy;
 
   const [activeCategory, setActiveCategory] = useState<ProjectCategory | 'all'>('all');
 
@@ -61,14 +60,14 @@ const Projects = () => {
       {/* Featured Badge */}
       {project.featured && (
         <div className="absolute top-3 right-3 sm:top-4 sm:right-4 z-10 px-2 sm:px-3 py-1 bg-orange-500 rounded-full text-[10px] sm:text-xs font-semibold text-gray-950">
-          🏆 {isEnglish ? 'Featured' : 'Destacado'}
+          🏆 {'Featured'}
         </div>
       )}
 
       {/* Content */}
       <div className="p-4 sm:p-6">
         {/* Icon */}
-        <div className="text-4xl sm:text-5xl mb-3 sm:mb-4">{project.image}</div>
+        <div className="text-4xl sm:text-5xl mb-3 sm:mb-4">{project.icon}</div>
 
         {/* Title */}
         <h3 className={`text-lg sm:text-xl font-bold mb-2 transition-colors ${
@@ -83,7 +82,7 @@ const Projects = () => {
         <p className={`text-xs sm:text-sm mb-3 sm:mb-4 leading-relaxed ${
           isDark ? 'text-gray-400' : 'text-gray-600'
         }`}>
-          {isEnglish ? project.description.en : project.description.es}
+          {project.description}
         </p>
 
         {/* Tags */}
@@ -137,7 +136,7 @@ const Projects = () => {
           className="max-w-6xl mx-auto"
           initial="initial"
           whileInView="animate"
-          viewport={{ once: false, amount: 0.1 }}
+          viewport={{ once: true, amount: 0.1 }}
           variants={staggerContainer}
         >
           {/* Section Header */}

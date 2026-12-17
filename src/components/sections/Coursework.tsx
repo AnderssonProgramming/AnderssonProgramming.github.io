@@ -1,11 +1,11 @@
 import { motion } from 'framer-motion';
 import { Github } from 'lucide-react';
-import { en } from '../../contexts/LanguageContext';
+import { copy } from '../../content/copy';
 import { useTheme } from '../../contexts/ThemeContext';
 
 const Coursework = () => {
   const { isDark } = useTheme();
-  const t = en;
+  const t = copy;
 
   const fadeInUp = {
     initial: { opacity: 0, y: 60 },
@@ -30,7 +30,7 @@ const Coursework = () => {
           className="max-w-5xl mx-auto"
           initial="initial"
           whileInView="animate"
-          viewport={{ once: false, amount: 0.1 }}
+          viewport={{ once: true, amount: 0.1 }}
           variants={staggerContainer}
         >
           {/* Section Header */}
