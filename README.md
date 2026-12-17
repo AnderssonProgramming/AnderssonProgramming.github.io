@@ -205,6 +205,30 @@ This is my **enterprise-grade professional portfolio** — a modern, high-perfor
 
 ---
 
+## ✅ Quality & Testing
+
+Every pull request and push to `main` runs the **Quality** workflow (`.github/workflows/quality.yml`):
+
+| Check | Tool | What it guards |
+|---|---|---|
+| End-to-end | Playwright (desktop + Pixel 7) | Content matches `profile.json`, project filters, CVs and `/profile.json` served, images load, safe external links, no console errors |
+| Theme | Playwright | Follows the OS until toggled, saved choice wins, theme painted before any app JavaScript (no flash) |
+| Accessibility | axe-core | WCAG 2.1 A/AA + best practices, whole page, dark and light |
+| Visual regression | Playwright screenshots | Hero (both themes) and timeline, pixel-exact per OS |
+| Performance & SEO | Lighthouse CI | Accessibility 100, SEO 100, best practices ≥ 90, performance ≥ 60, CLS ≤ 0.1 (`lighthouserc.json`) |
+
+```bash
+npm run build && npm test     # e2e + theme + accessibility (uses your installed Chrome)
+npm run test:visual           # screenshot comparison (Windows baselines are committed)
+npm run test:visual -- --update-snapshots   # after an intended visual change
+npm run lighthouse            # Lighthouse CI against dist/ (set CHROME_PATH if Chrome isn't found)
+```
+
+Screenshots render differently per OS. Linux baselines for CI come from the manual **Update visual baselines** workflow, which commits them to the branch it runs on.
+
+---
+
+
 ## 📁 Project Structure
 
 ```
