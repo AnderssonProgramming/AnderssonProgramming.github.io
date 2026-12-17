@@ -127,7 +127,7 @@ const Coursework = () => {
             {/* ECI Logo */}
             <div className="flex items-center justify-center gap-3 mb-4">
               <img
-                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZaGQkxh_cU7jGPQa42QYi18qhqetK-_TaooDNFXMA5cikGaD3kx7QVQ6T&s=10"
+                src="/eci-logo.jpg"
                 alt="Escuela Colombiana de Ingeniería"
                 className="w-12 h-12 sm:w-14 sm:h-14 object-contain"
               />

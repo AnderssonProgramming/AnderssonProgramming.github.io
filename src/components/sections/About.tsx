@@ -110,7 +110,7 @@ const About = () => {
                   isDark ? 'bg-gray-800/50 border border-gray-700' : 'bg-white border border-gray-200 shadow-sm'
                 }`}>
                   <img
-                    src="https://media.licdn.com/dms/image/v2/D4D0BAQEPzzIQRIaKqg/company-logo_200_200/B4DZfGFcexGYAU-/0/1751375006033/accenture_colombia_logo?e=2147483647&v=beta&t=f1M_RXCKmhdzytEeR1e_kmAcga98-ulmXHOw9Bn5V8A"
+                    src="/accenture-logo.jpg"
                     alt="Accenture"
                     className="w-5 h-5 object-contain"
                   />

@@ -218,6 +218,8 @@ This is my **enterprise-grade professional portfolio** — a modern, high-perfor
 │   ├── 🖼️ og-image.jpg               # Open Graph / social preview image (1200×630)
 │   ├── 🖼️ profile-logo.jfif          # Navbar / footer logo
 │   ├── 🖼️ eci-centauri-logo.png      # NASA Space Apps badge
+│   ├── 🖼️ accenture-logo.jpg         # Accenture badge (self-hosted)
+│   ├── 🖼️ eci-logo.jpg               # Escuela Colombiana de Ingeniería logo (self-hosted)
 │   ├── 🖼️ favicon.svg                # Site favicon
 │   ├── 📄 CV - ANDERSSON D SANCHEZ M - EN.pdf  # Designed CV
 │   └── 📄 Andersson_Sanchez_CV_ATS.pdf  # ATS-friendly CV
