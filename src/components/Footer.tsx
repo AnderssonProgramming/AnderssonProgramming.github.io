@@ -21,7 +21,7 @@ const Footer = () => {
               />
               <span className="font-bold text-lg sm:text-xl">
                 <span className={isDark ? 'text-gray-100' : 'text-gray-900'}>Andersson</span>
-                <span className="text-blue-400">.dev</span>
+                <span className={isDark ? 'text-blue-400' : 'text-blue-600'}>.dev</span>
               </span>
             </div>
             <p className={`text-xs sm:text-sm leading-relaxed ${isDark ? 'text-gray-500' : 'text-gray-600'}`}>

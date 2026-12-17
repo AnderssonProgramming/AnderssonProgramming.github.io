@@ -1,6 +1,9 @@
 @import "tailwindcss";
 @import "./styles/brand-tokens.css";
 
+/* `dark:` follows the theme class set by index.html and the toggle, not the OS setting */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /*
  * Tailwind palettes remapped to the shared brand tokens, so existing
  * gray-*, blue-*, orange-* utilities render the same colours as my-profile-mvp.

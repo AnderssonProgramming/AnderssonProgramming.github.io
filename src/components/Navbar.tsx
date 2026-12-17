@@ -62,7 +62,7 @@ const Navbar = () => {
             />
             <span className="font-bold text-lg sm:text-xl hidden sm:block">
               <span className={isDark ? 'text-gray-100' : 'text-gray-900'}>Andersson</span>
-              <span className="text-blue-500">.dev</span>
+              <span className="text-blue-600 dark:text-blue-400">.dev</span>
             </span>
           </Link>
 
@@ -73,7 +73,7 @@ const Navbar = () => {
                 <button
                   key={link.name}
                   onClick={() => handleNavClick(link.href)}
-                  className={`text-sm font-medium transition-colors hover:text-blue-500 ${
+                  className={`text-sm font-medium transition-colors hover:text-blue-600 dark:hover:text-blue-400 ${
                     isDark ? 'text-gray-300' : 'text-gray-600'
                   }`}
                 >
@@ -85,7 +85,7 @@ const Navbar = () => {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`text-sm font-medium transition-colors hover:text-blue-500 ${
+                  className={`text-sm font-medium transition-colors hover:text-blue-600 dark:hover:text-blue-400 ${
                     isDark ? 'text-gray-300' : 'text-gray-600'
                   }`}
                 >
@@ -95,9 +95,9 @@ const Navbar = () => {
                 <Link
                   key={link.name}
                   to={link.href}
-                  className={`text-sm font-medium transition-colors hover:text-blue-500 ${
+                  className={`text-sm font-medium transition-colors hover:text-blue-600 dark:hover:text-blue-400 ${
                     location.pathname === link.href 
-                      ? 'text-blue-500' 
+                      ? 'text-blue-600 dark:text-blue-400'
                       : isDark ? 'text-gray-300' : 'text-gray-600'
                   }`}
                 >
@@ -176,7 +176,7 @@ const Navbar = () => {
                       setIsMobileMenuOpen(false);
                       handleNavClick(link.href);
                     }}
-                    className={`transition-colors py-2 text-left hover:text-blue-500 ${
+                    className={`transition-colors py-2 text-left hover:text-blue-600 dark:hover:text-blue-400 ${
                       isDark ? 'text-gray-300' : 'text-gray-600'
                     }`}
                   >
@@ -189,7 +189,7 @@ const Navbar = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className={`transition-colors py-2 hover:text-blue-500 ${
+                    className={`transition-colors py-2 hover:text-blue-600 dark:hover:text-blue-400 ${
                       isDark ? 'text-gray-300' : 'text-gray-600'
                     }`}
                   >
@@ -200,7 +200,7 @@ const Navbar = () => {
                     key={link.name}
                     to={link.href}
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className={`transition-colors py-2 hover:text-blue-500 ${
+                    className={`transition-colors py-2 hover:text-blue-600 dark:hover:text-blue-400 ${
                       isDark ? 'text-gray-300' : 'text-gray-600'
                     }`}
                   >

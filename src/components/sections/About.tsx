@@ -4,6 +4,31 @@ import { copy } from '../../content/copy';
 import { useTheme } from '../../contexts/ThemeContext';
 import { useGitHubStats } from '../../hooks/useGitHubStats';
 
+const fadeInUp = {
+  initial: { opacity: 0, y: 60 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.6 }
+};
+
+// Module scope: a component defined inside About would remount on every render (e.g. when GitHub stats arrive)
+const StatCard = ({ label, value, isDark }: { label: string; value: string; isDark: boolean }) => (
+  <motion.div
+    variants={fadeInUp}
+    className={`p-4 sm:p-6 border rounded-2xl transition-all duration-300 text-center ${
+      isDark
+        ? 'bg-gray-900/50 border-gray-800 hover:border-blue-500/50'
+        : 'bg-white border-gray-200 hover:border-blue-400 shadow-sm hover:shadow-md'
+    }`}
+  >
+    <div className="text-3xl sm:text-4xl font-black text-blue-500 mb-2">
+      {value}
+    </div>
+    <div className={`text-xs sm:text-sm font-medium ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
+      {label}
+    </div>
+  </motion.div>
+);
+
 const About = () => {
   const { isDark } = useTheme();
   const t = copy;
@@ -15,12 +40,6 @@ const About = () => {
     t.about.stats.nasa,
     t.about.stats.roles,
   ];
-
-  const fadeInUp = {
-    initial: { opacity: 0, y: 60 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.6 }
-  };
 
   const staggerContainer = {
     animate: {
@@ -38,23 +57,6 @@ const About = () => {
     { icon: <Shield className="w-8 h-8" />, name: t.skills.items[4].name, description: t.skills.items[4].description }
   ];
 
-  const StatCard = ({ label, value }: { label: string; value: string }) => (
-    <motion.div
-      variants={fadeInUp}
-      className={`p-4 sm:p-6 border rounded-2xl transition-all duration-300 text-center ${
-        isDark
-          ? 'bg-gray-900/50 border-gray-800 hover:border-blue-500/50'
-          : 'bg-white border-gray-200 hover:border-blue-400 shadow-sm hover:shadow-md'
-      }`}
-    >
-      <div className="text-3xl sm:text-4xl font-black text-blue-500 mb-2">
-        {value}
-      </div>
-      <div className={`text-xs sm:text-sm font-medium ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
-        {label}
-      </div>
-    </motion.div>
-  );
 
   return (
     <section id="about" className="py-16 sm:py-24 relative">
@@ -134,7 +136,7 @@ const About = () => {
             variants={staggerContainer}
           >
             {stats.map((stat) => (
-              <StatCard key={stat.label} label={stat.label} value={stat.value} />
+              <StatCard key={stat.label} label={stat.label} value={stat.value} isDark={isDark} />
             ))}
           </motion.div>
 

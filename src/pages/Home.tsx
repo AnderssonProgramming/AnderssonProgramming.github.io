@@ -18,14 +18,16 @@ const Home = () => {
       isDark ? 'bg-gray-950 text-gray-100' : 'bg-gray-50 text-gray-900'
     }`}>
       <Navbar />
-      <Hero />
-      <About />
-      <Experience />
-      <Coursework />
-      <TechStack />
-      <Projects />
-      <Certifications />
-      <CTA />
+      <main>
+        <Hero />
+        <About />
+        <Experience />
+        <Coursework />
+        <TechStack />
+        <Projects />
+        <Certifications />
+        <CTA />
+      </main>
       <Footer />
     </div>
   );
