@@ -19,6 +19,8 @@ export interface Diagram {
 
 export interface Media {
   src: string;
+  width: number;
+  height: number;
   alt: string;
   caption: string;
   credit: string;

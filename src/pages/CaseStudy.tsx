@@ -146,8 +146,8 @@ const CaseStudy = () => {
               <img
                 src={hero.src}
                 alt={hero.alt}
-                width={1280}
-                height={800}
+                width={hero.width}
+                height={hero.height}
                 style={transition}
                 className="w-full rounded-2xl border border-gray-200 dark:border-gray-800"
               />
@@ -204,7 +204,7 @@ const CaseStudy = () => {
             <div className="grid gap-6 sm:grid-cols-2">
               {gallery.map((m) => (
                 <figure key={m.src}>
-                  <img src={m.src} alt={m.alt} width={1280} height={800} loading="lazy" decoding="async" className="w-full rounded-xl border border-gray-200 dark:border-gray-800" />
+                  <img src={m.src} alt={m.alt} width={m.width} height={m.height} loading="lazy" decoding="async" className="w-full rounded-xl border border-gray-200 dark:border-gray-800" />
                   <figcaption className="mt-2 text-sm text-gray-600 dark:text-gray-400">
                     {m.caption} <span className="font-mono text-[11px] uppercase tracking-wider">· {m.credit}</span>
                   </figcaption>

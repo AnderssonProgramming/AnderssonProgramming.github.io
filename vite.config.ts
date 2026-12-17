@@ -73,9 +73,10 @@ const caseStudyPages = (): Plugin => ({
       html = setTag(html, /(<meta name="twitter:image" content=")[^"]*(")/, image)
       html = setTag(html, /(<link rel="canonical" href=")[^"]*(")/, url)
       if (cs.media[0]) {
-        // screenshots are 1280x800, not the default card's 1200x630
-        html = setTag(html, /(<meta property="og:image:width" content=")[^"]*(")/, '1280')
-        html = setTag(html, /(<meta property="og:image:height" content=")[^"]*(")/, '800')
+        // the JPEG twin is the screenshot scaled to at most 1280px wide
+        const scale = Math.min(1, 1280 / cs.media[0].width)
+        html = setTag(html, /(<meta property="og:image:width" content=")[^"]*(")/, String(Math.round(cs.media[0].width * scale)))
+        html = setTag(html, /(<meta property="og:image:height" content=")[^"]*(")/, String(Math.round(cs.media[0].height * scale)))
       }
       this.emitFile({ type: 'asset', fileName: `projects/${cs.id}/index.html`, source: html })
     }

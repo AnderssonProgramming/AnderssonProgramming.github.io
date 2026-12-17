@@ -20,34 +20,72 @@
           {
             "label": "Model",
             "steps": [
-              { "label": "Kepler · TESS", "note": "light curves, FITS" },
-              { "label": "CNN classifier", "note": "TensorFlow" }
+              {
+                "label": "Kepler · TESS",
+                "note": "light curves, FITS"
+              },
+              {
+                "label": "CNN classifier",
+                "note": "TensorFlow"
+              }
             ]
           },
           {
             "label": "Product",
             "steps": [
-              { "label": "FastAPI", "note": "JWT · datasets · predictions" },
-              { "label": "PostgreSQL", "note": "users · history" },
-              { "label": "React + Three.js", "note": "light curves · 3D planets" }
+              {
+                "label": "FastAPI",
+                "note": "JWT · datasets · predictions"
+              },
+              {
+                "label": "PostgreSQL",
+                "note": "users · history"
+              },
+              {
+                "label": "React + Three.js",
+                "note": "light curves · 3D planets"
+              }
             ]
           },
           {
             "label": "Delivery",
-            "steps": [{ "label": "Azure CI/CD", "note": "build for the judges" }]
+            "steps": [
+              {
+                "label": "Azure CI/CD",
+                "note": "build for the judges"
+              }
+            ]
           }
         ]
       },
       "decisions": [
-        { "title": "Guests first", "body": "Judges and visitors could run a prediction without registering; an account only adds history." },
-        { "title": "Show the model's work", "body": "Accuracy, precision, recall and F1 are displayed next to each prediction, so the confidence score has context." }
+        {
+          "title": "Guests first",
+          "body": "Judges and visitors could run a prediction without registering; an account only adds history."
+        },
+        {
+          "title": "Show the model's work",
+          "body": "Accuracy, precision, recall and F1 are displayed next to each prediction, so the confidence score has context."
+        }
       ],
       "outcome": [
         "Global Finalist: top 45 of 18,000+ teams worldwide, in an advanced-difficulty challenge.",
         "Three repositories: frontend, backend and the CNN model."
       ],
-      "video": { "youtubeId": "tt-aPG_QBJA", "title": "ECI Centauri demo video" },
-      "media": []
+      "video": {
+        "youtubeId": "tt-aPG_QBJA",
+        "title": "ECI Centauri demo video"
+      },
+      "media": [
+        {
+          "src": "/projects/eci-centauri.webp",
+          "width": 1600,
+          "height": 900,
+          "alt": "Exoplanet Hunter AI dashboard: transit light curve, a rotating 3D exoplanet, an AI prediction of confirmed exoplanet at 87% confidence, model performance bars and the Starburst AI chat",
+          "caption": "The Exoplanet Hunter AI dashboard: light curve, 3D planet, prediction with confidence, model metrics and the Claude-powered Starburst guide.",
+          "credit": "From the team's frontend repository"
+        }
+      ]
     },
     {
       "id": "agentic-security-auditor",
@@ -67,22 +105,52 @@
         "lanes": [
           {
             "steps": [
-              { "label": "Scan", "note": "npm audit · Trivy · Semgrep · Gitleaks" },
-              { "label": "Triage", "note": "CVSS + context → P0–P3" },
-              { "label": "Fix", "note": "upgrades · guarded refactors" },
-              { "label": "Validate", "note": "tsc · tests · re-scan" },
-              { "label": "Gate", "note": "CLEAN · REMEDIATED · BLOCKED" },
-              { "label": "Deploy", "note": "only on CLEAN" },
-              { "label": "Report", "note": "Markdown + JSON" }
+              {
+                "label": "Scan",
+                "note": "npm audit · Trivy · Semgrep · Gitleaks"
+              },
+              {
+                "label": "Triage",
+                "note": "CVSS + context → P0–P3"
+              },
+              {
+                "label": "Fix",
+                "note": "upgrades · guarded refactors"
+              },
+              {
+                "label": "Validate",
+                "note": "tsc · tests · re-scan"
+              },
+              {
+                "label": "Gate",
+                "note": "CLEAN · REMEDIATED · BLOCKED"
+              },
+              {
+                "label": "Deploy",
+                "note": "only on CLEAN"
+              },
+              {
+                "label": "Report",
+                "note": "Markdown + JSON"
+              }
             ]
           }
         ],
         "note": "Fix and Validate repeat until the suite passes, or the patch is rolled back."
       },
       "decisions": [
-        { "title": "Fail closed", "body": "Anything the gate can't prove safe blocks the deploy. Exit codes (0 CLEAN, 1 BLOCKED, 2 REMEDIATED) make the verdict usable by any CI." },
-        { "title": "Works without the model", "body": "Without an API key the pipeline still runs end to end: triage falls back to deterministic scoring and code findings go to a human." },
-        { "title": "Rules are tested too", "body": "The custom Semgrep rules are checked against annotated fixtures in CI, so a rule change can't silently stop matching." }
+        {
+          "title": "Fail closed",
+          "body": "Anything the gate can't prove safe blocks the deploy. Exit codes (0 CLEAN, 1 BLOCKED, 2 REMEDIATED) make the verdict usable by any CI."
+        },
+        {
+          "title": "Works without the model",
+          "body": "Without an API key the pipeline still runs end to end: triage falls back to deterministic scoring and code findings go to a human."
+        },
+        {
+          "title": "Rules are tested too",
+          "body": "The custom Semgrep rules are checked against annotated fixtures in CI, so a rule change can't silently stop matching."
+        }
       ],
       "outcome": [
         "On pull requests: the report is posted as a comment, and an autofix PR is opened when the verdict is REMEDIATED.",
@@ -108,34 +176,73 @@
           {
             "label": "Request",
             "steps": [
-              { "label": "Chat UI", "note": "React + TypeScript" },
-              { "label": "/api/chat", "note": "Netlify Function" },
-              { "label": "Chat core", "note": "same code as dev" },
-              { "label": "Engine", "note": "Anthropic · Ollama · mock" }
+              {
+                "label": "Chat UI",
+                "note": "React + TypeScript"
+              },
+              {
+                "label": "/api/chat",
+                "note": "Netlify Function"
+              },
+              {
+                "label": "Chat core",
+                "note": "same code as dev"
+              },
+              {
+                "label": "Engine",
+                "note": "Anthropic · Ollama · mock"
+              }
             ]
           },
           {
             "label": "Grounding",
             "steps": [
-              { "label": "knowledge/", "note": "team documents" },
-              { "label": "Cited answer", "note": "every citation checked" }
+              {
+                "label": "knowledge/",
+                "note": "team documents"
+              },
+              {
+                "label": "Cited answer",
+                "note": "every citation checked"
+              }
             ]
           },
           {
             "label": "Harness",
             "steps": [
-              { "label": "Plan", "note": "approved before code" },
-              { "label": "Build + tests", "note": "Vitest · headless Chrome" },
-              { "label": "Evidence", "note": "recorded per item" },
-              { "label": "Release", "note": "after verify:prod" }
+              {
+                "label": "Plan",
+                "note": "approved before code"
+              },
+              {
+                "label": "Build + tests",
+                "note": "Vitest · headless Chrome"
+              },
+              {
+                "label": "Evidence",
+                "note": "recorded per item"
+              },
+              {
+                "label": "Release",
+                "note": "after verify:prod"
+              }
             ]
           }
         ]
       },
       "decisions": [
-        { "title": "Swap engines without code changes", "body": "INFERENCE_ENGINE selects the engine at startup, and every engine streams through the same protocol, so the chat never knows which one replied." },
-        { "title": "Production is the dev code", "body": "The Netlify Functions are thin adapters over the same chat core that npm run dev uses, so what was tested is what ships." },
-        { "title": "Audit criteria before the audit", "body": "25 checks were written before any audit ran; the latest report shows 0 Critical and 0 High findings." }
+        {
+          "title": "Swap engines without code changes",
+          "body": "INFERENCE_ENGINE selects the engine at startup, and every engine streams through the same protocol, so the chat never knows which one replied."
+        },
+        {
+          "title": "Production is the dev code",
+          "body": "The Netlify Functions are thin adapters over the same chat core that npm run dev uses, so what was tested is what ships."
+        },
+        {
+          "title": "Audit criteria before the audit",
+          "body": "25 checks were written before any audit ran; the latest report shows 0 Critical and 0 High findings."
+        }
       ],
       "outcome": [
         "Live at agentichs.netlify.app, with every production deploy recorded.",
@@ -146,7 +253,17 @@
           "src": "/projects/compass.webp",
           "alt": "Compass chat screen: a heading inviting questions about your new team, four starter questions and a message box",
           "caption": "The live app's first screen: starter questions, and a promise to say when the documents don't cover something.",
-          "credit": "Live demo, captured December 2026"
+          "credit": "Live demo, captured December 2026",
+          "width": 1280,
+          "height": 800
+        },
+        {
+          "src": "/projects/compass-conversation.webp",
+          "width": 900,
+          "height": 700,
+          "alt": "Compass conversation: asked for the user's name and stack, Compass answers Lucía and React with TypeScript, and explains it only knows this from earlier in the conversation",
+          "caption": "Turn five of a conversation: Compass answers from what it was told on turns one and two, and says where that knowledge comes from.",
+          "credit": "From the project's recorded evidence"
         }
       ]
     },
@@ -168,29 +285,68 @@
           {
             "label": "Operator device",
             "steps": [
-              { "label": "Scanner", "note": "barcode confirms the pick" },
-              { "label": "PWA", "note": "pick state machine" },
-              { "label": "Headset", "note": "Spanish instructions" },
-              { "label": "IndexedDB", "note": "offline outbox" }
+              {
+                "label": "Scanner",
+                "note": "barcode confirms the pick"
+              },
+              {
+                "label": "PWA",
+                "note": "pick state machine"
+              },
+              {
+                "label": "Headset",
+                "note": "Spanish instructions"
+              },
+              {
+                "label": "IndexedDB",
+                "note": "offline outbox"
+              }
             ]
           },
           {
             "label": "Server",
             "steps": [
-              { "label": "FastAPI", "note": "REST + SSE" },
-              { "label": "Route planner", "note": "pick order" },
-              { "label": "Voice service", "note": "ElevenLabs, synthesised once" },
-              { "label": "WMS port", "note": "mock now, real later" },
-              { "label": "PostgreSQL", "note": "orders · events" }
+              {
+                "label": "FastAPI",
+                "note": "REST + SSE"
+              },
+              {
+                "label": "Route planner",
+                "note": "pick order"
+              },
+              {
+                "label": "Voice service",
+                "note": "ElevenLabs, synthesised once"
+              },
+              {
+                "label": "WMS port",
+                "note": "mock now, real later"
+              },
+              {
+                "label": "PostgreSQL",
+                "note": "orders · events"
+              }
             ]
           }
         ]
       },
       "decisions": [
-        { "title": "Block, don't warn", "body": "A wrong scan stops the flow instead of showing a dismissible warning: mistakes are prevented at the shelf, not reported later." },
-        { "title": "Offline by default", "body": "Warehouse Wi-Fi is unreliable, so the PWA works through a whole order offline and syncs when it's back. Playwright tests drive exactly that against the real API and Postgres." },
-        { "title": "Pay for each phrase once", "body": "Voice clips are synthesised once and cached; without an ElevenLabs key the browser's own speech synthesis takes over." },
-        { "title": "One state machine, two languages", "body": "Shared test vectors check that the Python and TypeScript pick machines behave identically." }
+        {
+          "title": "Block, don't warn",
+          "body": "A wrong scan stops the flow instead of showing a dismissible warning: mistakes are prevented at the shelf, not reported later."
+        },
+        {
+          "title": "Offline by default",
+          "body": "Warehouse Wi-Fi is unreliable, so the PWA works through a whole order offline and syncs when it's back. Playwright tests drive exactly that against the real API and Postgres."
+        },
+        {
+          "title": "Pay for each phrase once",
+          "body": "Voice clips are synthesised once and cached; without an ElevenLabs key the browser's own speech synthesis takes over."
+        },
+        {
+          "title": "One state machine, two languages",
+          "body": "Shared test vectors check that the Python and TypeScript pick machines behave identically."
+        }
       ],
       "outcome": [
         "MVP complete: domain model, pick state machine, routing, voice pipeline, backend API and the offline operator flow.",
@@ -216,38 +372,80 @@
           {
             "label": "Phase 1",
             "steps": [
-              { "label": "React SPA", "note": "Auth0 login" },
-              { "label": "Spring Boot", "note": "REST · JPA · OAuth2" },
-              { "label": "H2", "note": "in-memory" }
+              {
+                "label": "React SPA",
+                "note": "Auth0 login"
+              },
+              {
+                "label": "Spring Boot",
+                "note": "REST · JPA · OAuth2"
+              },
+              {
+                "label": "H2",
+                "note": "in-memory"
+              }
             ]
           },
           {
             "label": "Phase 2",
             "steps": [
-              { "label": "React SPA", "note": "Amazon S3" },
-              { "label": "API Gateway", "note": "REST proxy" },
-              { "label": "Lambdas", "note": "posts · users · stream" },
-              { "label": "DynamoDB", "note": "posts · users" }
+              {
+                "label": "React SPA",
+                "note": "Amazon S3"
+              },
+              {
+                "label": "API Gateway",
+                "note": "REST proxy"
+              },
+              {
+                "label": "Lambdas",
+                "note": "posts · users · stream"
+              },
+              {
+                "label": "DynamoDB",
+                "note": "posts · users"
+              }
             ]
           },
           {
             "label": "Security",
             "steps": [
-              { "label": "Auth0", "note": "issues RS256 JWT" },
-              { "label": "Each service", "note": "validates via JWKS" }
+              {
+                "label": "Auth0",
+                "note": "issues RS256 JWT"
+              },
+              {
+                "label": "Each service",
+                "note": "validates via JWKS"
+              }
             ]
           }
         ]
       },
       "decisions": [
-        { "title": "Evolve, don't rewrite", "body": "The same product runs in both phases, so the comparison is about architecture, not features." },
-        { "title": "Validate everywhere", "body": "Each service checks the token's signature, issuer, audience and expiry against Auth0's public keys; the public stream needs no token." }
+        {
+          "title": "Evolve, don't rewrite",
+          "body": "The same product runs in both phases, so the comparison is about architecture, not features."
+        },
+        {
+          "title": "Validate everywhere",
+          "body": "Each service checks the token's signature, issuer, audience and expiry against Auth0's public keys; the public stream needs no token."
+        }
       ],
       "outcome": [
         "Ran on AWS with the frontend on S3 and three Lambda services; screenshots of that deployment are in the repository.",
         "Build and unit tests run in GitHub Actions on every push."
       ],
-      "media": []
+      "media": [
+        {
+          "src": "/projects/twitter-stream.webp",
+          "width": 1200,
+          "height": 750,
+          "alt": "TwitterLite home stream, signed in: a post box and three posts, one mentioning Auth0, Spring Boot and AWS Lambda",
+          "caption": "The signed-in stream: posting needs an Auth0 token, reading the public stream does not.",
+          "credit": "From the project README"
+        }
+      ]
     },
     {
       "id": "rag-langchain",
@@ -267,30 +465,82 @@
           {
             "label": "Indexing",
             "steps": [
-              { "label": "Documents", "note": ".txt · .pdf · .md" },
-              { "label": "Chunks", "note": "LangChain splitter" },
-              { "label": "Embeddings", "note": "HuggingFace, local" },
-              { "label": "Pinecone", "note": "vector index" }
+              {
+                "label": "Documents",
+                "note": ".txt · .pdf · .md"
+              },
+              {
+                "label": "Chunks",
+                "note": "LangChain splitter"
+              },
+              {
+                "label": "Embeddings",
+                "note": "HuggingFace, local"
+              },
+              {
+                "label": "Pinecone",
+                "note": "vector index"
+              }
             ]
           },
           {
             "label": "Query",
             "steps": [
-              { "label": "Question", "note": "embedded the same way" },
-              { "label": "Top-k chunks", "note": "similarity search" },
-              { "label": "Prompt", "note": "question + context" },
-              { "label": "Llama 3.1", "note": "Groq" },
-              { "label": "Answer", "note": "with sources" }
+              {
+                "label": "Question",
+                "note": "embedded the same way"
+              },
+              {
+                "label": "Top-k chunks",
+                "note": "similarity search"
+              },
+              {
+                "label": "Prompt",
+                "note": "question + context"
+              },
+              {
+                "label": "Llama 3.1",
+                "note": "Groq"
+              },
+              {
+                "label": "Answer",
+                "note": "with sources"
+              }
             ]
           }
         ]
       },
       "decisions": [
-        { "title": "Free to run", "body": "Local embeddings and Groq's free tier mean anyone can clone it and run it without a paid API key." },
-        { "title": "Composable chain", "body": "The retrieval chain is written in LangChain Expression Language, so retriever, prompt and model can each be swapped independently." }
+        {
+          "title": "Free to run",
+          "body": "Local embeddings and Groq's free tier mean anyone can clone it and run it without a paid API key."
+        },
+        {
+          "title": "Composable chain",
+          "body": "The retrieval chain is written in LangChain Expression Language, so retriever, prompt and model can each be swapped independently."
+        }
       ],
-      "outcome": ["Context-aware answers with source attribution over the indexed sample documents."],
-      "media": []
+      "outcome": [
+        "Context-aware answers with source attribution over the indexed sample documents."
+      ],
+      "media": [
+        {
+          "src": "/projects/rag-queries.webp",
+          "width": 1360,
+          "height": 850,
+          "alt": "Terminal output: the RAG chain connects to the Pinecone index, then answers sample queries and lists the source documents and excerpts behind each answer",
+          "caption": "Sample queries. Each answer lists its source documents, and when the retrieved context doesn't cover a question it says it doesn't know.",
+          "credit": "From the project README"
+        },
+        {
+          "src": "/projects/rag-interactive.webp",
+          "width": 1360,
+          "height": 850,
+          "alt": "Interactive mode in the terminal: three questions, each answered with its sources, including one the documents could not answer",
+          "caption": "Interactive mode: questions in real time, with sources for every answer.",
+          "credit": "From the project README"
+        }
+      ]
     }
   ]
 }
