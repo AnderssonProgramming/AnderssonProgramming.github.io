@@ -8,7 +8,8 @@ test.describe('@visual', () => {
   for (const scheme of ['dark', 'light'] as const) {
     test(`hero (${scheme})`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: scheme })
-      await page.goto('/')
+      // the splat's poster, not live WebGL: GPU output differs between machines
+      await page.goto('/?splat=off')
       await settle(page)
       await expect(page).toHaveScreenshot(`hero-${scheme}.png`)
     })

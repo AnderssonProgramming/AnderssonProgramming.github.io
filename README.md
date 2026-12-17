@@ -213,6 +213,7 @@ Every pull request and push to `main` runs the **Quality** workflow (`.github/wo
 |---|---|---|
 | End-to-end | Playwright (desktop + Pixel 7) | Content matches `profile.json`, project filters, CVs and `/profile.json` served, images load, safe external links, no console errors |
 | Case studies | Playwright | Every case study renders with its own static HTML and share tags, card → page → back, pager, 404, YouTube loads only on click |
+| Hero splat | Playwright | Poster on weak GPUs, one non-blank frame under reduced motion, animation that pauses off screen, hidden below 1360px |
 | Cross-site transitions | Playwright | Portfolio ↔ athlete site: circle reveal from the click, logo and play-card morphs, app already rendered on reveal, plain navigation under reduced motion |
 | Theme | Playwright | Follows the OS until toggled, saved choice wins, theme painted before any app JavaScript (no flash) |
 | Accessibility | axe-core | WCAG 2.1 A/AA + best practices, whole page, dark and light |
@@ -236,6 +237,15 @@ The portfolio and the athlete site share an origin, so navigating between them i
 - the logo morphs from one navbar to the other, and an athlete-site play card morphs into its case study's header;
 - when arriving from the other site, the entry script blocks rendering and the app renders synchronously, so the transition reveals the finished page. Direct visits are not blocked;
 - visitors who prefer reduced motion get ordinary navigation.
+
+### Hero splat
+
+Both heroes show the same cloud of soft Gaussian points, lit blue here and orange on the athlete site (, identical in both repos). It is a **placeholder**: a generated jump-shot figure, to be replaced by a real Gaussian-splat scan.
+
+- **Portfolio:** plain WebGL2 (), no 3D library. Shown on screens 1360px and wider, and the loop pauses off screen or in a hidden tab. It dissolves as the hero scrolls away.
+- **Athlete site:** drawn inside the existing three.js stage, so there's no second WebGL context.
+- **Quality tiers:**  covers no WebGL2, data saver or a software renderer, and shows the poster  instead.  covers reduced motion and draws one frame.  and  change the point count and resolution.
+- **Overrides:**  forces a tier, for tests and debugging. Visual baselines use , so screenshots don't depend on the GPU.
 
 Screenshots render differently per OS. Linux baselines for CI come from the manual **Update visual baselines** workflow, which commits them to the branch it runs on.
 

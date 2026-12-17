@@ -3,6 +3,7 @@ import profile from '../../content/profile.json';
 import { Github, Linkedin, Mail, Download, ExternalLink, ChevronDown, FileText } from 'lucide-react';
 import { copy, CV_PATH, ATS_CV_PATH } from '../../content/copy';
 import { useTheme } from '../../contexts/ThemeContext';
+import SplatHero from '../SplatHero';
 
 const Hero = () => {
   const { isDark } = useTheme();
@@ -17,6 +18,8 @@ const Hero = () => {
       <div className={`absolute bottom-1/4 right-1/4 w-48 sm:w-72 md:w-96 h-48 sm:h-72 md:h-96 rounded-full blur-3xl ${
         isDark ? 'bg-orange-500/15' : 'bg-orange-400/20'
       }`}></div>
+
+      <SplatHero />
 
       <div className="container mx-auto px-4 sm:px-6 pt-24 sm:pt-20 relative z-10">
         <motion.div
