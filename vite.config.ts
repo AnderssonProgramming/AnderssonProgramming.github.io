@@ -46,6 +46,13 @@ const caseStudyPages = (): Plugin => ({
     const { caseStudies } = readJson('./src/content/case-studies.json')
     const urls = [`${SITE}/`]
 
+    // profile.json's caseStudy flags tell my-profile-mvp where to link: they must match the pages
+    const flagged = profile.projects.filter((p: { caseStudy?: boolean }) => p.caseStudy).map((p: { id: string }) => p.id).sort()
+    const written = caseStudies.map((cs: { id: string }) => cs.id).sort()
+    if (flagged.join() !== written.join()) {
+      throw new Error(`profile.json caseStudy flags [${flagged}] don't match case-studies.json [${written}]`)
+    }
+
     for (const cs of caseStudies) {
       const project = profile.projects.find((p: { id: string }) => p.id === cs.id)
       if (!project) throw new Error(`case-studies.json: no project "${cs.id}" in profile.json`)
