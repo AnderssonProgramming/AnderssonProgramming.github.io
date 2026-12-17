@@ -74,6 +74,17 @@
     padding: 0;
   }
 
+  /* Painted before React mounts, matching the theme class set in index.html */
+  html.dark body {
+    background: var(--brand-ink);
+    color: var(--brand-paper);
+  }
+
+  html.light body {
+    background: var(--brand-neutral-50);
+    color: var(--brand-neutral-900);
+  }
+
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--brand-font-sans);
     font-weight: 800;
