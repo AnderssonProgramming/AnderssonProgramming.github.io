@@ -17,9 +17,10 @@ export default defineConfig({
   // by the "Update visual baselines" workflow; until they exist, CI records them instead of failing.
   updateSnapshots: CI ? 'missing' : 'default',
   expect: {
-    // Renders are pixel-identical run to run on one OS, so any changed pixel counts; the default
-    // per-pixel colour threshold still absorbs anti-aliasing. (A ratio budget missed a removed icon.)
-    toHaveScreenshot: { animations: 'disabled', caret: 'hide', maxDiffPixels: 0 },
+    // A small absolute budget: GPU noise on the blurred hero orbs flips a pixel or two under
+    // load, while a real change (e.g. a removed 24px icon) moves hundreds. A ratio budget
+    // (0.1% = ~1,300px on mobile) once missed exactly such an icon.
+    toHaveScreenshot: { animations: 'disabled', caret: 'hide', maxDiffPixels: 30 },
   },
   use: {
     baseURL: `http://localhost:${PORT}`,

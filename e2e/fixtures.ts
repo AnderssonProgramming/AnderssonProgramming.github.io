@@ -39,9 +39,18 @@ export async function revealAll(page: Page) {
   await page.waitForTimeout(800)
 }
 
-/** Waits for web fonts so text metrics (and screenshots) are final. */
-export async function fontsReady(page: Page) {
-  await page.evaluate(() => document.fonts.ready.then(() => undefined))
+/**
+ * Waits until the page is visually settled: fonts loaded, images decoded, and entrance
+ * animations finished (endless loops like the marquee are ignored).
+ */
+export async function settle(page: Page) {
+  await page.evaluate(async () => {
+    await document.fonts.ready
+    await Promise.all([...document.images].filter((i) => i.loading !== 'lazy').map((i) => i.decode().catch(() => undefined)))
+  })
+  await page.waitForFunction(() =>
+    document.getAnimations().every((a) => a.playState !== 'running' || a.effect?.getTiming().iterations === Infinity),
+  )
 }
 
 export const isMobile = (page: Page) => (page.viewportSize()?.width ?? 1440) < 768
