@@ -24,7 +24,7 @@ const Experience = () => {
           className="max-w-4xl mx-auto"
           initial="initial"
           whileInView="animate"
-          viewport={{ once: true, amount: 0.1 }}
+          viewport={{ once: true, margin: '0px 0px -10% 0px' }}
           variants={staggerContainer}
         >
           {/* Section Header */}
