@@ -1,5 +1,4 @@
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
+import SiteLayout from '../components/SiteLayout';
 import Hero from '../components/sections/Hero';
 import About from '../components/sections/About';
 import Experience from '../components/sections/Experience';
@@ -8,28 +7,29 @@ import TechStack from '../components/TechStack';
 import Projects from '../components/sections/Projects';
 import Certifications from '../components/sections/Certifications';
 import CTA from '../components/sections/CTA';
-import { useTheme } from '../contexts/ThemeContext';
+import { useEffect } from 'react';
+import { useScrollToRequestedSection } from '../hooks/useSectionNav';
+
+// Same as index.html; restored when coming back from a case study
+const HOME_TITLE = 'Andersson Sánchez | QA Engineer at Accenture · Software Engineering Researcher';
 
 const Home = () => {
-  const { isDark } = useTheme();
+  useScrollToRequestedSection();
+  useEffect(() => {
+    document.title = HOME_TITLE;
+  }, []);
 
   return (
-    <div className={`min-h-screen overflow-x-hidden transition-colors duration-300 ${
-      isDark ? 'bg-gray-950 text-gray-100' : 'bg-gray-50 text-gray-900'
-    }`}>
-      <Navbar />
-      <main>
-        <Hero />
-        <About />
-        <Experience />
-        <Coursework />
-        <TechStack />
-        <Projects />
-        <Certifications />
-        <CTA />
-      </main>
-      <Footer />
-    </div>
+    <SiteLayout>
+      <Hero />
+      <About />
+      <Experience />
+      <Coursework />
+      <TechStack />
+      <Projects />
+      <Certifications />
+      <CTA />
+    </SiteLayout>
   );
 };
 

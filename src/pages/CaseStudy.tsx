@@ -1,0 +1,223 @@
+import { useEffect } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Github } from 'lucide-react';
+import SiteLayout from '../components/SiteLayout';
+import FlowDiagram from '../components/FlowDiagram';
+import VideoFacade from '../components/VideoFacade';
+import { caseStudies, caseStudyById, caseStudyPath, coverTransitionName, splitTitle, type CaseStudy as CaseStudyData } from '../data/caseStudies';
+import { useSectionNav } from '../hooks/useSectionNav';
+import NotFound from './NotFound';
+
+const SITE_TITLE = 'Andersson Sánchez';
+
+const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
+  <section className="mt-14 sm:mt-20">
+    <h2 className="font-mono text-xs sm:text-sm uppercase tracking-widest text-orange-700 dark:text-orange-400 mb-4 sm:mb-6">
+      {title}
+    </h2>
+    {children}
+  </section>
+);
+
+const List = ({ items }: { items: string[] }) => (
+  <ul className="space-y-3 text-base sm:text-lg leading-relaxed text-gray-700 dark:text-gray-300">
+    {items.map((item) => (
+      <li key={item} className="flex gap-3">
+        <span aria-hidden="true" className="mt-[0.7em] h-1.5 w-1.5 flex-none rounded-full bg-blue-500" />
+        <span>{item}</span>
+      </li>
+    ))}
+  </ul>
+);
+
+const Pager = ({ current }: { current: CaseStudyData }) => {
+  const i = caseStudies.findIndex((cs) => cs.id === current.id);
+  const prev = caseStudies[(i - 1 + caseStudies.length) % caseStudies.length];
+  const next = caseStudies[(i + 1) % caseStudies.length];
+  const card = 'group flex-1 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900/60 p-4 sm:p-6 transition-colors hover:border-blue-500';
+  return (
+    <nav aria-label="More case studies" className="mt-16 sm:mt-24 flex flex-col sm:flex-row gap-3 sm:gap-4">
+      <Link to={caseStudyPath(prev.id)} viewTransition className={card}>
+        <span className="font-mono text-[11px] uppercase tracking-wider text-gray-600 dark:text-gray-400 flex items-center gap-1">
+          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" /> Previous
+        </span>
+        <span className="mt-1 block text-lg font-bold text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400">
+          {splitTitle(prev.project.title).name}
+        </span>
+      </Link>
+      <Link to={caseStudyPath(next.id)} viewTransition className={`${card} sm:text-right`}>
+        <span className="font-mono text-[11px] uppercase tracking-wider text-gray-600 dark:text-gray-400 flex items-center gap-1 sm:justify-end">
+          Next <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+        </span>
+        <span className="mt-1 block text-lg font-bold text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400">
+          {splitTitle(next.project.title).name}
+        </span>
+      </Link>
+    </nav>
+  );
+};
+
+const CaseStudy = () => {
+  const { id } = useParams();
+  const cs = caseStudyById(id);
+  const goToSection = useSectionNav();
+  const reduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (cs) document.title = `${splitTitle(cs.project.title).name}: case study · ${SITE_TITLE}`;
+  }, [cs]);
+
+  if (!cs) return <NotFound />;
+
+  const { name, subtitle } = splitTitle(cs.project.title);
+  const [hero, ...gallery] = cs.media;
+  const transition = { viewTransitionName: coverTransitionName(cs.id) };
+
+  return (
+    <SiteLayout>
+      <article className="container mx-auto px-4 sm:px-6 pt-24 sm:pt-32 pb-16 sm:pb-24 max-w-5xl">
+        <button
+          type="button"
+          onClick={() => goToSection('projects')}
+          className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+        >
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" /> All projects
+        </button>
+
+        {/* no fade at all for reduced motion: framer only skips the movement */}
+        <motion.header initial={reduceMotion ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="mt-8">
+          <p className="font-mono text-xs sm:text-sm uppercase tracking-widest text-orange-700 dark:text-orange-400">{cs.context}</p>
+          <h1 className="mt-3 font-display font-normal uppercase leading-[1.05] text-5xl sm:text-6xl md:text-7xl text-gray-900 dark:text-gray-100">
+            {name}
+          </h1>
+          {subtitle && <p className="mt-2 text-xl sm:text-2xl font-semibold text-blue-600 dark:text-blue-400">{subtitle}</p>}
+          <p className="mt-6 max-w-3xl text-lg sm:text-xl leading-relaxed text-gray-700 dark:text-gray-300">{cs.summary}</p>
+
+          <dl className="mt-8 grid gap-4 sm:grid-cols-3 border-y border-gray-200 dark:border-gray-800 py-5">
+            {cs.role && (
+              <div>
+                <dt className="font-mono text-[11px] uppercase tracking-wider text-gray-600 dark:text-gray-400">My role</dt>
+                <dd className="mt-1 font-semibold">{cs.role}</dd>
+              </div>
+            )}
+            <div>
+              <dt className="font-mono text-[11px] uppercase tracking-wider text-gray-600 dark:text-gray-400">Status</dt>
+              <dd className="mt-1 font-semibold">{cs.status}</dd>
+            </div>
+            <div className={cs.role ? '' : 'sm:col-span-2'}>
+              <dt className="font-mono text-[11px] uppercase tracking-wider text-gray-600 dark:text-gray-400">Stack</dt>
+              <dd className="mt-2 flex flex-wrap gap-1.5">
+                {cs.project.tags.map((tag) => (
+                  <span key={tag} className="rounded-md border border-gray-200 dark:border-gray-800 bg-gray-100 dark:bg-gray-900 px-2 py-0.5 text-xs text-gray-700 dark:text-gray-300">
+                    {tag}
+                  </span>
+                ))}
+              </dd>
+            </div>
+          </dl>
+
+          <div className="mt-6 flex flex-wrap gap-2 sm:gap-3">
+            {cs.project.links.map((link) => {
+              const isRepo = link.url.startsWith('https://github.com/');
+              return (
+                <a
+                  key={link.url}
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors ${
+                    isRepo
+                      ? 'border border-gray-300 dark:border-gray-700 hover:border-blue-500 text-gray-800 dark:text-gray-200'
+                      : 'bg-blue-600 hover:bg-blue-700 text-white'
+                  }`}
+                >
+                  {isRepo ? <Github className="h-4 w-4" aria-hidden="true" /> : <ArrowUpRight className="h-4 w-4" aria-hidden="true" />}
+                  {link.name}
+                </a>
+              );
+            })}
+          </div>
+        </motion.header>
+
+        <div className="mt-10 sm:mt-14">
+          {hero ? (
+            <figure>
+              <img
+                src={hero.src}
+                alt={hero.alt}
+                width={1280}
+                height={800}
+                style={transition}
+                className="w-full rounded-2xl border border-gray-200 dark:border-gray-800"
+              />
+              <figcaption className="mt-3 text-sm text-gray-600 dark:text-gray-400">
+                {hero.caption} <span className="font-mono text-[11px] uppercase tracking-wider">· {hero.credit}</span>
+              </figcaption>
+            </figure>
+          ) : (
+            <FlowDiagram diagram={cs.diagram} style={transition} />
+          )}
+        </div>
+
+        <div className="max-w-3xl">
+          <Section title="The problem">
+            <p className="text-base sm:text-lg leading-relaxed text-gray-700 dark:text-gray-300">{cs.problem}</p>
+          </Section>
+
+          <Section title="What I built">
+            <List items={cs.approach} />
+          </Section>
+        </div>
+
+        {hero && (
+          <Section title="How it works">
+            <FlowDiagram diagram={cs.diagram} />
+          </Section>
+        )}
+
+        <Section title="Decisions">
+          <div className="grid gap-3 sm:gap-4 sm:grid-cols-2">
+            {cs.decisions.map((d) => (
+              <div key={d.title} className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900/60 p-5 sm:p-6">
+                <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100">{d.title}</h3>
+                <p className="mt-2 leading-relaxed text-gray-700 dark:text-gray-300">{d.body}</p>
+              </div>
+            ))}
+          </div>
+        </Section>
+
+        <div className="max-w-3xl">
+          <Section title="Outcome">
+            <List items={cs.outcome} />
+          </Section>
+        </div>
+
+        {cs.video && (
+          <Section title="Demo">
+            <VideoFacade youtubeId={cs.video.youtubeId} title={cs.video.title} />
+          </Section>
+        )}
+
+        {gallery.length > 0 && (
+          <Section title="Screenshots">
+            <div className="grid gap-6 sm:grid-cols-2">
+              {gallery.map((m) => (
+                <figure key={m.src}>
+                  <img src={m.src} alt={m.alt} width={1280} height={800} loading="lazy" decoding="async" className="w-full rounded-xl border border-gray-200 dark:border-gray-800" />
+                  <figcaption className="mt-2 text-sm text-gray-600 dark:text-gray-400">
+                    {m.caption} <span className="font-mono text-[11px] uppercase tracking-wider">· {m.credit}</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </Section>
+        )}
+
+        <Pager current={cs} />
+      </article>
+    </SiteLayout>
+  );
+};
+
+export default CaseStudy;

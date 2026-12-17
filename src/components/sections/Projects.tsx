@@ -1,13 +1,18 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Github, ExternalLink } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Github, ExternalLink, ArrowRight } from 'lucide-react';
 import type { Project, ProjectCategory } from '../../data/projects';
 import { copy } from '../../content/copy';
 import { useTheme } from '../../contexts/ThemeContext';
 import { projects } from '../../data/projects';
+import { caseStudyById, caseStudyPath } from '../../data/caseStudies';
+import ProjectCover from '../ProjectCover';
 
 // Module scope: a component defined inside Projects would remount on every render
-const ProjectCard = ({ project, isDark }: { project: Project; isDark: boolean }) => (
+const ProjectCard = ({ project, isDark }: { project: Project; isDark: boolean }) => {
+  const caseStudy = caseStudyById(project.id);
+  return (
   <motion.div
     layout
     initial={{ opacity: 0, scale: 0.8 }}
@@ -27,14 +32,14 @@ const ProjectCard = ({ project, isDark }: { project: Project; isDark: boolean })
     {/* Featured Badge */}
     {project.featured && (
       <div className="absolute top-3 right-3 sm:top-4 sm:right-4 z-10 px-2 sm:px-3 py-1 bg-orange-500 rounded-full text-[10px] sm:text-xs font-semibold text-gray-950">
-        🏆 {'Featured'}
+        Featured
       </div>
     )}
 
+    <ProjectCover project={project} />
+
     {/* Content */}
     <div className="p-4 sm:p-6">
-      {/* Icon */}
-      <div className="text-4xl sm:text-5xl mb-3 sm:mb-4">{project.icon}</div>
 
       {/* Title */}
       <h3 className={`text-lg sm:text-xl font-bold mb-2 transition-colors ${
@@ -42,7 +47,13 @@ const ProjectCard = ({ project, isDark }: { project: Project; isDark: boolean })
           ? 'text-gray-100 group-hover:text-blue-400'
           : 'text-gray-900 group-hover:text-blue-600'
       }`}>
-        {project.title}
+        {caseStudy ? (
+          <Link to={caseStudyPath(project.id)} viewTransition className="focus-visible:outline-none">
+            {project.title}
+          </Link>
+        ) : (
+          project.title
+        )}
       </h3>
 
       {/* Description */}
@@ -70,6 +81,16 @@ const ProjectCard = ({ project, isDark }: { project: Project; isDark: boolean })
 
       {/* Links */}
       <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+        {caseStudy && (
+          <Link
+            to={caseStudyPath(project.id)}
+            viewTransition
+            className="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-[10px] sm:text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white transition-colors"
+          >
+            Case study
+            <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" aria-hidden="true" />
+          </Link>
+        )}
         {project.links.map((link) => (
           <a
             key={`link-${link.name}`}
@@ -96,7 +117,8 @@ const ProjectCard = ({ project, isDark }: { project: Project; isDark: boolean })
       isDark ? 'from-blue-600/5 to-transparent' : 'from-blue-100/50 to-transparent'
     }`}></div>
   </motion.div>
-);
+  );
+};
 
 
 const Projects = () => {
@@ -141,7 +163,7 @@ const Projects = () => {
           className="max-w-6xl mx-auto"
           initial="initial"
           whileInView="animate"
-          viewport={{ once: true, amount: 0.1 }}
+          viewport={{ once: true, margin: '0px 0px -10% 0px' }}
           variants={staggerContainer}
         >
           {/* Section Header */}

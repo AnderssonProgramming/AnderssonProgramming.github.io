@@ -1,0 +1,296 @@
+{
+  "$comment": "Case-study pages, keyed by the project ids in profile.json. Facts come from each project's README; keep them in step when a project changes. media[].src files live in public/projects/.",
+  "caseStudies": [
+    {
+      "id": "eci-centauri",
+      "summary": "An AI exoplanet-detection app that finished in the top 45 of 18,000+ teams at NASA Space Apps 2025.",
+      "context": "Team ECI Centauri · NASA Space Apps Challenge 2025",
+      "role": "Frontend, backend and deployment",
+      "status": "Global Finalist",
+      "problem": "The challenge, \"A World Away: Hunting for Exoplanets with AI\", asked teams to classify planet candidates from space-telescope data and make the result explorable by people who aren't astronomers.",
+      "approach": [
+        "A CNN trained on Kepler and TESS light curves classifies candidates; FITS files can be uploaded with their mission (TESS, Kepler or K2) selected.",
+        "A FastAPI backend with JWT authentication serves predictions, stores datasets and keeps each user's query history; guests can analyse without an account.",
+        "A React + TypeScript interface shows interactive transit light curves, five 3D exoplanet models in Three.js, confidence scores and model metrics, with CSV and XLSX export.",
+        "Azure deployment with CI/CD pipelines kept a stable build in front of the global judging committee."
+      ],
+      "diagram": {
+        "title": "From light curve to answer",
+        "lanes": [
+          {
+            "label": "Model",
+            "steps": [
+              { "label": "Kepler · TESS", "note": "light curves, FITS" },
+              { "label": "CNN classifier", "note": "TensorFlow" }
+            ]
+          },
+          {
+            "label": "Product",
+            "steps": [
+              { "label": "FastAPI", "note": "JWT · datasets · predictions" },
+              { "label": "PostgreSQL", "note": "users · history" },
+              { "label": "React + Three.js", "note": "light curves · 3D planets" }
+            ]
+          },
+          {
+            "label": "Delivery",
+            "steps": [{ "label": "Azure CI/CD", "note": "build for the judges" }]
+          }
+        ]
+      },
+      "decisions": [
+        { "title": "Guests first", "body": "Judges and visitors could run a prediction without registering; an account only adds history." },
+        { "title": "Show the model's work", "body": "Accuracy, precision, recall and F1 are displayed next to each prediction, so the confidence score has context." }
+      ],
+      "outcome": [
+        "Global Finalist: top 45 of 18,000+ teams worldwide, in an advanced-difficulty challenge.",
+        "Three repositories: frontend, backend and the CNN model."
+      ],
+      "video": { "youtubeId": "tt-aPG_QBJA", "title": "ECI Centauri demo video" },
+      "media": []
+    },
+    {
+      "id": "agentic-security-auditor",
+      "summary": "A LangGraph multi-agent pipeline that scans, triages, patches and re-validates a Node.js repository, and only lets a deploy through when the commit is clean.",
+      "context": "Multi-agent system · LangGraph + Claude",
+      "status": "Runs in CI on every pull request",
+      "problem": "Security scanners produce long, duplicated lists of findings across tools, and fixing them by hand slows releases. Teams either ignore the noise or block on it.",
+      "approach": [
+        "A Scanner runs npm audit, Trivy, Semgrep (with custom IDOR and raw-SQL-injection rules), Gitleaks and optionally Snyk.",
+        "A Triage Officer de-duplicates across tools, scores risk from CVSS and context, assigns P0–P3, and uses an LLM to review IDOR and SQL-injection hits.",
+        "A Patch Developer applies same-major dependency upgrades or overrides, and LLM code refactors behind guardrails.",
+        "A Validator runs npm ci, tsc, the test suite and a re-scan, diffs for regressions and rolls back failed fixes.",
+        "A Quality Gate returns CLEAN, REMEDIATED or BLOCKED and fails closed; deployment to Netlify or the Play Store happens only on CLEAN."
+      ],
+      "diagram": {
+        "title": "The audit graph",
+        "lanes": [
+          {
+            "steps": [
+              { "label": "Scan", "note": "npm audit · Trivy · Semgrep · Gitleaks" },
+              { "label": "Triage", "note": "CVSS + context → P0–P3" },
+              { "label": "Fix", "note": "upgrades · guarded refactors" },
+              { "label": "Validate", "note": "tsc · tests · re-scan" },
+              { "label": "Gate", "note": "CLEAN · REMEDIATED · BLOCKED" },
+              { "label": "Deploy", "note": "only on CLEAN" },
+              { "label": "Report", "note": "Markdown + JSON" }
+            ]
+          }
+        ],
+        "note": "Fix and Validate repeat until the suite passes, or the patch is rolled back."
+      },
+      "decisions": [
+        { "title": "Fail closed", "body": "Anything the gate can't prove safe blocks the deploy. Exit codes (0 CLEAN, 1 BLOCKED, 2 REMEDIATED) make the verdict usable by any CI." },
+        { "title": "Works without the model", "body": "Without an API key the pipeline still runs end to end: triage falls back to deterministic scoring and code findings go to a human." },
+        { "title": "Rules are tested too", "body": "The custom Semgrep rules are checked against annotated fixtures in CI, so a rule change can't silently stop matching." }
+      ],
+      "outcome": [
+        "On pull requests: the report is posted as a comment, and an autofix PR is opened when the verdict is REMEDIATED.",
+        "On main: the fixer is off and the gate decides whether the deploy runs."
+      ],
+      "media": []
+    },
+    {
+      "id": "compass-agentic-harness",
+      "summary": "An onboarding chat for junior developers that answers from the team's own documents, built by a coding agent working under a written contract.",
+      "context": "Agentic coding course project · 4 sprints",
+      "status": "Live · v0.3.1 · 13 of 13 backlog items done",
+      "problem": "New developers spend their first weeks asking the same questions about conventions and deploys. Answers from a generic chatbot can't be trusted unless they point to the team's real documents.",
+      "approach": [
+        "Compass answers from the documents in knowledge/ and cites them; the app checks that every cited file exists.",
+        "It suggests starter questions, keeps the conversation across browser restarts, and manages an onboarding to-do list from plain requests like \"remind me to ask Ana how deploys work\".",
+        "The engine is chosen by configuration: Anthropic, local Ollama, or a mock for tests.",
+        "The repository is also the harness: every backlog item has an approved plan, tests and recorded evidence, and releases go out only after verify:prod passes and the product owner says go."
+      ],
+      "diagram": {
+        "title": "One chat core, three engines",
+        "lanes": [
+          {
+            "label": "Request",
+            "steps": [
+              { "label": "Chat UI", "note": "React + TypeScript" },
+              { "label": "/api/chat", "note": "Netlify Function" },
+              { "label": "Chat core", "note": "same code as dev" },
+              { "label": "Engine", "note": "Anthropic · Ollama · mock" }
+            ]
+          },
+          {
+            "label": "Grounding",
+            "steps": [
+              { "label": "knowledge/", "note": "team documents" },
+              { "label": "Cited answer", "note": "every citation checked" }
+            ]
+          },
+          {
+            "label": "Harness",
+            "steps": [
+              { "label": "Plan", "note": "approved before code" },
+              { "label": "Build + tests", "note": "Vitest · headless Chrome" },
+              { "label": "Evidence", "note": "recorded per item" },
+              { "label": "Release", "note": "after verify:prod" }
+            ]
+          }
+        ]
+      },
+      "decisions": [
+        { "title": "Swap engines without code changes", "body": "INFERENCE_ENGINE selects the engine at startup, and every engine streams through the same protocol, so the chat never knows which one replied." },
+        { "title": "Production is the dev code", "body": "The Netlify Functions are thin adapters over the same chat core that npm run dev uses, so what was tested is what ships." },
+        { "title": "Audit criteria before the audit", "body": "25 checks were written before any audit ran; the latest report shows 0 Critical and 0 High findings." }
+      ],
+      "outcome": [
+        "Live at agentichs.netlify.app, with every production deploy recorded.",
+        "The harness proved portable: installed in an empty project, a fresh agent built a working tool with it."
+      ],
+      "media": [
+        {
+          "src": "/projects/compass.webp",
+          "alt": "Compass chat screen: a heading inviting questions about your new team, four starter questions and a message box",
+          "caption": "The live app's first screen: starter questions, and a promise to say when the documents don't cover something.",
+          "credit": "Live demo, captured December 2026"
+        }
+      ]
+    },
+    {
+      "id": "macenplast-voice-picking",
+      "summary": "A voice-guided picking system for a real warehouse: spoken Spanish instructions over a headset, barcode confirmation, and an app that keeps working offline.",
+      "context": "Real client · Macenplast storage and dispatch",
+      "status": "MVP complete (phases 0–5); pilot and dashboard next",
+      "problem": "Operators picking orders by reading screens or paper make mistakes and keep their eyes off the shelves. A wrong item caught at dispatch costs far more than one caught at the shelf.",
+      "approach": [
+        "Operators wear a Bluetooth headset and carry a scanner; the app speaks each pick instruction in Spanish.",
+        "The operator confirms each pick by scanning its barcode, and a mismatch blocks progress (Poka-Yoke).",
+        "The operator app is an offline-capable PWA: orders, voice clips and pending events live in IndexedDB and Cache Storage, and sync in batches.",
+        "A FastAPI backend plans the route, serves orders and voice manifests, and talks to the warehouse system through a port."
+      ],
+      "diagram": {
+        "title": "Device and server",
+        "lanes": [
+          {
+            "label": "Operator device",
+            "steps": [
+              { "label": "Scanner", "note": "barcode confirms the pick" },
+              { "label": "PWA", "note": "pick state machine" },
+              { "label": "Headset", "note": "Spanish instructions" },
+              { "label": "IndexedDB", "note": "offline outbox" }
+            ]
+          },
+          {
+            "label": "Server",
+            "steps": [
+              { "label": "FastAPI", "note": "REST + SSE" },
+              { "label": "Route planner", "note": "pick order" },
+              { "label": "Voice service", "note": "ElevenLabs, synthesised once" },
+              { "label": "WMS port", "note": "mock now, real later" },
+              { "label": "PostgreSQL", "note": "orders · events" }
+            ]
+          }
+        ]
+      },
+      "decisions": [
+        { "title": "Block, don't warn", "body": "A wrong scan stops the flow instead of showing a dismissible warning: mistakes are prevented at the shelf, not reported later." },
+        { "title": "Offline by default", "body": "Warehouse Wi-Fi is unreliable, so the PWA works through a whole order offline and syncs when it's back. Playwright tests drive exactly that against the real API and Postgres." },
+        { "title": "Pay for each phrase once", "body": "Voice clips are synthesised once and cached; without an ElevenLabs key the browser's own speech synthesis takes over." },
+        { "title": "One state machine, two languages", "body": "Shared test vectors check that the Python and TypeScript pick machines behave identically." }
+      ],
+      "outcome": [
+        "MVP complete: domain model, pick state machine, routing, voice pipeline, backend API and the offline operator flow.",
+        "Next: supervisor dashboard and KPIs, the pilot protocol, voice input behind a flag, and production hardening."
+      ],
+      "media": []
+    },
+    {
+      "id": "twitter-microservices",
+      "summary": "A Twitter-style microblog that evolves from a Spring Boot monolith into AWS Lambda microservices, secured end to end with Auth0 JWTs.",
+      "context": "Course project · Enterprise Architectures, Escuela Colombiana de Ingeniería",
+      "status": "Deployed to AWS during the course; the demo is now offline",
+      "problem": "Show, with one working product, what actually changes when a monolith is split into serverless services, and how to keep authentication consistent across them.",
+      "approach": [
+        "Users log in, post messages of up to 140 characters, and browse the global public stream.",
+        "Phase 1 is a Spring Boot 3 monolith with JPA, an H2 database and Swagger documentation.",
+        "Phase 2 splits it into posts, users and stream services on AWS Lambda behind API Gateway, with DynamoDB tables for posts and users.",
+        "The React SPA, hosted on S3, signs in with Auth0; every protected call carries an RS256-signed JWT."
+      ],
+      "diagram": {
+        "title": "Monolith, then services",
+        "lanes": [
+          {
+            "label": "Phase 1",
+            "steps": [
+              { "label": "React SPA", "note": "Auth0 login" },
+              { "label": "Spring Boot", "note": "REST · JPA · OAuth2" },
+              { "label": "H2", "note": "in-memory" }
+            ]
+          },
+          {
+            "label": "Phase 2",
+            "steps": [
+              { "label": "React SPA", "note": "Amazon S3" },
+              { "label": "API Gateway", "note": "REST proxy" },
+              { "label": "Lambdas", "note": "posts · users · stream" },
+              { "label": "DynamoDB", "note": "posts · users" }
+            ]
+          },
+          {
+            "label": "Security",
+            "steps": [
+              { "label": "Auth0", "note": "issues RS256 JWT" },
+              { "label": "Each service", "note": "validates via JWKS" }
+            ]
+          }
+        ]
+      },
+      "decisions": [
+        { "title": "Evolve, don't rewrite", "body": "The same product runs in both phases, so the comparison is about architecture, not features." },
+        { "title": "Validate everywhere", "body": "Each service checks the token's signature, issuer, audience and expiry against Auth0's public keys; the public stream needs no token." }
+      ],
+      "outcome": [
+        "Ran on AWS with the frontend on S3 and three Lambda services; screenshots of that deployment are in the repository.",
+        "Build and unit tests run in GitHub Actions on every push."
+      ],
+      "media": []
+    },
+    {
+      "id": "rag-langchain",
+      "summary": "A retrieval-augmented generation pipeline that answers questions from your own documents and shows which ones it used, on a completely free stack.",
+      "context": "Retrieval-augmented generation",
+      "status": "Runs locally as an interactive CLI",
+      "problem": "A language model on its own answers from memory and can't say where an answer came from. Grounding it in a document store makes answers checkable.",
+      "approach": [
+        "Loads .txt, .pdf and .md files and splits them into chunks.",
+        "Embeds each chunk locally with a HuggingFace model (384 dimensions) and stores the vectors in Pinecone.",
+        "At question time, retrieves the top-k chunks, combines them with the question in a prompt template and asks Llama 3.1 on Groq.",
+        "Every answer lists the source documents it was built from; an interactive mode takes questions in real time."
+      ],
+      "diagram": {
+        "title": "Index once, ask anything",
+        "lanes": [
+          {
+            "label": "Indexing",
+            "steps": [
+              { "label": "Documents", "note": ".txt · .pdf · .md" },
+              { "label": "Chunks", "note": "LangChain splitter" },
+              { "label": "Embeddings", "note": "HuggingFace, local" },
+              { "label": "Pinecone", "note": "vector index" }
+            ]
+          },
+          {
+            "label": "Query",
+            "steps": [
+              { "label": "Question", "note": "embedded the same way" },
+              { "label": "Top-k chunks", "note": "similarity search" },
+              { "label": "Prompt", "note": "question + context" },
+              { "label": "Llama 3.1", "note": "Groq" },
+              { "label": "Answer", "note": "with sources" }
+            ]
+          }
+        ]
+      },
+      "decisions": [
+        { "title": "Free to run", "body": "Local embeddings and Groq's free tier mean anyone can clone it and run it without a paid API key." },
+        { "title": "Composable chain", "body": "The retrieval chain is written in LangChain Expression Language, so retriever, prompt and model can each be swapped independently." }
+      ],
+      "outcome": ["Context-aware answers with source attribution over the indexed sample documents."],
+      "media": []
+    }
+  ]
+}

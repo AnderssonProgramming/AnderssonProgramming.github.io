@@ -76,13 +76,32 @@ test('CVs, profile.json and the athlete-site link are served', async ({ page, re
 
 test('all images load and new-tab links are safe', async ({ page }) => {
   await revealAll(page)
-  const broken = await page.locator('img').evaluateAll((imgs) =>
-    (imgs as HTMLImageElement[]).filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.src),
-  )
+  // lazy images only load near the viewport: load them all, then check each one decoded
+  const broken = await page.locator('img').evaluateAll(async (imgs) => {
+    const list = imgs as HTMLImageElement[]
+    list.forEach((i) => (i.loading = 'eager'))
+    await Promise.all(list.map((i) => i.decode().catch(() => undefined)))
+    return list.filter((i) => i.naturalWidth === 0).map((i) => i.src)
+  })
   expect(broken).toEqual([])
 
   const unsafe = await page.locator('a[target="_blank"]').evaluateAll((links) =>
     links.filter((a) => !/noopener|noreferrer/.test(a.getAttribute('rel') ?? '')).map((a) => a.getAttribute('href')),
   )
   expect(unsafe).toEqual([])
+})
+
+// toBeVisible() counts opacity 0 as visible, so check that each heading's entrance animation
+// actually ran. (Proportional thresholds on tall sections once left the projects header invisible.)
+test('section headings fade in, however tall the section', async ({ page }) => {
+  for (const id of ['about', 'experience', 'coursework', 'projects', 'certifications']) {
+    const heading = page.locator(`section#${id} h2`).first()
+    await heading.evaluate((el) => el.scrollIntoView({ block: 'center' }))
+    await expect.poll(() => heading.evaluate((el) => {
+      // the heading or any animated ancestor may hold the opacity
+      let o = 1
+      for (let n: Element | null = el; n; n = n.parentElement) o *= Number(getComputedStyle(n).opacity)
+      return o
+    }), { message: `#${id} heading opacity` }).toBe(1)
+  }
 })

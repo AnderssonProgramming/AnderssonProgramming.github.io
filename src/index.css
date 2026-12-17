@@ -157,16 +157,30 @@
 }
 
 /* Grid background pattern */
-.bg-grid {
+/* Utilities (not plain classes) so variants like dark:bg-grid work */
+@utility bg-grid {
   background-image:
     linear-gradient(color-mix(in srgb, var(--brand-blue-500) 3%, transparent) 1px, transparent 1px),
     linear-gradient(90deg, color-mix(in srgb, var(--brand-blue-500) 3%, transparent) 1px, transparent 1px);
   background-size: 50px 50px;
 }
 
-.bg-grid-light {
+@utility bg-grid-light {
   background-image:
     linear-gradient(color-mix(in srgb, var(--brand-blue-500) 8%, transparent) 1px, transparent 1px),
     linear-gradient(90deg, color-mix(in srgb, var(--brand-blue-500) 8%, transparent) 1px, transparent 1px);
   background-size: 50px 50px;
+}
+
+/* Card → case-study morph (react-router viewTransition). Instant for reduced-motion visitors. */
+::view-transition-group(*) {
+  animation-duration: 0.45s;
+  animation-timing-function: var(--brand-ease);
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }

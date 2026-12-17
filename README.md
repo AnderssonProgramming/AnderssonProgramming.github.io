@@ -212,9 +212,10 @@ Every pull request and push to `main` runs the **Quality** workflow (`.github/wo
 | Check | Tool | What it guards |
 |---|---|---|
 | End-to-end | Playwright (desktop + Pixel 7) | Content matches `profile.json`, project filters, CVs and `/profile.json` served, images load, safe external links, no console errors |
+| Case studies | Playwright | Every case study renders with its own static HTML and share tags, card → page → back, pager, 404, YouTube loads only on click |
 | Theme | Playwright | Follows the OS until toggled, saved choice wins, theme painted before any app JavaScript (no flash) |
 | Accessibility | axe-core | WCAG 2.1 A/AA + best practices, whole page, dark and light |
-| Visual regression | Playwright screenshots | Hero (both themes) and timeline, pixel-exact per OS |
+| Visual regression | Playwright screenshots | Hero (both themes), timeline and a case-study header, pixel-exact per OS |
 | Performance & SEO | Lighthouse CI | Accessibility 100, SEO 100, best practices ≥ 90, performance ≥ 60, CLS ≤ 0.1 (`lighthouserc.json`) |
 
 ```bash
@@ -245,11 +246,16 @@ Screenshots render differently per OS. Linux baselines for CI come from the manu
 │   ├── 🖼️ accenture-logo.jpg         # Accenture badge (self-hosted)
 │   ├── 🖼️ eci-logo.jpg               # Escuela Colombiana de Ingeniería logo (self-hosted)
 │   ├── 🖼️ favicon.svg                # Site favicon
+│   ├── 📂 projects/                  # Case-study screenshots: WebP for the page, JPEG twin for share previews
 │   ├── 📄 CV - ANDERSSON D SANCHEZ M - EN.pdf  # Designed CV
 │   └── 📄 Andersson_Sanchez_CV_ATS.pdf  # ATS-friendly CV
 ├── 📂 src/
 │   ├── 📂 components/
-│   │   ├── 📄 Navbar.tsx             # Navigation with smooth scroll
+│   │   ├── 📄 Navbar.tsx             # Navigation; section links work from any page
+│   │   ├── 📄 SiteLayout.tsx         # Shared page chrome: navbar, <main>, footer
+│   │   ├── 📄 ProjectCover.tsx       # Card visual: screenshot, else architecture diagram, else typographic
+│   │   ├── 📄 FlowDiagram.tsx        # Architecture diagram rendered from data (accessible lists)
+│   │   ├── 📄 VideoFacade.tsx        # Click-to-load YouTube embed
 │   │   ├── 📄 Footer.tsx             # Footer with links & socials
 │   │   ├── 📄 ThemeToggle.tsx        # Dark/Light theme switcher
 │   │   ├── 📄 TechStack.tsx          # Animated tech marquee
@@ -258,22 +264,28 @@ Screenshots render differently per OS. Linux baselines for CI come from the manu
 │   │       ├── 📄 About.tsx          # About, skills & stats bento grid
 │   │       ├── 📄 Experience.tsx     # Professional journey timeline
 │   │       ├── 📄 Coursework.tsx     # 12 university courses
-│   │       ├── 📄 Projects.tsx       # Filterable project grid (12 projects)
+│   │       ├── 📄 Projects.tsx       # Filterable project grid (16 projects, 6 with case studies)
 │   │       ├── 📄 Certifications.tsx # Industry certifications
 │   │       └── 📄 CTA.tsx            # Call-to-action section
 │   ├── 📂 content/
 │   │   ├── 📄 profile.json           # Shared facts (roles, dates, projects, links), published at /profile.json
+│   │   ├── 📄 case-studies.json      # Case-study pages keyed by project id (sourced from each repo's README)
 │   │   └── 📄 copy.ts                # Site copy (English) + CV paths
 │   ├── 📂 data/
 │   │   ├── 📄 projects.ts            # Typed view of profile.json projects + categories
 │   │   ├── 📄 experience.ts          # Typed view of profile.json timeline + date formatting
+│   │   ├── 📄 caseStudies.ts         # Typed case studies joined with their project facts
 │   │   ├── 📄 certifications.ts      # Certification records
 │   │   └── 📄 techstack.ts           # Technology list by category
 │   ├── 📂 contexts/
 │   │   └── 📄 ThemeContext.tsx       # Dark/Light theme state (follows the OS until toggled)
+│   ├── 📂 hooks/
+│   │   └── 📄 useSectionNav.ts       # Jump to a home section from any page
 │   ├── 📂 pages/
-│   │   └── 📄 Home.tsx               # Single-page composition of all sections
-│   ├── 📄 App.tsx                    # Router shell (HashRouter)
+│   │   ├── 📄 Home.tsx               # Composition of all sections
+│   │   ├── 📄 CaseStudy.tsx          # /projects/:id/
+│   │   └── 📄 NotFound.tsx           # Everything else (served from 404.html)
+│   ├── 📄 App.tsx                    # Routes (BrowserRouter, real paths)
 │   ├── 📂 styles/
 │   │   └── 📄 brand-tokens.css       # Brand tokens shared with my-profile-mvp
 │   ├── 📄 index.css                  # Tailwind theme mapped to brand tokens, global styles
@@ -281,7 +293,7 @@ Screenshots render differently per OS. Linux baselines for CI come from the manu
 ├── 📄 index.html                     # HTML template + SEO/Open Graph meta
 ├── 📄 package.json                   # Dependencies
 ├── 📄 tsconfig.json                  # TypeScript config
-├── 📄 vite.config.ts                 # Vite configuration
+├── 📄 vite.config.ts                 # Vite config; emits /profile.json, a static HTML file per case study, 404.html, sitemap.xml, robots.txt
 └── 📄 README.md                      # This file
 ```
 
@@ -339,7 +351,8 @@ npm run lint
 ### Architecture
 
 - **Component Structure:** Section-based architecture with reusable UI components and a `src/data` content layer
-- **Routing:** React Router `HashRouter` (GitHub Pages friendly), single `/` route composed in `pages/Home.tsx`
+- **Routing:** React Router with real paths (`/`, `/projects/:id/`). GitHub Pages serves files, not routes, so the build writes `projects/<id>/index.html` for each case study (with that page's title, description, canonical URL and share tags) and a `404.html` for everything else. Project cards morph into their case study with the View Transitions API (instant under reduced motion).
+- **Case studies:** content lives in `src/content/case-studies.json`, keyed by the project ids in `profile.json`. Add an entry there (and optionally a screenshot in `public/projects/`) to publish a new one.
 - **Styling:** Tailwind CSS v4 via the official Vite plugin, with custom animations
 - **Animations:** Framer Motion for smooth, performant interactions
 - **Icons:** Lucide React for a consistent icon system

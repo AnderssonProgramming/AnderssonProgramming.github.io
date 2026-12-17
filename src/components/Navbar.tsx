@@ -6,6 +6,7 @@ import { Menu, X, Github, Linkedin } from 'lucide-react';
 import { copy, CV_PATH, ATS_CV_PATH } from '../content/copy';
 import { useTheme } from '../contexts/ThemeContext';
 import ThemeToggle from './ThemeToggle';
+import { useSectionNav } from '../hooks/useSectionNav';
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -34,9 +35,7 @@ const Navbar = () => {
   // The desktop bar is already full; the ATS CV is reachable there from Hero, CTA and Footer
   const mobileNavLinks = [...navLinks, { name: copy.nav.atsCV, href: ATS_CV_PATH, isScroll: false, isExternal: true }];
 
-  const handleNavClick = (href: string) => {
-    document.getElementById(href)?.scrollIntoView({ behavior: 'smooth' });
-  };
+  const handleNavClick = useSectionNav();
 
   return (
     <motion.nav

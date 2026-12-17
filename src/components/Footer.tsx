@@ -2,10 +2,12 @@ import { Github, Linkedin, Mail, Heart } from 'lucide-react';
 import profile from '../content/profile.json';
 import { copy, CV_PATH, ATS_CV_PATH, ATHLETE_SITE_PATH } from '../content/copy';
 import { useTheme } from '../contexts/ThemeContext';
+import { useSectionNav } from '../hooks/useSectionNav';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
   const { isDark } = useTheme();
+  const goToSection = useSectionNav();
 
   return (
     <footer className={`border-t ${isDark ? 'bg-gray-950 border-gray-800' : 'bg-white border-gray-200'}`}>
@@ -42,7 +44,7 @@ const Footer = () => {
               </a>
               <button
                 type="button"
-                onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
+                onClick={() => goToSection('about')}
                 className={`block transition-colors text-xs sm:text-sm ${
                   isDark ? 'text-gray-400 hover:text-blue-400' : 'text-gray-600 hover:text-blue-600'
                 }`}
@@ -51,7 +53,7 @@ const Footer = () => {
               </button>
               <button
                 type="button"
-                onClick={() => document.getElementById('coursework')?.scrollIntoView({ behavior: 'smooth' })}
+                onClick={() => goToSection('coursework')}
                 className={`block transition-colors text-xs sm:text-sm ${
                   isDark ? 'text-gray-400 hover:text-blue-400' : 'text-gray-600 hover:text-blue-600'
                 }`}
@@ -60,7 +62,7 @@ const Footer = () => {
               </button>
               <button
                 type="button"
-                onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
+                onClick={() => goToSection('projects')}
                 className={`block transition-colors text-xs sm:text-sm ${
                   isDark ? 'text-gray-400 hover:text-blue-400' : 'text-gray-600 hover:text-blue-600'
                 }`}
