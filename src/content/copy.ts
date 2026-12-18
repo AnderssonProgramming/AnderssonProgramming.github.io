@@ -243,4 +243,29 @@ export const copy = {
     rights: 'All rights reserved.',
     madeWith: 'Made with',
   },
+
+  // Ask my CV (chat widget; shown only when an endpoint is configured)
+  askCv: {
+    launcher: 'Ask my CV',
+    title: 'Ask my CV',
+    note: 'Answers are written by Claude (AI) using only this site’s content, and can be wrong. The CV is the source of truth.',
+    close: 'Close chat',
+    conversation: 'Conversation',
+    tryAsking: 'Try asking:',
+    suggestions: [
+      'What does he do at Accenture?',
+      'Tell me about the NASA Space Apps project',
+      'Which projects use Spring Boot?',
+      'What is he studying?',
+    ],
+    you: 'You',
+    assistant: 'Assistant',
+    thinking: 'Thinking…',
+    stopped: 'Stopped.',
+    unavailable: 'The assistant is unavailable right now. Please try again later, or read the CV.',
+    inputLabel: 'Your question',
+    placeholder: 'Ask about experience, projects, skills…',
+    send: 'Send question',
+    stop: 'Stop answer',
+  },
 };

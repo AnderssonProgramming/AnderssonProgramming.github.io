@@ -214,6 +214,7 @@ Every pull request and push to `main` runs the **Quality** workflow (`.github/wo
 | End-to-end | Playwright (desktop + Pixel 7) | Content matches `profile.json`, project filters, CVs and `/profile.json` served, images load, safe external links, no console errors |
 | Case studies | Playwright | Every case study renders with its own static HTML and share tags, card → page → back, pager, 404, YouTube loads only on click |
 | Project map | Playwright + `node --test` | Every project is a link, a technology lights up exactly its projects, case-study nodes open, drag and auto-turn (none under reduced motion), axe in both themes; the layout is deterministic, spread out and keeps linked nodes close |
+| Ask my CV | Playwright + `node --test` | Hidden without an endpoint; streams answers from a mocked worker, sends the conversation, explains 429/500/mid-stream failures without leaking details, Escape returns focus, axe in both themes; the worker validates requests, limits rates and origins, and builds a byte-stable prompt |
 | Hero splat | Playwright | Poster on weak GPUs, one non-blank frame under reduced motion, animation that pauses off screen, hidden below 1360px |
 | Cross-site transitions | Playwright | Portfolio ↔ athlete site: circle reveal from the click, logo and play-card morphs, app already rendered on reveal, plain navigation under reduced motion |
 | Theme | Playwright | Follows the OS until toggled, saved choice wins, theme painted before any app JavaScript (no flash) |
@@ -249,6 +250,27 @@ The projects section can switch from the grid to a **3D map** (screens 640px and
 - Nodes are real links and buttons, so the whole map works with a keyboard and a screen reader.
 - Drag to turn it. Hover or focus a technology to light up the projects that use it; click to pin it.
 - It turns slowly on its own, and stops while being explored, off screen, or for visitors who prefer reduced motion. No 3D library.
+
+### Ask my CV
+
+A small chat (bottom-right on every page) that answers visitors' questions about me **only from this site's content**: `src/content/profile.json` and `src/content/case-studies.json` are the whole system prompt, so the chat can't disagree with the page.
+
+- **Why a worker:** GitHub Pages can't keep a secret, so the Claude API key lives in a small Cloudflare Worker (`worker/`). The browser only knows the worker's URL.
+- **Off by default:** the widget renders only when the site is built with `VITE_ASK_CV_URL` set. The deploy workflow reads it from the repository variable `ASK_CV_URL`.
+- **Model:** Claude Opus 5.5 at low effort. The system prompt is cached, so repeat questions are cheap. Answers stream to the page as they are written.
+- **Guard rails:** the worker accepts only listed origins (CORS) and validates every request (alternating turns, at most 500 characters per question, 12 turns kept). It rate-limits per IP; that limiter is best-effort, so also set a spend limit in the Claude Console. Refusals and errors reach the visitor as short, plain messages.
+- **Accessible:** the panel is a labelled, non-modal dialog. Escape closes it and returns focus. The finished answer is announced once, not fragment by fragment.
+
+Deploy it once (Cloudflare account and Claude API key needed):
+
+```bash
+cd worker
+npm install
+npx wrangler secret put ANTHROPIC_API_KEY   # paste the key when prompted
+npx wrangler deploy                         # prints the worker URL
+```
+
+Then set the repository variable `ASK_CV_URL` to that URL (Settings → Secrets and variables → Actions → Variables) and redeploy the site. Add `http://localhost:5173` to `ALLOWED_ORIGINS` in `worker/wrangler.toml` to try it with `VITE_ASK_CV_URL=… npm run dev`.
 
 ### Hero splat
 

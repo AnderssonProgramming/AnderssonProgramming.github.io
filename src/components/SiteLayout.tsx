@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import Navbar from './Navbar';
 import Footer from './Footer';
+import AskCv from './AskCv';
 import { useTheme } from '../contexts/ThemeContext';
 
 /** Page chrome shared by every route: background, navbar, <main> landmark and footer. */
@@ -13,6 +14,7 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
       <Navbar />
       <main>{children}</main>
       <Footer />
+      <AskCv />
     </div>
   );
 };

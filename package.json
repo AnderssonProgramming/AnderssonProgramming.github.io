@@ -9,7 +9,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "playwright test --grep-invert @visual",
-    "test:unit": "node --experimental-strip-types --no-warnings --test tests/projectGraph.test.ts",
+    "test:unit": "node --experimental-strip-types --no-warnings --test tests/projectGraph.test.ts tests/askCv.test.ts",
     "test:visual": "playwright test --grep @visual",
     "test:report": "playwright show-report",
     "lighthouse": "lhci autorun"
