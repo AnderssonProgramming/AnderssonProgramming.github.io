@@ -32,6 +32,9 @@ jobs:
       
       - name: Build
         run: npm run build
+        env:
+          # URL of the Ask-my-CV worker (worker/); unset hides the chat
+          VITE_ASK_CV_URL: ${{ vars.ASK_CV_URL }}
       
       - name: Setup Pages
         uses: actions/configure-pages@v4

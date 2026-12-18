@@ -7,7 +7,12 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "playwright test --grep-invert @visual",
+    "test:unit": "node --experimental-strip-types --no-warnings --test tests/projectGraph.test.ts tests/askCv.test.ts",
+    "test:visual": "playwright test --grep @visual",
+    "test:report": "playwright show-report",
+    "lighthouse": "lhci autorun"
   },
   "dependencies": {
     "framer-motion": "^12.25.0",
@@ -17,7 +22,10 @@
     "react-router-dom": "^7.12.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^9.39.1",
+    "@lhci/cli": "^0.17.0",
+    "@playwright/test": "^1.66.0",
     "@tailwindcss/vite": "^4.1.18",
     "@types/node": "^24.10.1",
     "@types/react": "^19.2.5",

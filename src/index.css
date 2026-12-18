@@ -1,12 +1,62 @@
 @import "tailwindcss";
+@import "./styles/brand-tokens.css";
+@import "./styles/site-transitions.css";
 
-@theme {
-  --font-syne: 'Syne', sans-serif;
-  --color-primary: #1e40af;
-  --color-primary-dark: #1e3a8a;
-  --color-primary-light: #3b82f6;
-  --color-sidebar: #f0f4f8;
-  --color-accent: #0ea5e9;
+/* `dark:` follows the theme class set by index.html and the toggle, not the OS setting */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Tailwind palettes remapped to the shared brand tokens, so existing
+ * gray-*, blue-*, orange-* utilities render the same colours as my-profile-mvp.
+ * `inline` makes utilities reference the variables directly.
+ */
+@theme inline {
+  --font-display: var(--brand-font-display);
+  --font-sans: var(--brand-font-sans);
+  --font-mono: var(--brand-font-mono);
+
+  --color-gray-50: var(--brand-neutral-50);
+  --color-gray-100: var(--brand-neutral-100);
+  --color-gray-200: var(--brand-neutral-200);
+  --color-gray-300: var(--brand-neutral-300);
+  --color-gray-400: var(--brand-neutral-400);
+  --color-gray-500: var(--brand-neutral-500);
+  --color-gray-600: var(--brand-neutral-600);
+  --color-gray-700: var(--brand-neutral-700);
+  --color-gray-800: var(--brand-neutral-800);
+  --color-gray-900: var(--brand-neutral-900);
+  --color-gray-950: var(--brand-neutral-950);
+
+  --color-blue-50: var(--brand-blue-50);
+  --color-blue-100: var(--brand-blue-100);
+  --color-blue-200: var(--brand-blue-200);
+  --color-blue-300: var(--brand-blue-300);
+  --color-blue-400: var(--brand-blue-400);
+  --color-blue-500: var(--brand-blue-500);
+  --color-blue-600: var(--brand-blue-600);
+  --color-blue-700: var(--brand-blue-700);
+  --color-blue-800: var(--brand-blue-800);
+  --color-blue-900: var(--brand-blue-900);
+  --color-blue-950: var(--brand-blue-950);
+
+  --color-orange-50: var(--brand-orange-50);
+  --color-orange-100: var(--brand-orange-100);
+  --color-orange-200: var(--brand-orange-200);
+  --color-orange-300: var(--brand-orange-300);
+  --color-orange-400: var(--brand-orange-400);
+  --color-orange-500: var(--brand-orange-500);
+  --color-orange-600: var(--brand-orange-600);
+  --color-orange-700: var(--brand-orange-700);
+  --color-orange-800: var(--brand-orange-800);
+  --color-orange-900: var(--brand-orange-900);
+  --color-orange-950: var(--brand-orange-950);
+
+  --color-yellow-400: var(--brand-yellow);
+  --color-green-400: var(--brand-green);
+  --color-ink: var(--brand-ink);
+  --color-paper: var(--brand-paper);
+
+  --ease-brand: var(--brand-ease);
 }
 
 @layer base {
@@ -21,16 +71,38 @@
   }
 
   body {
-    font-family: 'Inter', 'Syne', system-ui, -apple-system, sans-serif;
+    font-family: var(--brand-font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     margin: 0;
     padding: 0;
   }
 
+  /* Painted before React mounts, matching the theme class set in index.html */
+  html.dark body {
+    background: var(--brand-ink);
+    color: var(--brand-paper);
+  }
+
+  html.light body {
+    background: var(--brand-neutral-50);
+    color: var(--brand-neutral-900);
+  }
+
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Syne', system-ui, -apple-system, sans-serif;
-    font-weight: 700;
+    font-family: var(--brand-font-sans);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: var(--brand-orange-500);
+    color: #000;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand-orange-500);
+    outline-offset: 3px;
   }
 }
 
@@ -39,87 +111,77 @@
   .no-print {
     display: none !important;
   }
-  
+
   .print-exact {
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
-  
+
   body {
     margin: 0;
     padding: 0;
   }
 }
 
-/* Custom scrollbar - Dark mode */
-.dark ::-webkit-scrollbar {
-  width: 8px;
-}
-
-.dark ::-webkit-scrollbar-track {
-  background: #0a0a0f;
-}
-
-.dark ::-webkit-scrollbar-thumb {
-  background: #3b82f6;
-  border-radius: 4px;
-}
-
-.dark ::-webkit-scrollbar-thumb:hover {
-  background: #60a5fa;
-}
-
-/* Custom scrollbar - Light mode */
+/* Custom scrollbar */
+.dark ::-webkit-scrollbar,
 .light ::-webkit-scrollbar {
   width: 8px;
 }
 
-.light ::-webkit-scrollbar-track {
-  background: #f3f4f6;
+.dark ::-webkit-scrollbar-track {
+  background: var(--brand-ink);
 }
 
+.light ::-webkit-scrollbar-track {
+  background: var(--brand-neutral-100);
+}
+
+.dark ::-webkit-scrollbar-thumb,
 .light ::-webkit-scrollbar-thumb {
-  background: #3b82f6;
+  background: var(--brand-blue-500);
   border-radius: 4px;
 }
 
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-blue-400);
+}
+
 .light ::-webkit-scrollbar-thumb:hover {
-  background: #2563eb;
-}
-
-/* Gradient text animation */
-@keyframes gradient-shift {
-  0%, 100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-}
-
-.animate-gradient {
-  background-size: 200% 200%;
-  animation: gradient-shift 3s ease infinite;
+  background: var(--brand-blue-600);
 }
 
 /* Glow effect */
 .glow {
-  box-shadow: 0 0 20px rgba(59, 130, 246, 0.3),
-              0 0 40px rgba(59, 130, 246, 0.1);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--brand-blue-500) 30%, transparent),
+              0 0 40px color-mix(in srgb, var(--brand-blue-500) 10%, transparent);
 }
 
-/* Grid background pattern - Dark mode */
-.bg-grid {
-  background-image: 
-    linear-gradient(rgba(59, 130, 246, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(59, 130, 246, 0.03) 1px, transparent 1px);
+/* Grid background pattern */
+/* Utilities (not plain classes) so variants like dark:bg-grid work */
+@utility bg-grid {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--brand-blue-500) 3%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--brand-blue-500) 3%, transparent) 1px, transparent 1px);
   background-size: 50px 50px;
 }
 
-/* Grid background pattern - Light mode */
-.bg-grid-light {
-  background-image: 
-    linear-gradient(rgba(59, 130, 246, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(59, 130, 246, 0.08) 1px, transparent 1px);
+@utility bg-grid-light {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--brand-blue-500) 8%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--brand-blue-500) 8%, transparent) 1px, transparent 1px);
   background-size: 50px 50px;
+}
+
+/* Card → case-study morph (react-router viewTransition). Instant for reduced-motion visitors. */
+::view-transition-group(*) {
+  animation-duration: 0.45s;
+  animation-timing-function: var(--brand-ease);
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }

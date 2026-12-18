@@ -46,7 +46,7 @@ This is my **enterprise-grade professional portfolio** — a modern, high-perfor
 | 🎬 **Animated** | Smooth Framer Motion animations with accessibility (prefers-reduced-motion) |
 | 🌙 **Dark/Light Theme** | Persistent theme with localStorage, respects system preference |
 | 📊 **8 Sections** | Hero → About → Experience → Coursework → Tech Stack → Projects → Certifications → CTA |
-| 📄 **Professional CV** | Downloadable PDF in English and Spanish, print-ready formatting |
+| 📄 **Professional CV** | Designed PDF plus an ATS-friendly version, print-ready formatting |
 
 </div>
 
@@ -205,6 +205,85 @@ This is my **enterprise-grade professional portfolio** — a modern, high-perfor
 
 ---
 
+## ✅ Quality & Testing
+
+Every pull request and push to `main` runs the **Quality** workflow (`.github/workflows/quality.yml`):
+
+| Check | Tool | What it guards |
+|---|---|---|
+| End-to-end | Playwright (desktop + Pixel 7) | Content matches `profile.json`, project filters, CVs and `/profile.json` served, images load, safe external links, no console errors |
+| Case studies | Playwright | Every case study renders with its own static HTML and share tags, card → page → back, pager, 404, YouTube loads only on click |
+| Project map | Playwright + `node --test` | Every project is a link, a technology lights up exactly its projects, case-study nodes open, drag and auto-turn (none under reduced motion), axe in both themes; the layout is deterministic, spread out and keeps linked nodes close |
+| Ask my CV | Playwright + `node --test` | Hidden without an endpoint; streams answers from a mocked worker, sends the conversation, explains 429/500/mid-stream failures without leaking details, Escape returns focus, axe in both themes; the worker validates requests, limits rates and origins, and builds a byte-stable prompt |
+| Hero splat | Playwright | Poster on weak GPUs, one non-blank frame under reduced motion, animation that pauses off screen, hidden below 1360px |
+| Cross-site transitions | Playwright | Portfolio ↔ athlete site: circle reveal from the click, logo and play-card morphs, app already rendered on reveal, plain navigation under reduced motion |
+| Theme | Playwright | Follows the OS until toggled, saved choice wins, theme painted before any app JavaScript (no flash) |
+| Accessibility | axe-core | WCAG 2.1 A/AA + best practices, whole page, dark and light |
+| Visual regression | Playwright screenshots | Hero (both themes), timeline and a case-study header, per OS, within 150 changed pixels |
+| Performance & SEO | Lighthouse CI | Accessibility 100, SEO 100, best practices ≥ 90, performance ≥ 60, CLS ≤ 0.1 (`lighthouserc.json`) |
+
+```bash
+npm run build && npm test     # e2e + theme + accessibility (uses your installed Chrome)
+npm run test:unit             # unit tests with Node's own runner (no extra dependency)
+npm run test:visual           # screenshot comparison (Windows baselines are committed)
+npm run test:visual -- --update-snapshots   # after an intended visual change
+npm run lighthouse            # Lighthouse CI against dist/ (set CHROME_PATH if Chrome isn't found)
+```
+
+The cross-site tests serve both sites from one origin, like GitHub Pages (`scripts/serve-sites.mjs` on port 4175). They need the athlete site built in `../my-profile-mvp/dist` (or `SIBLING_DIST`) and skip otherwise.
+
+Screenshots render differently per OS. Linux baselines for CI come from the manual **Update visual baselines** workflow, which commits them to the branch it runs on.
+
+### Cross-site view transitions
+
+The portfolio and the athlete site share an origin, so navigating between them is animated with cross-document view transitions (`src/styles/site-transitions.css`, `src/lib/site-transitions.ts`; the athlete site keeps identical copies):
+
+- the arriving site expands in a circle from where the visitor clicked;
+- the logo morphs from one navbar to the other, and an athlete-site play card morphs into its case study's header;
+- when arriving from the other site, the entry script blocks rendering and the app renders synchronously, so the transition reveals the finished page. Direct visits are not blocked;
+- visitors who prefer reduced motion get ordinary navigation.
+
+### Project map
+
+The projects section can switch from the grid to a **3D map** (screens 640px and wider): each project connects to the technologies it shares with other projects (`src/data/projectGraph.ts` builds the graph and a small deterministic force layout; `src/components/ProjectMap.tsx` draws it).
+
+- Nodes are real links and buttons, so the whole map works with a keyboard and a screen reader.
+- Drag to turn it. Hover or focus a technology to light up the projects that use it; click to pin it.
+- It turns slowly on its own, and stops while being explored, off screen, or for visitors who prefer reduced motion. No 3D library.
+
+### Ask my CV
+
+A small chat (bottom-right on every page) that answers visitors' questions about me **only from this site's content**: `src/content/profile.json` and `src/content/case-studies.json` are the whole system prompt, so the chat can't disagree with the page.
+
+- **Why a worker:** GitHub Pages can't keep a secret, so the Claude API key lives in a small Cloudflare Worker (`worker/`). The browser only knows the worker's URL.
+- **Off by default:** the widget renders only when the site is built with `VITE_ASK_CV_URL` set. The deploy workflow reads it from the repository variable `ASK_CV_URL`.
+- **Model:** Claude Opus 5.5 at low effort. The system prompt is cached, so repeat questions are cheap. Answers stream to the page as they are written.
+- **Guard rails:** the worker accepts only listed origins (CORS) and validates every request (alternating turns, at most 500 characters per question, 12 turns kept). It rate-limits per IP; that limiter is best-effort, so also set a spend limit in the Claude Console. Refusals and errors reach the visitor as short, plain messages.
+- **Accessible:** the panel is a labelled, non-modal dialog. Escape closes it and returns focus. The finished answer is announced once, not fragment by fragment.
+
+Deploy it once (Cloudflare account and Claude API key needed; wrangler needs Node.js 22.19 or newer):
+
+```bash
+cd worker
+npm install
+npx wrangler secret put ANTHROPIC_API_KEY   # paste the key when prompted
+npx wrangler deploy                         # prints the worker URL
+```
+
+Then set the repository variable `ASK_CV_URL` to that URL (Settings → Secrets and variables → Actions → Variables) and redeploy the site. Add `http://localhost:5173` to `ALLOWED_ORIGINS` in `worker/wrangler.toml` to try it with `VITE_ASK_CV_URL=… npm run dev`.
+
+### Hero splat
+
+Both heroes show the same cloud of soft Gaussian points, lit blue here and orange on the athlete site (`src/lib/splat.ts`, identical in both repos). It is a **placeholder**: a generated jump-shot figure, to be replaced by a real Gaussian-splat scan.
+
+- **Portfolio:** plain WebGL2 (`src/components/SplatHero.tsx`), no 3D library. Shown on screens 1360px and wider, and the loop pauses off screen or in a hidden tab. It dissolves as the hero scrolls away.
+- **Athlete site:** drawn inside the existing three.js stage, so there's no second WebGL context.
+- **Quality tiers:** `off` covers no WebGL2, data saver or a software renderer, and shows the poster `public/splat/poster.webp` instead. `still` covers reduced motion and draws one frame. `low` and `high` change the point count and resolution.
+- **Overrides:** `?splat=off|still|low|high` forces a tier, for tests and debugging. Visual baselines use `?splat=off`, so screenshots don't depend on the GPU.
+
+---
+
+
 ## 📁 Project Structure
 
 ```
@@ -218,41 +297,57 @@ This is my **enterprise-grade professional portfolio** — a modern, high-perfor
 │   ├── 🖼️ og-image.jpg               # Open Graph / social preview image (1200×630)
 │   ├── 🖼️ profile-logo.jfif          # Navbar / footer logo
 │   ├── 🖼️ eci-centauri-logo.png      # NASA Space Apps badge
+│   ├── 🖼️ accenture-logo.jpg         # Accenture badge (self-hosted)
+│   ├── 🖼️ eci-logo.jpg               # Escuela Colombiana de Ingeniería logo (self-hosted)
 │   ├── 🖼️ favicon.svg                # Site favicon
+│   ├── 📂 projects/                  # Case-study screenshots: WebP for the page, JPEG twin for share previews
 │   ├── 📄 CV - ANDERSSON D SANCHEZ M - EN.pdf  # Designed CV
 │   └── 📄 Andersson_Sanchez_CV_ATS.pdf  # ATS-friendly CV
 ├── 📂 src/
 │   ├── 📂 components/
-│   │   ├── 📄 Navbar.tsx             # Navigation with smooth scroll
+│   │   ├── 📄 Navbar.tsx             # Navigation; section links work from any page
+│   │   ├── 📄 SiteLayout.tsx         # Shared page chrome: navbar, <main>, footer
+│   │   ├── 📄 ProjectCover.tsx       # Card visual: screenshot, else architecture diagram, else typographic
+│   │   ├── 📄 FlowDiagram.tsx        # Architecture diagram rendered from data (accessible lists)
+│   │   ├── 📄 VideoFacade.tsx        # Click-to-load YouTube embed
 │   │   ├── 📄 Footer.tsx             # Footer with links & socials
 │   │   ├── 📄 ThemeToggle.tsx        # Dark/Light theme switcher
-│   │   ├── 📄 ProjectCard.tsx        # Reusable project card
 │   │   ├── 📄 TechStack.tsx          # Animated tech marquee
 │   │   └── 📂 sections/
 │   │       ├── 📄 Hero.tsx           # Hero section with badges
 │   │       ├── 📄 About.tsx          # About, skills & stats bento grid
 │   │       ├── 📄 Experience.tsx     # Professional journey timeline
 │   │       ├── 📄 Coursework.tsx     # 12 university courses
-│   │       ├── 📄 Projects.tsx       # Filterable project grid (12 projects)
+│   │       ├── 📄 Projects.tsx       # Filterable project grid (16 projects, 6 with case studies)
 │   │       ├── 📄 Certifications.tsx # Industry certifications
 │   │       └── 📄 CTA.tsx            # Call-to-action section
+│   ├── 📂 content/
+│   │   ├── 📄 profile.json           # Shared facts (roles, dates, projects, links), published at /profile.json
+│   │   ├── 📄 case-studies.json      # Case-study pages keyed by project id (sourced from each repo's README)
+│   │   └── 📄 copy.ts                # Site copy (English) + CV paths
 │   ├── 📂 data/
-│   │   ├── 📄 projects.ts            # Project catalog + categories
-│   │   ├── 📄 experience.ts          # Professional timeline entries
+│   │   ├── 📄 projects.ts            # Typed view of profile.json projects + categories
+│   │   ├── 📄 experience.ts          # Typed view of profile.json timeline + date formatting
+│   │   ├── 📄 caseStudies.ts         # Typed case studies joined with their project facts
 │   │   ├── 📄 certifications.ts      # Certification records
 │   │   └── 📄 techstack.ts           # Technology list by category
 │   ├── 📂 contexts/
-│   │   ├── 📄 LanguageContext.tsx    # Content strings (English) + CV paths
-│   │   └── 📄 ThemeContext.tsx       # Dark/Light theme state
+│   │   └── 📄 ThemeContext.tsx       # Dark/Light theme state (follows the OS until toggled)
+│   ├── 📂 hooks/
+│   │   └── 📄 useSectionNav.ts       # Jump to a home section from any page
 │   ├── 📂 pages/
-│   │   └── 📄 Home.tsx               # Single-page composition of all sections
-│   ├── 📄 App.tsx                    # Router shell (HashRouter)
-│   ├── 📄 index.css                  # Global styles & animations
+│   │   ├── 📄 Home.tsx               # Composition of all sections
+│   │   ├── 📄 CaseStudy.tsx          # /projects/:id/
+│   │   └── 📄 NotFound.tsx           # Everything else (served from 404.html)
+│   ├── 📄 App.tsx                    # Routes (BrowserRouter, real paths)
+│   ├── 📂 styles/
+│   │   └── 📄 brand-tokens.css       # Brand tokens shared with my-profile-mvp
+│   ├── 📄 index.css                  # Tailwind theme mapped to brand tokens, global styles
 │   └── 📄 main.tsx                   # React entry point
 ├── 📄 index.html                     # HTML template + SEO/Open Graph meta
 ├── 📄 package.json                   # Dependencies
 ├── 📄 tsconfig.json                  # TypeScript config
-├── 📄 vite.config.ts                 # Vite configuration
+├── 📄 vite.config.ts                 # Vite config; emits /profile.json, a static HTML file per case study, 404.html, sitemap.xml, robots.txt
 └── 📄 README.md                      # This file
 ```
 
@@ -310,7 +405,8 @@ npm run lint
 ### Architecture
 
 - **Component Structure:** Section-based architecture with reusable UI components and a `src/data` content layer
-- **Routing:** React Router `HashRouter` (GitHub Pages friendly), single `/` route composed in `pages/Home.tsx`
+- **Routing:** React Router with real paths (`/`, `/projects/:id/`). GitHub Pages serves files, not routes, so the build writes `projects/<id>/index.html` for each case study (with that page's title, description, canonical URL and share tags) and a `404.html` for everything else. Project cards morph into their case study with the View Transitions API (instant under reduced motion).
+- **Case studies:** content lives in `src/content/case-studies.json`, keyed by the project ids in `profile.json`. Add an entry there (and optionally a screenshot in `public/projects/`) to publish a new one.
 - **Styling:** Tailwind CSS v4 via the official Vite plugin, with custom animations
 - **Animations:** Framer Motion for smooth, performant interactions
 - **Icons:** Lucide React for a consistent icon system
@@ -318,7 +414,7 @@ npm run lint
 
 ### Theme System
 
-- **Dark Mode:** Default primary theme (`#0A0A0F` background with blue/purple accents)
+- **Dark Mode:** Default primary theme (`#07070A` ink background, warm neutrals, brand blue with orange accents; see `src/styles/brand-tokens.css`)
 - **Light Mode:** Professional light variant (`#F9FAFB` background)
 - **Persistence:** Theme preference saved to localStorage
 - **System Preference:** Respects `prefers-color-scheme` media query on first visit

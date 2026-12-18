@@ -1,0 +1,37 @@
+name: Update visual baselines
+
+# Screenshots render differently per OS, so CI needs its own (Linux) baselines.
+# Run this manually on a branch after an intended visual change: it regenerates the
+# Linux screenshots and commits them to that branch for review in the pull request.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test --grep @visual --update-snapshots=all
+      - name: Commit Linux baselines
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add 'e2e/*-snapshots/*-linux.png'
+          if git diff --cached --quiet; then
+            echo "Baselines unchanged"
+          else
+            git commit -m "test(visual): update Linux baselines"
+            git push
+          fi

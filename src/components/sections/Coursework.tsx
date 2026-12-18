@@ -1,11 +1,11 @@
 import { motion } from 'framer-motion';
 import { Github } from 'lucide-react';
-import { en } from '../../contexts/LanguageContext';
+import { copy } from '../../content/copy';
 import { useTheme } from '../../contexts/ThemeContext';
 
 const Coursework = () => {
   const { isDark } = useTheme();
-  const t = en;
+  const t = copy;
 
   const fadeInUp = {
     initial: { opacity: 0, y: 60 },
@@ -30,14 +30,14 @@ const Coursework = () => {
           className="max-w-5xl mx-auto"
           initial="initial"
           whileInView="animate"
-          viewport={{ once: false, amount: 0.1 }}
+          viewport={{ once: true, margin: '0px 0px -10% 0px' }}
           variants={staggerContainer}
         >
           {/* Section Header */}
           <motion.div variants={fadeInUp} className="text-center mb-10 sm:mb-16">
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6">
               <span className={isDark ? 'text-gray-400' : 'text-gray-500'}>{t.coursework.titlePrefix}</span>{' '}
-              <span className="bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">{t.coursework.titleSuffix}</span>
+              <span className="text-blue-500">{t.coursework.titleSuffix}</span>
             </h2>
             <p className={`text-base sm:text-lg max-w-3xl mx-auto px-2 ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
               {t.coursework.subtitle}
@@ -60,7 +60,7 @@ const Coursework = () => {
                 }`}
               >
                 {/* Course Name */}
-                <h3 className={`text-base sm:text-lg font-bold mb-2 sm:mb-3 ${isDark ? 'text-white' : 'text-gray-900'}`}>
+                <h3 className={`text-base sm:text-lg font-bold mb-2 sm:mb-3 ${isDark ? 'text-gray-100' : 'text-gray-900'}`}>
                   {course.name}
                 </h3>
 
@@ -76,7 +76,7 @@ const Coursework = () => {
 
                 {/* Skills */}
                 <div className="mb-4">
-                  <p className={`text-xs sm:text-sm font-semibold mb-2 ${isDark ? 'text-purple-400' : 'text-purple-600'}`}>
+                  <p className={`text-xs sm:text-sm font-semibold mb-2 ${isDark ? 'text-orange-400' : 'text-orange-700'}`}>
                     Skills:
                   </p>
                   <div className="flex flex-wrap gap-1.5 sm:gap-2">
@@ -127,12 +127,12 @@ const Coursework = () => {
             {/* ECI Logo */}
             <div className="flex items-center justify-center gap-3 mb-4">
               <img
-                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZaGQkxh_cU7jGPQa42QYi18qhqetK-_TaooDNFXMA5cikGaD3kx7QVQ6T&s=10"
+                src="/eci-logo.jpg"
                 alt="Escuela Colombiana de Ingeniería"
                 className="w-12 h-12 sm:w-14 sm:h-14 object-contain"
               />
             </div>
-            <h4 className={`text-lg sm:text-xl font-bold mb-2 ${isDark ? 'text-white' : 'text-gray-900'}`}>
+            <h4 className={`text-lg sm:text-xl font-bold mb-2 ${isDark ? 'text-gray-100' : 'text-gray-900'}`}>
               Escuela Colombiana de Ingeniería Julio Garavito
             </h4>
             <p className={`text-sm ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
