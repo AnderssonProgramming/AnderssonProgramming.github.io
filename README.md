@@ -261,7 +261,7 @@ A small chat (bottom-right on every page) that answers visitors' questions about
 - **Guard rails:** the worker accepts only listed origins (CORS) and validates every request (alternating turns, at most 500 characters per question, 12 turns kept). It rate-limits per IP; that limiter is best-effort, so also set a spend limit in the Claude Console. Refusals and errors reach the visitor as short, plain messages.
 - **Accessible:** the panel is a labelled, non-modal dialog. Escape closes it and returns focus. The finished answer is announced once, not fragment by fragment.
 
-Deploy it once (Cloudflare account and Claude API key needed):
+Deploy it once (Cloudflare account and Claude API key needed; wrangler needs Node.js 22.19 or newer):
 
 ```bash
 cd worker
