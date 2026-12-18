@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import ProjectMap from '../ProjectMap';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Github, ExternalLink, ArrowRight } from 'lucide-react';
@@ -126,6 +127,7 @@ const Projects = () => {
   const t = copy;
 
   const [activeCategory, setActiveCategory] = useState<ProjectCategory | 'all'>('all');
+  const [viewMode, setViewMode] = useState<'grid' | 'map'>('grid');
 
   const fadeInUp = {
     initial: { opacity: 0, y: 60 },
@@ -177,6 +179,32 @@ const Projects = () => {
             </p>
           </motion.div>
 
+          {/* Grid or map */}
+          {/* the map needs room: phones keep the grid */}
+          <motion.div variants={fadeInUp} className="hidden sm:flex justify-center mb-6 sm:mb-8">
+            <div role="group" aria-label="Show projects as" className="inline-flex rounded-xl border border-gray-300 dark:border-gray-700 p-1">
+              {(['grid', 'map'] as const).map((mode) => (
+                <button
+                  key={mode}
+                  type="button"
+                  aria-pressed={viewMode === mode}
+                  onClick={() => setViewMode(mode)}
+                  className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-colors ${
+                    viewMode === mode
+                      ? 'bg-blue-600 text-white'
+                      : 'text-gray-700 hover:bg-gray-200 dark:text-gray-300 dark:hover:bg-gray-800'
+                  }`}
+                >
+                  {mode === 'grid' ? 'Grid' : '3D map'}
+                </button>
+              ))}
+            </div>
+          </motion.div>
+
+          {viewMode === 'map' ? (
+            <ProjectMap projects={projects} />
+          ) : (
+          <>
           {/* Category Filters */}
           <motion.div
             variants={fadeInUp}
@@ -215,6 +243,8 @@ const Projects = () => {
               ))}
             </AnimatePresence>
           </motion.div>
+          </>
+          )}
 
           {/* View All Link */}
           <motion.div

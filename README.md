@@ -213,6 +213,7 @@ Every pull request and push to `main` runs the **Quality** workflow (`.github/wo
 |---|---|---|
 | End-to-end | Playwright (desktop + Pixel 7) | Content matches `profile.json`, project filters, CVs and `/profile.json` served, images load, safe external links, no console errors |
 | Case studies | Playwright | Every case study renders with its own static HTML and share tags, card → page → back, pager, 404, YouTube loads only on click |
+| Project map | Playwright + `node --test` | Every project is a link, a technology lights up exactly its projects, case-study nodes open, drag and auto-turn (none under reduced motion), axe in both themes; the layout is deterministic, spread out and keeps linked nodes close |
 | Hero splat | Playwright | Poster on weak GPUs, one non-blank frame under reduced motion, animation that pauses off screen, hidden below 1360px |
 | Cross-site transitions | Playwright | Portfolio ↔ athlete site: circle reveal from the click, logo and play-card morphs, app already rendered on reveal, plain navigation under reduced motion |
 | Theme | Playwright | Follows the OS until toggled, saved choice wins, theme painted before any app JavaScript (no flash) |
@@ -222,6 +223,7 @@ Every pull request and push to `main` runs the **Quality** workflow (`.github/wo
 
 ```bash
 npm run build && npm test     # e2e + theme + accessibility (uses your installed Chrome)
+npm run test:unit             # unit tests with Node's own runner (no extra dependency)
 npm run test:visual           # screenshot comparison (Windows baselines are committed)
 npm run test:visual -- --update-snapshots   # after an intended visual change
 npm run lighthouse            # Lighthouse CI against dist/ (set CHROME_PATH if Chrome isn't found)
@@ -239,6 +241,14 @@ The portfolio and the athlete site share an origin, so navigating between them i
 - the logo morphs from one navbar to the other, and an athlete-site play card morphs into its case study's header;
 - when arriving from the other site, the entry script blocks rendering and the app renders synchronously, so the transition reveals the finished page. Direct visits are not blocked;
 - visitors who prefer reduced motion get ordinary navigation.
+
+### Project map
+
+The projects section can switch from the grid to a **3D map** (screens 640px and wider): each project connects to the technologies it shares with other projects (`src/data/projectGraph.ts` builds the graph and a small deterministic force layout; `src/components/ProjectMap.tsx` draws it).
+
+- Nodes are real links and buttons, so the whole map works with a keyboard and a screen reader.
+- Drag to turn it. Hover or focus a technology to light up the projects that use it; click to pin it.
+- It turns slowly on its own, and stops while being explored, off screen, or for visitors who prefer reduced motion. No 3D library.
 
 ### Hero splat
 
