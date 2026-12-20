@@ -72,30 +72,13 @@ test.describe('cross-site view transitions', () => {
     await page.reload()
     const contact = page.locator('#contact')
     await contact.scrollIntoViewIfNeeded()
-    await contact.getByRole('link', { name: /Portfolio/ }).click()
+    await contact.getByRole('link', { name: /portfolio/i }).click()
     await expect(page).toHaveURL(`${SITES}/`, { timeout: 20_000 })
     const r = await reveal(page)
     expect(r.viewTransition).toBe(true)
     expect(r.filled).toBe(true)
     expect(r.mode).toBe('reveal')
     expect(r.groups).toContain('site-logo')
-  })
-
-  test('a play card morphs into its case study', async ({ page }) => {
-    await page.goto(`${SITES}/my-profile-mvp/`)
-    await page.evaluate(() => sessionStorage.setItem('warmed-up', '1'))
-    await page.reload()
-    const play = page.locator('#projects a.play').first()
-    await play.scrollIntoViewIfNeeded()
-    const href = await play.getAttribute('href')
-    const id = href!.match(/\/projects\/([^/]+)\/$/)![1]
-    await play.click()
-    await expect(page).toHaveURL(new RegExp(`/projects/${id}/$`), { timeout: 20_000 })
-    const r = await reveal(page)
-    expect(r.viewTransition).toBe(true)
-    expect(r.filled).toBe(true)
-    expect(r.mode).toBeNull() // morph links skip the circle
-    expect(r.groups).toContain(`cover-${id}`)
   })
 })
 
@@ -110,4 +93,14 @@ test('reduced motion: ordinary navigation between the sites', async ({ page, isM
   await page.getByRole('link', { name: /Off the clock/ }).click()
   await expect(page).toHaveURL(`${SITES}/my-profile-mvp/`, { timeout: 20_000 })
   await expect.poll(() => page.evaluate(() => window.__reveal?.viewTransition), { timeout: 20_000 }).toBe(false)
+})
+
+test('the language choice carries across both sites', async ({ page, isMobile }) => {
+  test.skip(!athleteBuilt || isMobile, 'needs the athlete build; desktop only')
+  await page.goto(`${SITES}/`)
+  await page.getByRole('button', { name: 'Español' }).first().click()
+  await expect(page.locator('html')).toHaveAttribute('lang', 'es')
+  await page.goto(`${SITES}/my-profile-mvp/`)
+  await expect(page.locator('html')).toHaveAttribute('lang', 'es')
+  await expect(page.getByRole('button', { name: 'Español' })).toHaveAttribute('aria-pressed', 'true')
 })

@@ -4,6 +4,7 @@ import { flushSync } from 'react-dom'
 import './index.css'
 import App from './App.tsx'
 import { ThemeProvider } from './contexts/ThemeContext'
+import { LanguageProvider } from './i18n'
 import { arrivedFromSameOrigin, installSiteTransitions } from './lib/site-transitions'
 
 installSiteTransitions()
@@ -15,7 +16,9 @@ const root = createRoot(document.getElementById('root')!)
 const app = (
   <StrictMode>
     <ThemeProvider>
-      <App />
+      <LanguageProvider>
+        <App />
+      </LanguageProvider>
     </ThemeProvider>
   </StrictMode>
 )

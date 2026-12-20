@@ -6,29 +6,27 @@ import Coursework from '../components/sections/Coursework';
 import TechStack from '../components/TechStack';
 import Projects from '../components/sections/Projects';
 import Certifications from '../components/sections/Certifications';
-import CTA from '../components/sections/CTA';
 import { useEffect } from 'react';
+import { useCopy } from '../i18n';
 import { useScrollToRequestedSection } from '../hooks/useSectionNav';
 
-// Same as index.html; restored when coming back from a case study
-const HOME_TITLE = 'Andersson Sánchez | QA Engineer at Accenture · Software Engineering Researcher';
 
 const Home = () => {
   useScrollToRequestedSection();
+  const t = useCopy();
   useEffect(() => {
-    document.title = HOME_TITLE;
-  }, []);
+    document.title = t.meta.homeTitle;
+  }, [t]);
 
   return (
     <SiteLayout>
       <Hero />
       <About />
       <Experience />
-      <Coursework />
       <TechStack />
       <Projects />
+      <Coursework />
       <Certifications />
-      <CTA />
     </SiteLayout>
   );
 };

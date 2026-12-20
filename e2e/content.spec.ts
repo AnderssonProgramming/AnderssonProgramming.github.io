@@ -8,8 +8,9 @@ test.beforeEach(async ({ page }) => {
 
 test('hero shows the name and the shared headline', async ({ page }) => {
   await expect(page).toHaveTitle(/Andersson Sánchez/)
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('ANDERSSON DAVID')
-  await expect(page.getByText(profile.headline.join(' · '), { exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1 })).toContainText(/Andersson David\s*Sánchez Méndez/i)
+  // the roles rotate visually; all of them are always in the text for screen readers
+  for (const role of profile.headline) await expect(page.locator('#top')).toContainText(role)
 })
 
 test('every section is reachable', async ({ page }) => {
@@ -60,8 +61,10 @@ test('project filters show the matching projects', async ({ page }) => {
 })
 
 test('CVs, profile.json and the athlete-site link are served', async ({ page, request }) => {
-  for (const name of [/View Professional CV/, /ATS-Friendly CV/]) {
-    const href = await page.getByRole('link', { name }).first().getAttribute('href')
+  // the navbar CV menu is the only way to the CVs
+  await page.getByTestId('cv-menu-button').click()
+  for (const name of [/Professional CV/, /ATS-friendly CV/i]) {
+    const href = await page.getByRole('menuitem', { name }).getAttribute('href')
     const res = await request.get(href!)
     expect(res.status(), href!).toBe(200)
     expect(res.headers()['content-type']).toContain('pdf')

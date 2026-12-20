@@ -1,5 +1,6 @@
 import { useCallback, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { scrollToElement } from '../lib/motion';
 
 interface SectionState {
   section?: string;
@@ -14,7 +15,7 @@ export function useSectionNav() {
   const navigate = useNavigate();
   return useCallback(
     (id: string) => {
-      if (pathname === '/') document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+      if (pathname === '/') scrollToElement(document.getElementById(id));
       else navigate('/', { state: { section: id } satisfies SectionState });
     },
     [pathname, navigate],
@@ -29,7 +30,7 @@ export function useScrollToRequestedSection() {
     const section = (location.state as SectionState | null)?.section;
     if (!section) return;
     const frame = requestAnimationFrame(() => {
-      document.getElementById(section)?.scrollIntoView({ behavior: 'auto' });
+      scrollToElement(document.getElementById(section), true);
       // forget the request, so reloading or going back doesn't jump again
       navigate(location.pathname, { replace: true, state: null });
     });

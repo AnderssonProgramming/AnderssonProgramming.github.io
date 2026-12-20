@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import type { Project } from '../data/projects';
 import { caseStudyPath } from '../data/caseStudies';
 import { buildGraph, layout, rotate } from '../data/projectGraph';
+import { useCopy } from '../i18n';
 
 /**
  * The projects as a 3D map: each project connects to the technologies it shares with others.
@@ -24,6 +25,7 @@ interface Props {
 }
 
 const ProjectMap = ({ projects }: Props) => {
+  const t = useCopy().projectMap;
   const graph = useMemo(() => layout(buildGraph(projects)), [projects]);
   const box = useRef<HTMLDivElement>(null);
   const nodeEls = useRef<(HTMLElement | null)[]>([]);
@@ -153,13 +155,12 @@ const ProjectMap = ({ projects }: Props) => {
   return (
     <div>
       <p id="project-map-help" className="mb-3 text-center text-xs sm:text-sm text-gray-600 dark:text-gray-400">
-        {projects.length} projects and the {techCount} technologies they share. Drag to turn it; hover or focus a technology to
-        see which projects use it.
+        {t.help(projects.length, techCount)}
       </p>
       <div
         ref={box}
         role="group"
-        aria-label="Project map"
+        aria-label={t.label}
         aria-describedby="project-map-help"
         data-testid="project-map"
         className="relative h-[520px] sm:h-[620px] overflow-hidden rounded-2xl border border-gray-200 dark:border-gray-800 bg-grid-light dark:bg-grid cursor-grab active:cursor-grabbing select-none"
@@ -183,7 +184,7 @@ const ProjectMap = ({ projects }: Props) => {
                 ref={(el) => {
                   edgeEls.current[i] = el;
                 }}
-                className={lit ? 'stroke-orange-500' : 'stroke-blue-500'}
+                className={lit ? 'stroke-orange-500' : 'stroke-orange-500'}
                 strokeWidth={lit ? 1.6 : 1}
                 style={{ opacity: lit ? 0.95 : active !== null ? 'calc(var(--depth) * 0.12)' : 'calc(var(--depth) * 0.45)' }}
               />
@@ -200,7 +201,7 @@ const ProjectMap = ({ projects }: Props) => {
             onPointerEnter: enter,
             onFocus: enter,
             onBlur: () => setHovered(null),
-            className: `absolute left-0 top-0 flex items-center gap-1.5 whitespace-nowrap rounded-full outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+            className: `absolute left-0 top-0 flex items-center gap-1.5 whitespace-nowrap rounded-full outline-none focus-visible:ring-2 focus-visible:ring-orange-500 ${
               s === 'dim' ? 'text-gray-500 dark:text-gray-400' : ''
             }`,
           };
@@ -233,13 +234,13 @@ const ProjectMap = ({ projects }: Props) => {
             <>
               <span
                 aria-hidden="true"
-                className={`h-2.5 w-2.5 shrink-0 rounded-full ${project.caseStudy ? 'bg-blue-500 ring-2 ring-blue-500/30' : 'border-2 border-blue-500'}`}
+                className={`h-2.5 w-2.5 shrink-0 rounded-full ${project.caseStudy ? 'bg-orange-500 ring-2 ring-orange-500/30' : 'border-2 border-orange-500'}`}
                 style={{ opacity: s === 'dim' ? 0.25 : 'var(--depth)' }}
               />
               <span
                 className={`rounded-md px-1.5 py-0.5 text-xs font-semibold ${
                   s === 'active' || s === 'linked'
-                    ? 'bg-blue-600 text-white'
+                    ? 'bg-orange-500 text-ink'
                     : `bg-white/85 dark:bg-gray-950/85 ${s === 'dim' ? '' : 'text-gray-900 dark:text-gray-100'}`
                 }`}
               >
@@ -247,7 +248,7 @@ const ProjectMap = ({ projects }: Props) => {
               </span>
               <span className="sr-only">
                 {title.includes(' | ') ? `: ${title.split(' | ').slice(1).join(' | ')}` : ''}
-                {project.caseStudy ? ' (case study)' : ' (repository, opens in a new tab)'}
+                {project.caseStudy ? t.caseStudy : t.repository}
               </span>
             </>
           );
@@ -281,12 +282,12 @@ const ProjectMap = ({ projects }: Props) => {
       </div>
       <p className="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-1 text-xs text-gray-600 dark:text-gray-400" aria-hidden="true">
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-blue-500" /> case study
+          <span className="h-2.5 w-2.5 rounded-full bg-orange-500" /> {t.legendCaseStudy}
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full border-2 border-blue-500" /> repository
+          <span className="h-2.5 w-2.5 rounded-full border-2 border-orange-500" /> {t.legendRepository}
         </span>
-        <span className="inline-flex items-center gap-1.5 font-mono text-orange-700 dark:text-orange-400">tech</span> shared by 2+ projects
+        <span className="inline-flex items-center gap-1.5 font-mono text-orange-700 dark:text-orange-400">{t.legendTech}</span> {t.legendShared}
       </p>
     </div>
   );

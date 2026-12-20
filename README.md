@@ -30,7 +30,7 @@
 
 ## ✨ About This Portfolio
 
-This is my **enterprise-grade professional portfolio** — a modern, high-performance single-page application showcasing expertise in **quality engineering, full-stack development, cloud architecture, enterprise systems, and AI/ML**. Built with React 19, TypeScript, Tailwind CSS v4, and Framer Motion, designed to reflect professional standards from industry leaders like Accenture, Apple, and AWS.
+This is my **enterprise-grade professional portfolio** — a modern, high-performance single-page application showcasing expertise in **quality engineering, full-stack development, cloud architecture, enterprise systems, and AI/ML**. Built with React 19, TypeScript, Tailwind CSS v4, GSAP (ScrollTrigger, SplitText), Lenis and React Three Fiber, in English and Spanish, designed to reflect professional standards from industry leaders like Accenture, Apple, and AWS.
 
 **84 public repositories | 290+ GitHub followers | NASA Space Apps Global Finalist (top 45 of 18,000+ teams)**
 
@@ -42,11 +42,14 @@ This is my **enterprise-grade professional portfolio** — a modern, high-perfor
 |:---:|:---|
 | 🎨 **Enterprise Design** | Premium visual aesthetics inspired by top-tier tech companies |
 | 📱 **Fully Responsive** | Pixel-perfect on all devices with mobile-first approach |
-| ⚡ **High Performance** | Optimized with Vite, ~127 KB gzip JS bundle |
-| 🎬 **Animated** | Smooth Framer Motion animations with accessibility (prefers-reduced-motion) |
+| ⚡ **High Performance** | Lighthouse ≈ 0.87 mobile on the home page; the three.js scene and every scroll effect load lazily |
+| 🌐 **Bilingual** | English and Spanish; the choice (`?lang=`, saved, or the browser's) is shared with the athlete site and painted before React loads |
+| 🧊 **Real-time 3D** | Hero point field displaced on the GPU by simplex noise (GLSL, React Three Fiber) with a pointer ripple; paused off screen, skipped on Save-Data or without WebGL |
+| 🎬 **Animated** | Lenis smooth scrolling, SplitText headings, a scroll-scrubbed timeline, count-up stats, 3D tilt cards, a draggable Fibonacci tech sphere, a velocity-reactive marquee; all off under prefers-reduced-motion |
+| ⌨️ **Command menu** | Ctrl/⌘ K jumps to any section or case study, switches theme or language |
 | 🌙 **Dark/Light Theme** | Persistent theme with localStorage, respects system preference |
-| 📊 **8 Sections** | Hero → About → Experience → Coursework → Tech Stack → Projects → Certifications → CTA |
-| 📄 **Professional CV** | Designed PDF plus an ATS-friendly version, print-ready formatting |
+| 📊 **8 Sections** | Hero → About → Experience → Tech Stack → Projects → Coursework → Certifications → Contact (merged with the footer) |
+| 📄 **One way to each thing** | The CVs (designed and ATS-friendly) only from the navbar CV menu; email, GitHub and LinkedIn only in the contact footer |
 
 </div>
 
@@ -218,6 +221,8 @@ Every pull request and push to `main` runs the **Quality** workflow (`.github/wo
 | Hero splat | Playwright | Poster on weak GPUs, one non-blank frame under reduced motion, animation that pauses off screen, hidden below 1360px |
 | Cross-site transitions | Playwright | Portfolio ↔ athlete site: circle reveal from the click, logo and play-card morphs, app already rendered on reveal, plain navigation under reduced motion |
 | Theme | Playwright | Follows the OS until toggled, saved choice wins, theme painted before any app JavaScript (no flash) |
+| Languages | Playwright + `node --test` | English by default, Spanish on switch or `?lang=es`, remembered and painted before JavaScript; case studies translated; one CV path and one place for each social link; command menu; every project, role and case study has its Spanish text |
+| Responsive | Playwright | No horizontal overflow at 320, 375, 414, 768, 1024, 1280, 1440 and 1920 px, home and a case study, in both languages |
 | Accessibility | axe-core | WCAG 2.1 A/AA + best practices, whole page, dark and light |
 | Visual regression | Playwright screenshots | Hero (both themes), timeline and a case-study header, per OS, within 150 changed pixels |
 | Performance & SEO | Lighthouse CI | Accessibility 100, SEO 100, best practices ≥ 90, performance ≥ 60, CLS ≤ 0.1 (`lighthouserc.json`) |
@@ -305,26 +310,33 @@ Both heroes show the same cloud of soft Gaussian points, lit blue here and orang
 │   └── 📄 Andersson_Sanchez_CV_ATS.pdf  # ATS-friendly CV
 ├── 📂 src/
 │   ├── 📂 components/
-│   │   ├── 📄 Navbar.tsx             # Navigation; section links work from any page
-│   │   ├── 📄 SiteLayout.tsx         # Shared page chrome: navbar, <main>, footer
+│   │   ├── 📄 Navbar.tsx             # Section links (scroll-spy), language, theme, command menu, CV menu
+│   │   ├── 📄 CvMenu.tsx             # The only way to the CVs: designed or ATS-friendly
+│   │   ├── 📄 LanguageSwitch.tsx     # EN | ES
+│   │   ├── 📄 CommandPalette.tsx     # Ctrl/⌘ K menu (native <dialog>, combobox pattern)
+│   │   ├── 📄 ContactFooter.tsx      # Contact + footer in one: the only email/social links, Bogotá time, build commit
+│   │   ├── 📄 HeroScene.tsx          # Decides when and how to run the 3D field (lazy, paused off screen)
+│   │   ├── 📄 WebGLBoundary.tsx      # Contains a failed WebGL canvas
+│   │   ├── 📂 motion/                # SectionHeading (SplitText), Reveal, Counter, Magnetic
+│   │   ├── 📄 SiteLayout.tsx         # Shared page chrome: navbar, <main>, contact footer, command menu
 │   │   ├── 📄 ProjectCover.tsx       # Card visual: screenshot, else architecture diagram, else typographic
 │   │   ├── 📄 FlowDiagram.tsx        # Architecture diagram rendered from data (accessible lists)
 │   │   ├── 📄 VideoFacade.tsx        # Click-to-load YouTube embed
-│   │   ├── 📄 Footer.tsx             # Footer with links & socials
 │   │   ├── 📄 ThemeToggle.tsx        # Dark/Light theme switcher
-│   │   ├── 📄 TechStack.tsx          # Animated tech marquee
+│   │   ├── 📄 TechStack.tsx          # Draggable tech sphere + scroll-velocity marquee
 │   │   └── 📂 sections/
 │   │       ├── 📄 Hero.tsx           # Hero section with badges
 │   │       ├── 📄 About.tsx          # About, skills & stats bento grid
 │   │       ├── 📄 Experience.tsx     # Professional journey timeline
 │   │       ├── 📄 Coursework.tsx     # 12 university courses
 │   │       ├── 📄 Projects.tsx       # Filterable project grid (16 projects, 6 with case studies)
-│   │       ├── 📄 Certifications.tsx # Industry certifications
-│   │       └── 📄 CTA.tsx            # Call-to-action section
+│   │       └── 📄 Certifications.tsx # Industry certifications
 │   ├── 📂 content/
 │   │   ├── 📄 profile.json           # Shared facts (roles, dates, projects, links), published at /profile.json
 │   │   ├── 📄 case-studies.json      # Case-study pages keyed by project id (sourced from each repo's README)
-│   │   └── 📄 copy.ts                # Site copy (English) + CV paths
+│   │   ├── 📄 copy.ts                # Site copy (English) + CV paths
+│   │   ├── 📄 copy.es.ts             # Spanish copy (the Copy type keeps it complete)
+│   │   └── 📄 content.es.json        # Spanish overlay for profile.json and case studies, keyed by id
 │   ├── 📂 data/
 │   │   ├── 📄 projects.ts            # Typed view of profile.json projects + categories
 │   │   ├── 📄 experience.ts          # Typed view of profile.json timeline + date formatting
@@ -333,7 +345,11 @@ Both heroes show the same cloud of soft Gaussian points, lit blue here and orang
 │   │   └── 📄 techstack.ts           # Technology list by category
 │   ├── 📂 contexts/
 │   │   └── 📄 ThemeContext.tsx       # Dark/Light theme state (follows the OS until toggled)
+│   ├── 📂 i18n/                      # Language context, copy and localized-content hooks, date formatting
+│   ├── 📂 lib/motion.ts              # GSAP + Lenis setup, lazy effect helper, reduced-motion checks
+│   ├── 📂 three/HeroField.tsx        # The GLSL point field (React Three Fiber)
 │   ├── 📂 hooks/
+│   │   ├── 📄 useTilt.ts             # Pointer tilt + glare via CSS variables
 │   │   └── 📄 useSectionNav.ts       # Jump to a home section from any page
 │   ├── 📂 pages/
 │   │   ├── 📄 Home.tsx               # Composition of all sections

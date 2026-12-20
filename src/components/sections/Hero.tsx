@@ -1,225 +1,146 @@
-import { motion } from 'framer-motion';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { ArrowDown, ArrowRight, MessageCircle } from 'lucide-react';
 import profile from '../../content/profile.json';
-import { Github, Linkedin, Mail, Download, ExternalLink, ChevronDown, FileText } from 'lucide-react';
-import { copy, CV_PATH, ATS_CV_PATH } from '../../content/copy';
-import { useTheme } from '../../contexts/ThemeContext';
+import { useCopy } from '../../i18n';
+import { gsap, SplitText, prefersReducedMotion } from '../../lib/motion';
+import { useSectionNav } from '../../hooks/useSectionNav';
 import SplatHero from '../SplatHero';
+import HeroScene from '../HeroScene';
+import Magnetic from '../motion/Magnetic';
+
+/** Cycles through the headline roles; the full list is always available to screen readers. */
+function RotatingRole({ roles, label }: { roles: string[]; label: string }) {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    if (prefersReducedMotion() || roles.length < 2) return;
+    const id = window.setInterval(() => setI((n) => (n + 1) % roles.length), 2600);
+    return () => window.clearInterval(id);
+  }, [roles.length]);
+  return (
+    <p className="mt-5 sm:mt-6 text-lg sm:text-2xl md:text-3xl font-semibold text-gray-700 dark:text-gray-300">
+      <span className="sr-only">
+        {label}: {roles.join(', ')}
+      </span>
+      <span aria-hidden="true" className="relative inline-grid h-[1.35em] overflow-hidden align-bottom" data-hero-item>
+        {roles.map((role, n) => (
+          <span
+            key={role}
+            className="col-start-1 row-start-1 whitespace-nowrap transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
+            style={{ transform: `translateY(${(n - i) * 110}%)`, opacity: n === i ? 1 : 0 }}
+          >
+            {role}
+          </span>
+        ))}
+      </span>
+    </p>
+  );
+}
 
 const Hero = () => {
-  const { isDark } = useTheme();
-  const t = copy;
+  const t = useCopy();
+  const goToSection = useSectionNav();
+  const root = useRef<HTMLElement>(null);
+  const name = useRef<HTMLHeadingElement>(null);
+
+  // Intro choreography: badges → name (per character) → roles → pitch → buttons
+  useLayoutEffect(() => {
+    if (prefersReducedMotion() || !root.current || !name.current) return;
+    const ctx = gsap.context(() => {
+      const split = SplitText.create(name.current!, { type: 'words,chars', mask: 'words', wordsClass: 'split-word', aria: 'auto' });
+      gsap
+        .timeline({ defaults: { ease: 'expo.out' } })
+        .from('[data-hero-badge]', { y: 24, opacity: 0, duration: 0.8, stagger: 0.08 })
+        .from(split.chars, { yPercent: 120, rotate: 6, duration: 1.1, stagger: 0.022 }, 0.05)
+        // never from opacity 0: the pitch is the page's largest text (LCP), and a fully
+        // transparent element doesn't count as painted
+        .from('[data-hero-item]', { y: 30, opacity: 0.25, duration: 0.9, stagger: 0.08 }, 0.3)
+        .from('[data-hero-cue]', { opacity: 0, duration: 0.6 }, '<0.4');
+      return () => split.revert();
+    }, root);
+    return () => ctx.revert();
+  }, []);
 
   return (
-    <section className={`relative min-h-screen flex items-center justify-center px-4 sm:px-6 ${isDark ? 'bg-grid' : 'bg-grid-light'}`}>
-      {/* Gradient orbs */}
-      <div className={`absolute top-1/4 left-1/4 w-48 sm:w-72 md:w-96 h-48 sm:h-72 md:h-96 rounded-full blur-3xl ${
-        isDark ? 'bg-blue-600/20' : 'bg-blue-400/20'
-      }`}></div>
-      <div className={`absolute bottom-1/4 right-1/4 w-48 sm:w-72 md:w-96 h-48 sm:h-72 md:h-96 rounded-full blur-3xl ${
-        isDark ? 'bg-orange-500/15' : 'bg-orange-400/20'
-      }`}></div>
-
+    <section
+      ref={root}
+      id="top"
+      aria-labelledby="hero-name"
+      className="relative isolate flex min-h-[100svh] items-center justify-center overflow-hidden px-4 sm:px-6"
+    >
+      <HeroScene label={t.hero.sceneLabel} />
+      {/* vignette keeps the text readable over the field in both themes */}
+      <div aria-hidden="true" className="hero-vignette absolute inset-0 -z-0" />
       <SplatHero />
 
-      <div className="container mx-auto px-4 sm:px-6 pt-24 sm:pt-20 relative z-10">
-        <motion.div
-          className="max-w-4xl mx-auto text-center"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-        >
-          {/* Profile photo */}
-          <motion.div
-            className="relative mx-auto mb-6 sm:mb-8 w-24 h-24 sm:w-32 sm:h-32"
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.1 }}
-          >
-            <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-blue-500 to-orange-500 p-[3px]">
-              <img
-                src="/profile-avatar.jpg"
-                alt="Andersson David Sánchez Méndez"
-                width={160}
-                height={160}
-                className={`w-full h-full rounded-full object-cover border-4 ${isDark ? 'border-gray-950' : 'border-gray-50'}`}
-              />
-            </div>
-            <span
-              className={`absolute bottom-1 right-1 sm:bottom-2 sm:right-2 w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-green-500 border-2 ${isDark ? 'border-gray-950' : 'border-gray-50'}`}
-              title="Open to opportunities"
-            ></span>
-          </motion.div>
-
-          {/* Badge */}
-          <motion.div
-            className={`inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full mb-6 sm:mb-8 ${
-              isDark
-                ? 'bg-blue-500/10 border border-blue-500/20'
-                : 'bg-blue-100 border border-blue-200'
-            }`}
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.2 }}
-          >
-            <img
-              src="/eci-centauri-logo.png"
-              alt="ECI-Centauri NASA Space Apps"
-              className="w-4 h-4 sm:w-5 sm:h-5 object-contain"
-            />
-            <span className={`text-xs sm:text-sm font-medium ${isDark ? 'text-blue-400' : 'text-blue-700'}`}>
+      <div className="container relative z-10 mx-auto pt-28 pb-24 sm:pt-32">
+        <div className="mx-auto max-w-5xl text-center">
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <span data-hero-badge className="inline-flex items-center gap-2 rounded-full border border-green-600/30 bg-green-500/10 px-3 py-1.5 text-xs font-semibold text-green-800 dark:text-green-300 sm:text-sm">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-500 opacity-75 motion-reduce:hidden" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-green-600 dark:bg-green-400" />
+              </span>
+              {t.hero.available} · {profile.person.location}
+            </span>
+            <span data-hero-badge className="inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-orange-500/10 px-3 py-1.5 text-xs font-semibold text-orange-800 dark:text-orange-300 sm:text-sm">
+              <img src="/eci-centauri-logo.png" alt="" width={20} height={20} className="h-4 w-4 object-contain sm:h-5 sm:w-5" />
               {t.hero.badge}
             </span>
-          </motion.div>
-
-          {/* Secondary Badge - Accenture */}
-          <motion.div
-            className={`inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full mb-6 sm:mb-8 ml-2 ${
-              isDark
-                ? 'bg-gray-800/50 border border-gray-700'
-                : 'bg-white border border-gray-200 shadow-sm'
-            }`}
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.3 }}
-          >
-            {/* Accenture Logo */}
-            <img
-              src="/accenture-logo.jpg"
-              alt="Accenture"
-              className="w-5 h-5 sm:w-6 sm:h-6 object-contain"
-            />
-            <span className={`text-xs sm:text-sm font-medium ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
+            <span data-hero-badge className="inline-flex items-center gap-2 rounded-full border border-gray-300 bg-white/70 px-3 py-1.5 text-xs font-semibold text-gray-800 backdrop-blur dark:border-gray-700 dark:bg-gray-900/60 dark:text-gray-200 sm:text-sm">
+              <img src="/accenture-logo.jpg" alt="" width={20} height={20} className="h-4 w-4 rounded-sm object-contain sm:h-5 sm:w-5" />
               Accenture
             </span>
-          </motion.div>
+          </div>
 
-          {/* Name */}
-          <motion.h1
-            className="font-display font-normal text-[2.75rem] sm:text-6xl md:text-7xl lg:text-8xl mb-4 sm:mb-6 leading-[1.1] tracking-tight"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }}
+          <h1
+            ref={name}
+            id="hero-name"
+            className="mt-8 font-display text-[clamp(2.6rem,10vw,7.5rem)] font-normal uppercase leading-[1.06] tracking-tight"
           >
-            <span className={`block pb-1 sm:pb-2 ${isDark ? 'text-gray-100' : 'text-gray-900'}`}>
-              ANDERSSON DAVID
-            </span>
-            <span className="block text-blue-500">
-              SÁNCHEZ MÉNDEZ
-            </span>
-          </motion.h1>
+            <span className="block text-gray-900 dark:text-gray-100">Andersson David</span>{' '}
+            <span className="block text-orange-700 dark:text-orange-400">Sánchez Méndez</span>
+          </h1>
 
-          {/* Subtitle */}
-          <motion.p
-            className={`text-base sm:text-lg md:text-xl lg:text-2xl mb-6 sm:mb-8 max-w-2xl mx-auto px-2 ${
-              isDark ? 'text-gray-400' : 'text-gray-600'
-            }`}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.5 }}
-          >
-            {t.hero.subtitle}
-          </motion.p>
+          <RotatingRole roles={t.hero.roles} label={t.hero.rolesLabel} />
 
-          {/* CTA Buttons */}
-          <motion.div
-            className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center px-4"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.7 }}
-          >
-            <a
-              href={CV_PATH}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-center justify-center gap-2 w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 text-white rounded-xl font-semibold text-sm sm:text-base transition-all duration-300 transform hover:scale-105 glow"
-            >
-              <Download className="w-4 h-4 sm:w-5 sm:h-5" />
-              {t.hero.viewCV}
-              <ExternalLink className="w-3.5 h-3.5 sm:w-4 sm:h-4 opacity-0 group-hover:opacity-100 transition-opacity" />
-            </a>
+          <p data-hero-item className="mx-auto mt-5 max-w-2xl text-base text-gray-600 dark:text-gray-400 sm:text-lg">
+            {t.hero.pitch}
+          </p>
 
-            <a
-              href={ATS_CV_PATH}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`flex items-center justify-center gap-2 w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 border rounded-xl font-semibold text-sm sm:text-base transition-all duration-300 hover:bg-blue-500/10 ${
-                isDark
-                  ? 'border-gray-700 hover:border-blue-500'
-                  : 'border-gray-300 hover:border-blue-500 text-gray-700'
-              }`}
-            >
-              <FileText className="w-4 h-4 sm:w-5 sm:h-5" />
-              {t.hero.viewAtsCV}
-            </a>
-
-            <button
-              onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
-              className={`flex items-center justify-center gap-2 w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 border rounded-xl font-semibold text-sm sm:text-base transition-all duration-300 hover:bg-blue-500/10 ${
-                isDark
-                  ? 'border-gray-700 hover:border-blue-500'
-                  : 'border-gray-300 hover:border-blue-500 text-gray-700'
-              }`}
-            >
-              {t.hero.viewProjects}
-            </button>
-          </motion.div>
-
-          {/* Social Links */}
-          <motion.div
-            className="flex justify-center gap-4 sm:gap-6 mt-8 sm:mt-12"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.9 }}
-          >
-            <a
-              href={profile.links.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`p-2.5 sm:p-3 rounded-xl transition-all duration-300 hover:scale-110 ${
-                isDark
-                  ? 'bg-gray-800/50 hover:bg-gray-700'
-                  : 'bg-white shadow-md hover:bg-gray-100'
-              }`}
-              aria-label="GitHub"
-            >
-              <Github className={`w-5 h-5 sm:w-6 sm:h-6 ${isDark ? '' : 'text-gray-700'}`} />
-            </a>
-            <a
-              href={profile.links.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`p-2.5 sm:p-3 rounded-xl transition-all duration-300 hover:scale-110 ${
-                isDark
-                  ? 'bg-gray-800/50 hover:bg-blue-600'
-                  : 'bg-white shadow-md hover:bg-blue-600 hover:text-white'
-              }`}
-              aria-label="LinkedIn"
-            >
-              <Linkedin className="w-5 h-5 sm:w-6 sm:h-6" />
-            </a>
-            <a
-              href={`mailto:${profile.person.email}`}
-              className={`p-2.5 sm:p-3 rounded-xl transition-all duration-300 hover:scale-110 ${
-                isDark
-                  ? 'bg-gray-800/50 hover:bg-gray-700'
-                  : 'bg-white shadow-md hover:bg-gray-100'
-              }`}
-              aria-label="Email"
-            >
-              <Mail className={`w-5 h-5 sm:w-6 sm:h-6 ${isDark ? '' : 'text-gray-700'}`} />
-            </a>
-          </motion.div>
-        </motion.div>
-
-        {/* Scroll indicator */}
-        <motion.div
-          className="hidden sm:block absolute bottom-10 left-1/2 -translate-x-1/2"
-          animate={{ y: [0, 10, 0] }}
-          transition={{ repeat: Infinity, duration: 2 }}
-        >
-          <ChevronDown className={`w-6 h-6 sm:w-8 sm:h-8 ${isDark ? 'text-gray-500' : 'text-gray-400'}`} />
-        </motion.div>
+          <div data-hero-item className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
+            <Magnetic>
+              <button
+                type="button"
+                onClick={() => goToSection('projects')}
+                className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-orange-500 px-7 py-3.5 text-base font-semibold text-ink shadow-[0_10px_40px_-10px] shadow-orange-500/60 transition-colors hover:bg-orange-400 sm:w-auto"
+              >
+                {t.hero.primary}
+                <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+              </button>
+            </Magnetic>
+            <Magnetic>
+              <button
+                type="button"
+                onClick={() => goToSection('contact')}
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-gray-300 bg-white/70 px-7 py-3.5 text-base font-semibold text-gray-800 backdrop-blur transition-colors hover:border-orange-500 hover:text-orange-700 dark:border-gray-700 dark:bg-gray-900/50 dark:text-gray-100 dark:hover:text-orange-400 sm:w-auto"
+              >
+                <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                {t.hero.secondary}
+              </button>
+            </Magnetic>
+          </div>
+        </div>
       </div>
+
+      <button
+        type="button"
+        data-hero-cue
+        onClick={() => goToSection('about')}
+        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 font-mono text-[10px] uppercase tracking-[0.3em] text-gray-600 dark:text-gray-400 sm:flex"
+      >
+        {t.hero.scroll}
+        <ArrowDown className="h-4 w-4 animate-bounce motion-reduce:animate-none" aria-hidden="true" />
+      </button>
     </section>
   );
 };

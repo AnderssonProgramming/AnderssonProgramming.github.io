@@ -1,260 +1,160 @@
-import { motion } from 'framer-motion';
-import { ClipboardCheck, Code2, Cpu, Database, Shield, Award, BookOpen, FlaskConical } from 'lucide-react';
-import { copy } from '../../content/copy';
-import { useTheme } from '../../contexts/ThemeContext';
+import { useLayoutEffect, useRef } from 'react';
+import { Award, BookOpen, ClipboardCheck, Code2, Cpu, Database, FlaskConical, Shield } from 'lucide-react';
+import { useCopy } from '../../i18n';
 import { useGitHubStats } from '../../hooks/useGitHubStats';
+import { gsap, prefersReducedMotion, whenNear } from '../../lib/motion';
+import SectionHeading from '../motion/SectionHeading';
+import Reveal from '../motion/Reveal';
+import Counter from '../motion/Counter';
 
-const fadeInUp = {
-  initial: { opacity: 0, y: 60 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.6 }
+const SKILL_ICONS = [ClipboardCheck, Code2, Cpu, Database, Shield];
+
+/** Sets --mx/--my on a card so the CSS spotlight (.spotlight) follows the pointer. */
+const onSpotlight = (e: React.PointerEvent<HTMLElement>) => {
+  const r = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`);
+  e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`);
 };
 
-// Module scope: a component defined inside About would remount on every render (e.g. when GitHub stats arrive)
-const StatCard = ({ label, value, isDark }: { label: string; value: string; isDark: boolean }) => (
-  <motion.div
-    variants={fadeInUp}
-    className={`p-4 sm:p-6 border rounded-2xl transition-all duration-300 text-center ${
-      isDark
-        ? 'bg-gray-900/50 border-gray-800 hover:border-blue-500/50'
-        : 'bg-white border-gray-200 hover:border-blue-400 shadow-sm hover:shadow-md'
-    }`}
-  >
-    <div className="text-3xl sm:text-4xl font-black text-blue-500 mb-2">
-      {value}
-    </div>
-    <div className={`text-xs sm:text-sm font-medium ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
-      {label}
-    </div>
-  </motion.div>
-);
+const card = 'spotlight rounded-2xl border border-gray-200 bg-white shadow-sm transition-colors hover:border-orange-400 dark:border-gray-800 dark:bg-gray-900/50 dark:shadow-none dark:hover:border-orange-500/50';
 
 const About = () => {
-  const { isDark } = useTheme();
-  const t = copy;
+  const t = useCopy();
   const github = useGitHubStats();
+  const photo = useRef<HTMLDivElement>(null);
+
+  // the portrait drifts slower than the page: a parallax tied to the scroll position
+  useLayoutEffect(() => {
+    if (prefersReducedMotion() || !photo.current) return;
+    const ctx = gsap.context(() => {}, photo);
+    const stop = whenNear(photo.current, () =>
+      ctx.add(() => {
+      gsap.fromTo(
+        '[data-parallax]',
+        { yPercent: -8, scale: 1.12 },
+        { yPercent: 8, scale: 1.12, ease: 'none', scrollTrigger: { trigger: photo.current, start: 'top bottom', end: 'bottom top', scrub: true } },
+      );
+      }),
+    );
+    return () => {
+      stop();
+      ctx.revert();
+    };
+  }, []);
 
   const stats = [
-    { label: t.about.stats.repos, value: String(github.publicRepos) },
-    { label: t.about.stats.followers, value: String(github.followers) },
-    t.about.stats.nasa,
-    t.about.stats.roles,
+    { value: github.publicRepos, prefix: '', label: t.about.stats.repos, live: true },
+    { value: github.followers, prefix: '', label: t.about.stats.followers, live: true },
+    { ...t.about.stats.nasa, live: false },
+    { ...t.about.stats.roles, live: false },
   ];
-
-  const staggerContainer = {
-    animate: {
-      transition: {
-        staggerChildren: 0.1
-      }
-    }
-  };
-
-  const skills = [
-    { icon: <ClipboardCheck className="w-8 h-8" />, name: t.skills.items[0].name, description: t.skills.items[0].description },
-    { icon: <Code2 className="w-8 h-8" />, name: t.skills.items[1].name, description: t.skills.items[1].description },
-    { icon: <Cpu className="w-8 h-8" />, name: t.skills.items[2].name, description: t.skills.items[2].description },
-    { icon: <Database className="w-8 h-8" />, name: t.skills.items[3].name, description: t.skills.items[3].description },
-    { icon: <Shield className="w-8 h-8" />, name: t.skills.items[4].name, description: t.skills.items[4].description }
-  ];
-
 
   return (
-    <section id="about" className="py-16 sm:py-24 relative">
+    <section id="about" aria-labelledby="about-title" className="relative py-20 sm:py-28">
       <div className="container mx-auto px-4 sm:px-6">
-        <motion.div
-          className="max-w-5xl mx-auto"
-          initial="initial"
-          whileInView="animate"
-          viewport={{ once: true, margin: '0px 0px -10% 0px' }}
-          variants={staggerContainer}
-        >
-          {/* Section Header */}
-          <motion.div variants={fadeInUp} className="text-center mb-10 sm:mb-14">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold">
-              <span className={isDark ? 'text-gray-400' : 'text-gray-500'}>{t.about.titlePrefix}</span>{' '}
-              <span className="text-blue-500">{t.about.titleSuffix}</span>
-            </h2>
-          </motion.div>
+        <div className="mx-auto max-w-6xl">
+          <SectionHeading id="about-title" eyebrow={t.about.eyebrow} prefix={t.about.titlePrefix} suffix={t.about.titleSuffix} />
 
-          {/* Photo + Bio */}
-          <div className="grid grid-cols-1 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-8 sm:gap-12 items-center mb-12 sm:mb-16">
-            <motion.figure variants={fadeInUp} className="relative mx-auto w-full max-w-xs md:max-w-none">
-              <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-blue-500/40 via-orange-500/20 to-transparent blur-2xl" aria-hidden="true"></div>
-              <div className={`relative overflow-hidden rounded-3xl border p-1.5 ${
-                isDark ? 'border-gray-800 bg-gray-900/60' : 'border-gray-200 bg-white shadow-lg'
-              }`}>
-                <img
-                  src="/profile-portrait.jpg"
-                  alt="Andersson David Sánchez Méndez at WEEF 2026 in Cartagena"
-                  width={720}
-                  height={960}
-                  loading="lazy"
-                  className="w-full aspect-[3/4] object-cover rounded-[1.25rem]"
-                />
+          <div className="mb-16 grid grid-cols-1 items-center gap-10 sm:gap-14 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+            <figure className="relative mx-auto w-full max-w-xs md:max-w-none">
+              <div aria-hidden="true" className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-orange-500/40 via-yellow-400/10 to-blue-500/20 blur-2xl" />
+              <div ref={photo} className="relative overflow-hidden rounded-3xl border border-gray-200 bg-white p-1.5 shadow-lg dark:border-gray-800 dark:bg-gray-900/60 dark:shadow-none">
+                <div className="overflow-hidden rounded-[1.25rem]">
+                  <img
+                    data-parallax
+                    src="/profile-portrait.jpg"
+                    alt={t.about.photoAlt}
+                    width={720}
+                    height={960}
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-[3/4] w-full object-cover will-change-transform"
+                  />
+                </div>
               </div>
-              <figcaption className={`relative mt-3 text-center text-xs ${isDark ? 'text-gray-500' : 'text-gray-600'}`}>
+              <figcaption className="relative mt-3 text-center font-mono text-[11px] uppercase tracking-wider text-gray-600 dark:text-gray-400">
                 {t.about.photoCaption}
               </figcaption>
-            </motion.figure>
+            </figure>
 
-            <motion.div variants={fadeInUp} className="text-center md:text-left">
-              <p className={`text-xl sm:text-2xl font-semibold leading-snug mb-5 ${isDark ? 'text-gray-100' : 'text-gray-900'}`}>
-                {t.about.intro}
-              </p>
-              <p className={`text-base sm:text-lg leading-relaxed mb-4 ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
-                {t.about.bio}
-              </p>
-              <p className={`text-base sm:text-lg leading-relaxed mb-6 ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
-                {t.about.bio2}
-              </p>
-              <div className="flex flex-wrap justify-center md:justify-start gap-2">
-                <span className={`inline-flex items-center gap-2 px-4 py-2 rounded-full ${
-                  isDark ? 'bg-gray-800/50 border border-gray-700' : 'bg-white border border-gray-200 shadow-sm'
-                }`}>
-                  <img
-                    src="/accenture-logo.jpg"
-                    alt="Accenture"
-                    className="w-5 h-5 object-contain"
-                  />
-                  <span className={`text-xs sm:text-sm font-semibold ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
-                    QA Support at Accenture
-                  </span>
+            <Reveal className="text-center md:text-left">
+              <p className="mb-5 text-xl font-semibold leading-snug text-gray-900 dark:text-gray-100 sm:text-2xl">{t.about.intro}</p>
+              <p className="mb-4 text-base leading-relaxed text-gray-600 dark:text-gray-400 sm:text-lg">{t.about.bio}</p>
+              <p className="mb-6 text-base leading-relaxed text-gray-600 dark:text-gray-400 sm:text-lg">{t.about.bio2}</p>
+              <div className="flex flex-wrap justify-center gap-2 md:justify-start">
+                <span className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-2 shadow-sm dark:border-gray-700 dark:bg-gray-800/50 dark:shadow-none">
+                  <img src="/accenture-logo.jpg" alt="" width={20} height={20} className="h-5 w-5 object-contain" />
+                  <span className="text-xs font-semibold text-gray-700 dark:text-gray-300 sm:text-sm">{t.about.chips.accenture}</span>
                 </span>
-                <span className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold ${
-                  isDark ? 'bg-orange-500/10 border border-orange-500/20 text-orange-300' : 'bg-orange-50 border border-orange-200 text-orange-700'
-                }`}>
-                  <FlaskConical className="w-4 h-4" />
-                  Research Assistant at ECI
+                <span className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-4 py-2 text-xs font-semibold text-orange-800 dark:border-orange-500/20 dark:bg-orange-500/10 dark:text-orange-300 sm:text-sm">
+                  <FlaskConical className="h-4 w-4" aria-hidden="true" />
+                  {t.about.chips.research}
                 </span>
               </div>
-            </motion.div>
+            </Reveal>
           </div>
 
-          {/* Stats Grid */}
-          <motion.div
-            className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 mb-12 sm:mb-16"
-            variants={staggerContainer}
-          >
+          <Reveal as="dl" className="mb-16 grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-4">
             {stats.map((stat) => (
-              <StatCard key={stat.label} label={stat.label} value={stat.value} isDark={isDark} />
+              <div key={stat.label} onPointerMove={onSpotlight} className={`${card} flex flex-col-reverse p-5 text-center sm:p-6`}>
+                <dt className="text-xs font-medium text-gray-600 dark:text-gray-400 sm:text-sm">
+                  {stat.label}
+                  {stat.live && <span className="mt-1 block font-mono text-[10px] uppercase tracking-wider text-green-700 dark:text-green-400">● {t.about.stats.live}</span>}
+                </dt>
+                <dd className="mb-2 font-display text-4xl text-orange-700 dark:text-orange-400 sm:text-5xl">
+                  <Counter value={stat.value} prefix={stat.prefix} />
+                </dd>
+              </div>
             ))}
-          </motion.div>
+          </Reveal>
 
-          {/* Skills Grid */}
-          <motion.div
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-6 mb-12 sm:mb-16"
-            variants={staggerContainer}
-          >
-            {skills.map((skill, index) => (
-              <motion.div
-                key={index}
-                variants={fadeInUp}
-                className={`p-4 sm:p-6 border rounded-2xl transition-all duration-300 group ${
-                  isDark
-                    ? 'bg-gray-900/50 border-gray-800 hover:border-blue-500/50'
-                    : 'bg-white border-gray-200 hover:border-blue-400 shadow-sm hover:shadow-md'
-                }`}
-              >
-                <div className={`w-12 h-12 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center mb-3 sm:mb-4 group-hover:scale-110 transition-transform ${
-                  isDark ? 'bg-blue-500/10 text-blue-400' : 'bg-blue-100 text-blue-600'
-                }`}>
-                  {skill.icon}
-                </div>
-                <h3 className={`font-semibold text-base sm:text-lg mb-1 sm:mb-2 ${isDark ? '' : 'text-gray-900'}`}>
-                  {skill.name}
-                </h3>
-                <p className={`text-xs sm:text-sm ${isDark ? 'text-gray-500' : 'text-gray-600'}`}>
-                  {skill.description}
-                </p>
-              </motion.div>
-            ))}
-          </motion.div>
-
-          {/* Honors & Recognition */}
-          <motion.div variants={fadeInUp} className="mb-12 sm:mb-16">
-            <h3 className={`text-xl sm:text-2xl font-bold mb-5 sm:mb-6 text-center ${isDark ? 'text-gray-100' : 'text-gray-900'}`}>
-              {t.about.honors.title}
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
-              {t.about.honors.items.map((honor) => (
-                <div
-                  key={honor.title}
-                  className={`flex gap-4 p-4 sm:p-5 border rounded-2xl transition-all duration-300 ${
-                    isDark
-                      ? 'bg-gray-900/50 border-gray-800 hover:border-yellow-500/40'
-                      : 'bg-white border-gray-200 hover:border-yellow-400 shadow-sm'
-                  }`}
-                >
-                  <span className="text-2xl sm:text-3xl leading-none" aria-hidden="true">{honor.icon}</span>
-                  <div>
-                    <p className={`font-semibold text-sm sm:text-base mb-1 ${isDark ? 'text-gray-100' : 'text-gray-900'}`}>
-                      {honor.title}
-                    </p>
-                    <p className={`text-xs sm:text-sm ${isDark ? 'text-gray-500' : 'text-gray-600'}`}>
-                      {honor.detail}
-                    </p>
+          <h3 className="mb-6 text-center font-mono text-xs uppercase tracking-[0.25em] text-gray-600 dark:text-gray-400">{t.skills.title}</h3>
+          <Reveal as="ul" className="mb-16 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-5">
+            {t.skills.items.map((skill, i) => {
+              const Icon = SKILL_ICONS[i];
+              return (
+                <li key={skill.name} onPointerMove={onSpotlight} className={`${card} group p-5 sm:p-6`}>
+                  <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-orange-100 text-orange-700 transition-transform group-hover:-rotate-6 group-hover:scale-110 dark:bg-orange-500/10 dark:text-orange-400">
+                    <Icon className="h-7 w-7" aria-hidden="true" />
                   </div>
+                  <h4 className="mb-1.5 text-base font-semibold text-gray-900 dark:text-gray-100 sm:text-lg">{skill.name}</h4>
+                  <p className="text-xs text-gray-600 dark:text-gray-400 sm:text-sm">{skill.description}</p>
+                </li>
+              );
+            })}
+          </Reveal>
+
+          <h3 className="mb-6 text-center text-xl font-bold text-gray-900 dark:text-gray-100 sm:text-2xl">{t.about.honors.title}</h3>
+          <Reveal as="ul" className="mb-16 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
+            {t.about.honors.items.map((honor) => (
+              <li key={honor.title} onPointerMove={onSpotlight} className={`${card} flex gap-4 p-5`}>
+                <span className="text-3xl leading-none" aria-hidden="true">
+                  {honor.icon}
+                </span>
+                <div>
+                  <p className="mb-1 text-sm font-semibold text-gray-900 dark:text-gray-100 sm:text-base">{honor.title}</p>
+                  <p className="text-xs text-gray-600 dark:text-gray-400 sm:text-sm">{honor.detail}</p>
                 </div>
-              ))}
-            </div>
-          </motion.div>
+              </li>
+            ))}
+          </Reveal>
 
-          {/* Education & Languages */}
-          <motion.div
-            className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8"
-            variants={staggerContainer}
-          >
-            {/* Education */}
-            <motion.div
-              variants={fadeInUp}
-              className={`p-6 sm:p-8 border rounded-2xl transition-all duration-300 ${
-                isDark
-                  ? 'bg-gray-900/50 border-gray-800 hover:border-blue-500/50'
-                  : 'bg-white border-gray-200 hover:border-blue-400 shadow-sm'
-              }`}
-            >
-              <div className={`w-14 h-14 rounded-xl flex items-center justify-center mb-4 ${
-                isDark ? 'bg-blue-500/10 text-blue-400' : 'bg-blue-100 text-blue-600'
-              }`}>
-                <BookOpen className="w-8 h-8" />
+          <Reveal className="grid grid-cols-1 gap-6 md:grid-cols-2 sm:gap-8">
+            {[
+              { Icon: BookOpen, title: t.about.education.title, line: t.about.education.school, detail: t.about.education.period },
+              { Icon: Award, title: t.about.languages.title, line: t.about.languages.level, detail: t.about.languages.detail },
+            ].map(({ Icon, title, line, detail }) => (
+              <div key={title} onPointerMove={onSpotlight} className={`${card} p-6 sm:p-8`}>
+                <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-orange-100 text-orange-700 dark:bg-orange-500/10 dark:text-orange-400">
+                  <Icon className="h-8 w-8" aria-hidden="true" />
+                </div>
+                <h3 className="mb-2 text-xl font-bold text-gray-900 dark:text-gray-100">{title}</h3>
+                <p className="mb-1 text-sm text-gray-600 dark:text-gray-400">{line}</p>
+                <p className="text-xs text-gray-600 dark:text-gray-400">{detail}</p>
               </div>
-              <h3 className={`text-xl font-bold mb-2 ${isDark ? '' : 'text-gray-900'}`}>
-                {t.about.education.title}
-              </h3>
-              <p className={`text-sm mb-1 ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
-                {t.about.education.school}
-              </p>
-              <p className={`text-xs ${isDark ? 'text-gray-500' : 'text-gray-600'}`}>
-                {t.about.education.period}
-              </p>
-            </motion.div>
-
-            {/* Languages */}
-            <motion.div
-              variants={fadeInUp}
-              className={`p-6 sm:p-8 border rounded-2xl transition-all duration-300 ${
-                isDark
-                  ? 'bg-gray-900/50 border-gray-800 hover:border-blue-500/50'
-                  : 'bg-white border-gray-200 hover:border-blue-400 shadow-sm'
-              }`}
-            >
-              <div className={`w-14 h-14 rounded-xl flex items-center justify-center mb-4 ${
-                isDark ? 'bg-orange-500/10 text-orange-400' : 'bg-orange-100 text-orange-700'
-              }`}>
-                <Award className="w-8 h-8" />
-              </div>
-              <h3 className={`text-xl font-bold mb-2 ${isDark ? '' : 'text-gray-900'}`}>
-                {t.about.languages.title}
-              </h3>
-              <p className={`text-sm mb-1 ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
-                {t.about.languages.level}
-              </p>
-              <p className={`text-xs ${isDark ? 'text-gray-500' : 'text-gray-600'}`}>
-                {t.about.languages.detail}
-              </p>
-            </motion.div>
-          </motion.div>
-        </motion.div>
+            ))}
+          </Reveal>
+        </div>
       </div>
     </section>
   );

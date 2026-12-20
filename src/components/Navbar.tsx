@@ -1,241 +1,158 @@
-import { useState, useEffect } from 'react';
-import profile from '../content/profile.json';
+import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { Menu, X, Github, Linkedin } from 'lucide-react';
-import { copy, CV_PATH, ATS_CV_PATH } from '../content/copy';
-import { useTheme } from '../contexts/ThemeContext';
-import ThemeToggle from './ThemeToggle';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Command, Menu, X } from 'lucide-react';
+import { useCopy } from '../i18n';
 import { useSectionNav } from '../hooks/useSectionNav';
+import ThemeToggle from './ThemeToggle';
+import LanguageSwitch from './LanguageSwitch';
+import CvMenu from './CvMenu';
+import { openCommandPalette } from './CommandPalette';
+
+const SECTIONS = ['about', 'experience', 'projects', 'coursework', 'certifications', 'contact'] as const;
+type Section = (typeof SECTIONS)[number];
+
+/** Which home-page section is under the navbar right now (scroll-spy). */
+function useActiveSection(enabled: boolean) {
+  const [active, setActive] = useState<Section | null>(null);
+  useEffect(() => {
+    if (!enabled) return;
+    const els = SECTIONS.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => !!el);
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) if (entry.isIntersecting) setActive(entry.target.id as Section);
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [enabled]);
+  return enabled ? active : null;
+}
 
 const Navbar = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const location = useLocation();
-  const { isDark } = useTheme();
+  const t = useCopy();
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const { pathname } = useLocation();
+  const goToSection = useSectionNav();
+  const active = useActiveSection(pathname === '/');
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const navLinks = [
-    { name: copy.nav.home, href: '/', isScroll: false, isExternal: false },
-    { name: copy.nav.about, href: 'about', isScroll: true, isExternal: false },
-    { name: copy.nav.experience, href: 'experience', isScroll: true, isExternal: false },
-    { name: copy.nav.coursework, href: 'coursework', isScroll: true, isExternal: false },
-    { name: copy.nav.projects, href: 'projects', isScroll: true, isExternal: false },
-    { name: copy.nav.certifications, href: 'certifications', isScroll: true, isExternal: false },
-    { name: 'CV', href: CV_PATH, isScroll: false, isExternal: true },
-  ];
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMenuOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
 
-  // The desktop bar is already full; the ATS CV is reachable there from Hero, CTA and Footer
-  const mobileNavLinks = [...navLinks, { name: copy.nav.atsCV, href: ATS_CV_PATH, isScroll: false, isExternal: true }];
-
-  const handleNavClick = useSectionNav();
+  const linkClass = (id: Section) =>
+    `relative text-sm font-medium transition-colors hover:text-orange-700 dark:hover:text-orange-400 ${
+      active === id ? 'text-orange-700 dark:text-orange-400' : 'text-gray-700 dark:text-gray-300'
+    }`;
 
   return (
-    <motion.nav
+    <motion.header
       initial={{ y: -100 }}
       animate={{ y: 0 }}
-      transition={{ duration: 0.5 }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled 
-          ? isDark 
-            ? 'bg-gray-950/90 backdrop-blur-xl border-b border-gray-800' 
-            : 'bg-white/90 backdrop-blur-xl border-b border-gray-200 shadow-sm'
-          : 'bg-transparent'
+      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300 ${
+        scrolled || menuOpen
+          ? 'border-b border-gray-200 bg-white/80 backdrop-blur-xl dark:border-gray-800 dark:bg-gray-950/80'
+          : 'border-b border-transparent bg-transparent'
       }`}
     >
-      <div className="container mx-auto px-4 sm:px-6">
-        <div className="flex items-center justify-between h-16 sm:h-20">
-          {/* Logo */}
-          <Link to="/" className="site-logo flex items-center gap-2 hover:opacity-80 transition-opacity">
-            <img
-              src="/profile-logo.jfif"
-              alt="Andersson Logo"
-              className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl object-cover border-2 border-blue-500"
-            />
-            <span className="font-bold text-lg sm:text-xl hidden sm:block">
-              <span className={isDark ? 'text-gray-100' : 'text-gray-900'}>Andersson</span>
-              <span className="text-blue-600 dark:text-blue-400">.dev</span>
-            </span>
-          </Link>
+      <a href="#main" className="skip-link">
+        {t.nav.skipToContent}
+      </a>
+      <div className="scroll-progress" aria-hidden="true" />
+      <nav aria-label={t.nav.sections} className="container mx-auto flex h-16 items-center justify-between gap-3 px-4 sm:h-20 sm:px-6">
+        <Link to="/" className="site-logo flex items-center gap-2 transition-opacity hover:opacity-80">
+          <img src="/profile-logo.jfif" alt="Andersson" width={40} height={40} className="h-8 w-8 rounded-lg border-2 border-orange-500 object-cover sm:h-10 sm:w-10 sm:rounded-xl" />
+          <span className="hidden text-lg font-bold sm:block sm:text-xl">
+            <span className="text-gray-900 dark:text-gray-100">Andersson</span>
+            <span className="text-orange-700 dark:text-orange-400">.dev</span>
+          </span>
+        </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              link.isScroll ? (
-                <button
-                  key={link.name}
-                  onClick={() => handleNavClick(link.href)}
-                  className={`text-sm font-medium transition-colors hover:text-blue-600 dark:hover:text-blue-400 ${
-                    isDark ? 'text-gray-300' : 'text-gray-600'
-                  }`}
-                >
-                  {link.name}
-                </button>
-              ) : link.isExternal ? (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`text-sm font-medium transition-colors hover:text-blue-600 dark:hover:text-blue-400 ${
-                    isDark ? 'text-gray-300' : 'text-gray-600'
-                  }`}
-                >
-                  {link.name}
-                </a>
-              ) : (
-                <Link
-                  key={link.name}
-                  to={link.href}
-                  className={`text-sm font-medium transition-colors hover:text-blue-600 dark:hover:text-blue-400 ${
-                    location.pathname === link.href 
-                      ? 'text-blue-600 dark:text-blue-400'
-                      : isDark ? 'text-gray-300' : 'text-gray-600'
-                  }`}
-                >
-                  {link.name}
-                </Link>
-              )
-            ))}
-          </div>
+        <ul className="hidden items-center gap-6 xl:gap-8 lg:flex">
+          {SECTIONS.map((id) => (
+            <li key={id}>
+              <button type="button" onClick={() => goToSection(id)} aria-current={active === id ? 'location' : undefined} className={linkClass(id)}>
+                {t.nav[id]}
+                {active === id && <motion.span layoutId="nav-dot" className="absolute -bottom-2 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-orange-500" />}
+              </button>
+            </li>
+          ))}
+        </ul>
 
-          {/* Social Links & Controls */}
-          <div className="hidden md:flex items-center gap-3">
-            <ThemeToggle />
-            <a
-              href={profile.links.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`p-2 transition-colors ${
-                isDark ? 'text-gray-400 hover:text-gray-100' : 'text-gray-500 hover:text-gray-900'
-              }`}
-              aria-label="GitHub"
-            >
-              <Github className="w-5 h-5" />
-            </a>
-            <a
-              href={profile.links.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`p-2 transition-colors ${
-                isDark ? 'text-gray-400 hover:text-blue-400' : 'text-gray-500 hover:text-blue-600'
-              }`}
-              aria-label="LinkedIn"
-            >
-              <Linkedin className="w-5 h-5" />
-            </a>
-            <a
-              href={CV_PATH}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium transition-colors"
-            >
-              {copy.nav.viewCV}
-            </a>
-          </div>
-
-          {/* Mobile Controls */}
-          <div className="flex md:hidden items-center gap-2">
-            <ThemeToggle />
-            <button
-              type="button"
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className={`p-2 ${isDark ? 'text-gray-400' : 'text-gray-600'}`}
-              aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
-              aria-expanded={isMobileMenuOpen}
-              aria-controls="mobile-menu"
-            >
-              {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
-          </div>
+        <div className="flex items-center gap-2">
+          <LanguageSwitch className="hidden sm:inline-flex" />
+          <ThemeToggle />
+          <button
+            type="button"
+            onClick={openCommandPalette}
+            aria-label={t.palette.open}
+            title={`${t.palette.open} (Ctrl/⌘ K)`}
+            className="hidden items-center gap-1 rounded-lg border border-gray-300 bg-white/80 px-2 py-2 text-gray-700 transition-colors hover:border-orange-400 dark:border-gray-700 dark:bg-gray-900/60 dark:text-gray-300 md:inline-flex"
+          >
+            <Command className="h-4 w-4" aria-hidden="true" />
+            <span className="font-mono text-[11px]">K</span>
+          </button>
+          <CvMenu />
+          <button
+            type="button"
+            onClick={() => setMenuOpen((v) => !v)}
+            aria-label={menuOpen ? t.nav.closeMenu : t.nav.openMenu}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            className="rounded-lg p-2 text-gray-700 dark:text-gray-300 lg:hidden"
+          >
+            {menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
         </div>
+      </nav>
 
-        {/* Mobile Menu */}
-        {isMobileMenuOpen && (
+      <AnimatePresence>
+        {menuOpen && (
           <motion.div
             id="mobile-menu"
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            className={`md:hidden py-4 border-t ${isDark ? 'border-gray-800' : 'border-gray-200'}`}
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            className="overflow-hidden border-t border-gray-200 dark:border-gray-800 lg:hidden"
           >
-            <div className="flex flex-col gap-4">
-              {mobileNavLinks.map((link) =>
-                link.isScroll ? (
+            <ul className="container mx-auto flex flex-col px-4 py-3 sm:px-6">
+              {SECTIONS.map((id, i) => (
+                <motion.li key={id} initial={{ x: -16, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: 0.04 * i }}>
                   <button
-                    key={link.name}
+                    type="button"
                     onClick={() => {
-                      setIsMobileMenuOpen(false);
-                      handleNavClick(link.href);
+                      setMenuOpen(false);
+                      goToSection(id);
                     }}
-                    className={`transition-colors py-2 text-left hover:text-blue-600 dark:hover:text-blue-400 ${
-                      isDark ? 'text-gray-300' : 'text-gray-600'
-                    }`}
+                    className={`w-full py-3 text-left text-lg ${linkClass(id)}`}
                   >
-                    {link.name}
+                    {t.nav[id]}
                   </button>
-                ) : link.isExternal ? (
-                  <a
-                    key={link.name}
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className={`transition-colors py-2 hover:text-blue-600 dark:hover:text-blue-400 ${
-                      isDark ? 'text-gray-300' : 'text-gray-600'
-                    }`}
-                  >
-                    {link.name}
-                  </a>
-                ) : (
-                  <Link
-                    key={link.name}
-                    to={link.href}
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className={`transition-colors py-2 hover:text-blue-600 dark:hover:text-blue-400 ${
-                      isDark ? 'text-gray-300' : 'text-gray-600'
-                    }`}
-                  >
-                    {link.name}
-                  </Link>
-                )
-              )}
-              <div className={`flex gap-4 pt-4 border-t ${isDark ? 'border-gray-800' : 'border-gray-200'}`}>
-                <a
-                  href={profile.links.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`p-2 transition-colors ${
-                    isDark ? 'text-gray-400 hover:text-gray-100' : 'text-gray-500 hover:text-gray-900'
-                  }`}
-                  aria-label="GitHub"
-                >
-                  <Github className="w-5 h-5" />
-                </a>
-                <a
-                  href={profile.links.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`p-2 transition-colors ${
-                    isDark ? 'text-gray-400 hover:text-blue-400' : 'text-gray-500 hover:text-blue-600'
-                  }`}
-                  aria-label="LinkedIn"
-                >
-                  <Linkedin className="w-5 h-5" />
-                </a>
-              </div>
-            </div>
+                </motion.li>
+              ))}
+              <li className="flex items-center justify-between border-t border-gray-200 py-4 dark:border-gray-800 sm:hidden">
+                <span className="text-sm text-gray-600 dark:text-gray-400">{t.language.label}</span>
+                <LanguageSwitch />
+              </li>
+            </ul>
           </motion.div>
         )}
-      </div>
-    </motion.nav>
+      </AnimatePresence>
+    </motion.header>
   );
 };
 

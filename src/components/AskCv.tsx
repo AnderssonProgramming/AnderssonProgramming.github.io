@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { MessageCircle, Send, Square, X } from 'lucide-react';
-import { copy } from '../content/copy';
+import { useCopy } from '../i18n';
 
 /*
  * "Ask my CV": a small chat that answers from this site's own content. Answers are written
@@ -23,7 +23,6 @@ const endpoint = () => import.meta.env.VITE_ASK_CV_URL || (typeof window !== 'un
 const HISTORY = 12;
 const MAX_CHARS = 500;
 
-const t = copy.askCv;
 
 async function* readAnswer(response: Response): AsyncGenerator<string> {
   const reader = response.body!.getReader();
@@ -45,6 +44,7 @@ async function* readAnswer(response: Response): AsyncGenerator<string> {
 }
 
 const AskCv = () => {
+  const t = useCopy().askCv;
   const [url] = useState(endpoint);
   const [open, setOpen] = useState(false);
   const [turns, setTurns] = useState<Turn[]>([]);
@@ -137,7 +137,7 @@ const AskCv = () => {
         onClick={() => (open ? close() : setOpen(true))}
         aria-expanded={open}
         aria-controls="ask-cv-panel"
-        className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex items-center gap-2 rounded-full bg-blue-600 hover:bg-blue-700 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-950/30 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
+        className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex items-center gap-2 rounded-full bg-orange-500 hover:bg-orange-400 px-4 py-3 text-sm font-semibold text-ink shadow-lg shadow-orange-950/30 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500"
       >
         {open ? <X className="w-4 h-4" aria-hidden="true" /> : <MessageCircle className="w-4 h-4" aria-hidden="true" />}
         {t.launcher}
@@ -157,7 +157,7 @@ const AskCv = () => {
           }}
           className="fixed z-40 inset-x-2 bottom-20 sm:inset-x-auto sm:right-6 sm:bottom-24 sm:w-[24rem] max-h-[min(36rem,calc(100dvh-7rem))] flex flex-col rounded-2xl border shadow-2xl bg-white text-gray-900 border-gray-200 dark:bg-gray-900 dark:text-gray-100 dark:border-gray-700"
         >
-          <header className="flex items-start justify-between gap-3 px-4 pt-4 pb-3 border-b border-gray-200 dark:border-gray-700">
+          <div className="flex items-start justify-between gap-3 px-4 pt-4 pb-3 border-b border-gray-200 dark:border-gray-700">
             <div>
               <h2 id={titleId} className="text-base font-bold">{t.title}</h2>
               <p id={noteId} className="text-xs mt-1 text-gray-600 dark:text-gray-400">{t.note}</p>
@@ -170,7 +170,7 @@ const AskCv = () => {
             >
               <X className="w-4 h-4" aria-hidden="true" />
             </button>
-          </header>
+          </div>
 
           <ol ref={log} aria-label={t.conversation} className="flex-1 overflow-y-auto px-4 py-3 space-y-3 min-h-[8rem]">
             {turns.length === 0 && (
@@ -182,7 +182,7 @@ const AskCv = () => {
                       <button
                         type="button"
                         onClick={() => void ask(s)}
-                        className="rounded-full border px-3 py-1 text-xs text-left border-gray-300 text-gray-700 hover:border-blue-500 hover:text-blue-700 dark:border-gray-600 dark:text-gray-300 dark:hover:text-blue-300"
+                        className="rounded-full border px-3 py-1 text-xs text-left border-gray-300 text-gray-700 hover:border-orange-500 hover:text-orange-800 dark:border-gray-600 dark:text-gray-300 dark:hover:text-orange-300"
                       >
                         {s}
                       </button>
@@ -197,7 +197,7 @@ const AskCv = () => {
                 data-role={turn.role}
                 className={`list-none max-w-[85%] rounded-2xl px-3 py-2 text-sm whitespace-pre-wrap break-words ${
                   turn.role === 'user'
-                    ? 'ml-auto bg-blue-600 text-white rounded-br-sm'
+                    ? 'ml-auto bg-orange-500 text-ink rounded-br-sm'
                     : turn.error
                       ? 'bg-orange-50 text-orange-900 border border-orange-200 dark:bg-orange-950 dark:text-orange-100 dark:border-orange-800 rounded-bl-sm'
                       : 'bg-gray-100 text-gray-900 dark:bg-gray-800 dark:text-gray-100 rounded-bl-sm'
@@ -228,7 +228,7 @@ const AskCv = () => {
                 }
               }}
               placeholder={t.placeholder}
-              className="flex-1 resize-none rounded-xl border px-3 py-2 text-sm bg-white border-gray-300 text-gray-900 placeholder:text-gray-500 dark:bg-gray-950 dark:border-gray-600 dark:text-gray-100 dark:placeholder:text-gray-400 focus-visible:outline-2 focus-visible:outline-blue-500"
+              className="flex-1 resize-none rounded-xl border px-3 py-2 text-sm bg-white border-gray-300 text-gray-900 placeholder:text-gray-500 dark:bg-gray-950 dark:border-gray-600 dark:text-gray-100 dark:placeholder:text-gray-400 focus-visible:outline-2 focus-visible:outline-orange-500"
             />
             {busy ? (
               <button
@@ -243,7 +243,7 @@ const AskCv = () => {
               <button
                 type="submit"
                 disabled={!draft.trim()}
-                className="rounded-xl p-2.5 bg-blue-600 hover:bg-blue-700 text-white disabled:bg-gray-400 dark:disabled:bg-gray-600 disabled:cursor-not-allowed"
+                className="rounded-xl p-2.5 bg-orange-500 hover:bg-orange-400 text-ink disabled:bg-gray-400 dark:disabled:bg-gray-600 disabled:cursor-not-allowed"
               >
                 <Send className="w-4 h-4" aria-hidden="true" />
                 <span className="sr-only">{t.send}</span>

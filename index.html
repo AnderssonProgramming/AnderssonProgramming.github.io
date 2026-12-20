@@ -32,6 +32,11 @@
             : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
         } catch (e) {}
         document.documentElement.classList.add(theme);
+        try {
+          var lang = new URLSearchParams(location.search).get('lang') || localStorage.getItem('lang');
+          if (lang !== 'en' && lang !== 'es') lang = (navigator.language || '').toLowerCase().indexOf('es') === 0 ? 'es' : 'en';
+          document.documentElement.lang = lang;
+        } catch (e) {}
         document.documentElement.style.colorScheme = theme;
       })();
     </script>
