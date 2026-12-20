@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { MessageCircle, Send, Square, X } from 'lucide-react';
-import { copy } from '../content/copy';
+import { useCopy } from '../i18n';
 
 /*
  * "Ask my CV": a small chat that answers from this site's own content. Answers are written
@@ -23,7 +23,6 @@ const endpoint = () => import.meta.env.VITE_ASK_CV_URL || (typeof window !== 'un
 const HISTORY = 12;
 const MAX_CHARS = 500;
 
-const t = copy.askCv;
 
 async function* readAnswer(response: Response): AsyncGenerator<string> {
   const reader = response.body!.getReader();
@@ -45,6 +44,7 @@ async function* readAnswer(response: Response): AsyncGenerator<string> {
 }
 
 const AskCv = () => {
+  const t = useCopy().askCv;
   const [url] = useState(endpoint);
   const [open, setOpen] = useState(false);
   const [turns, setTurns] = useState<Turn[]>([]);
@@ -157,7 +157,7 @@ const AskCv = () => {
           }}
           className="fixed z-40 inset-x-2 bottom-20 sm:inset-x-auto sm:right-6 sm:bottom-24 sm:w-[24rem] max-h-[min(36rem,calc(100dvh-7rem))] flex flex-col rounded-2xl border shadow-2xl bg-white text-gray-900 border-gray-200 dark:bg-gray-900 dark:text-gray-100 dark:border-gray-700"
         >
-          <header className="flex items-start justify-between gap-3 px-4 pt-4 pb-3 border-b border-gray-200 dark:border-gray-700">
+          <div className="flex items-start justify-between gap-3 px-4 pt-4 pb-3 border-b border-gray-200 dark:border-gray-700">
             <div>
               <h2 id={titleId} className="text-base font-bold">{t.title}</h2>
               <p id={noteId} className="text-xs mt-1 text-gray-600 dark:text-gray-400">{t.note}</p>
@@ -170,7 +170,7 @@ const AskCv = () => {
             >
               <X className="w-4 h-4" aria-hidden="true" />
             </button>
-          </header>
+          </div>
 
           <ol ref={log} aria-label={t.conversation} className="flex-1 overflow-y-auto px-4 py-3 space-y-3 min-h-[8rem]">
             {turns.length === 0 && (

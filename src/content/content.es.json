@@ -1,0 +1,348 @@
+{
+  "$comment": "Spanish overlay for profile.json and case-studies.json. Keys are the ids used there; only text lives here, and every field mirrors the English shape (tests/i18n.test.ts checks nothing is missing). Facts such as dates, links and tags stay in the English files.",
+  "headline": ["QA Engineer en Accenture", "Asistente de Investigación en Ingeniería de Software", "Desarrollador Full-Stack"],
+  "experience": {
+    "accenture": {
+      "title": "Custom Software Engineering Associate — Soporte QA",
+      "org": "Accenture Colombia · Proyecto BBVA",
+      "position": "Aseguramiento de calidad · Pruebas de procesos BPM",
+      "description": "Aseguramiento de calidad de varios procesos de negocio del proyecto BBVA, usando CAP y Bonita para la administración de procesos y la gestión de flujos BPM en entornos Community y Enterprise. Analizo, diseño y ejecuto casos de prueba a lo largo de todo el flujo transaccional para validar la calidad de los procesos y el comportamiento del sistema."
+    },
+    "research-assistant": {
+      "title": "Asistente de Investigación – Ingeniería de Software",
+      "org": "Escuela Colombiana de Ingeniería Julio Garavito",
+      "position": "Área de Fundamentos de Ingeniería de Software",
+      "description": "Continúo mi trabajo como monitor con un enfoque más fuerte en investigación: revisión de literatura, diseño y ejecución de experimentos y documentación de hallazgos en ingeniería de software. Sigo aportando a Modelos y Servicios de Datos (MYSD) y Desarrollo Orientado por Objetos (DOPO), llevando a los proyectos de los estudiantes herramientas y metodologías basadas en evidencia de la investigación y la industria actuales."
+    },
+    "monitor-fundamentals": {
+      "title": "Monitor Académico – Fundamentos de Ingeniería de Software",
+      "org": "Escuela Colombiana de Ingeniería Julio Garavito",
+      "position": "Monitor · MYSD y DOPO",
+      "description": "Lideré la definición de herramientas, metodologías, tecnologías y buenas prácticas de la industria para los proyectos de Modelos y Servicios de Datos (MYSD) y Desarrollo Orientado por Objetos (DOPO), alineando el trabajo académico con estándares reales de ingeniería de software. Apoyé el modelado de datos y las soluciones en SQL en MYSD y el diseño orientado a objetos con Java en DOPO, promoviendo arquitectura limpia y código mantenible."
+    },
+    "monitor-oop": {
+      "title": "Monitor Académico – Programación Orientada a Objetos",
+      "org": "Escuela Colombiana de Ingeniería Julio Garavito",
+      "position": "Monitor",
+      "description": "Acompañé a los estudiantes en la aplicación de los principios de la POO en Java (encapsulamiento, herencia, polimorfismo y abstracción), guiando la implementación de soluciones orientadas a objetos y promoviendo buenas prácticas de código, principios de diseño y SOLID."
+    },
+    "nasa-finalist": {
+      "title": "NASA Space Apps Challenge 2025 – Finalista Global",
+      "org": "NASA International Space Apps Challenge",
+      "position": "Ingeniero de Software · Equipo ECI Centauri",
+      "description": "Finalista Global, top 45 entre más de 18.000 equipos del mundo, en el reto de dificultad avanzada \"A World Away: Hunting for Exoplanets with AI\". Construí la interfaz en React + TypeScript con modelos 3D en Three.js y visualización de curvas de luz en tiempo real, el backend en FastAPI que sirve las predicciones de una CNN entrenada con datos de Kepler y TESS, y el despliegue en Azure con pipelines de CI/CD para el comité de jueces global."
+    },
+    "monitor-databases": {
+      "title": "Monitor Académico – Modelos y Bases de Datos",
+      "org": "Escuela Colombiana de Ingeniería Julio Garavito",
+      "position": "Monitor",
+      "description": "Guié a los estudiantes en diseño de bases de datos relacionales, modelado de datos y desarrollo en SQL con Oracle SQL Developer, reforzando los conceptos fundamentales de bases de datos."
+    },
+    "acofi-member": {
+      "title": "Miembro del Comité Universitario de ACOFI",
+      "org": "Asociación Colombiana de Facultades de Ingeniería",
+      "position": "Miembro del comité",
+      "description": "Miembro activo de la asociación de facultades de ingeniería de Colombia, aportando a iniciativas de educación en ingeniería. Coautor y ponente de un artículo y un póster en WEEF 2026 (IFEES y GEDC) en Cartagena."
+    }
+  },
+  "projects": {
+    "eci-centauri": {
+      "description": "Sistema de detección de exoplanetas con IA. Interfaz web con visualización 3D de planetas, curvas de luz interactivas, chatbot con Claude y predicciones en tiempo real. Backend en FastAPI con autenticación JWT y un modelo CNN entrenado con datos de Kepler y TESS.",
+      "links": [{ "name": "Frontend" }, { "name": "Backend" }, { "name": "Modelo ML" }]
+    },
+    "agentic-security-auditor": {
+      "title": "Auditor de Seguridad Agéntico",
+      "description": "Auditor de seguridad multiagente para repositorios Node.js/TypeScript construido con LangGraph y Claude. Escanea con npm audit, Trivy, Semgrep y Gitleaks, prioriza los hallazgos por CVSS, aplica y revalida parches automáticamente y controla el despliegue a Netlify o la Play Store en CI.",
+      "links": [{ "name": "Repositorio" }]
+    },
+    "compass-agentic-harness": {
+      "title": "Compass | Asistente de Onboarding Agéntico",
+      "description": "Asistente conversacional de onboarding para desarrolladores junior, construido bajo un harness de IA en el que el agente de código trabaja con un contrato escrito. Chat en React + TypeScript que funciona con Claude o con motores locales de Ollama, con streaming, persistencia, cobertura con Vitest y verificación en Chrome headless.",
+      "links": [{ "name": "Demo en vivo" }, { "name": "Repositorio" }]
+    },
+    "macenplast-voice-picking": {
+      "title": "Macenplast | Picking por Voz en Bodega",
+      "description": "Sistema de picking guiado por voz para una bodega real: instrucciones habladas en español por una diadema Bluetooth, confirmación con código de barras y bloqueo Poka-Yoke para evitar errores, y una PWA que funciona sin conexión. Backend en FastAPI + PostgreSQL, frontend en React/TypeScript y texto a voz con ElevenLabs.",
+      "links": [{ "name": "Demo en vivo" }, { "name": "Repositorio" }]
+    },
+    "logiflow": {
+      "title": "LogiFlow | Ruteo de Flotas en Tiempo Real",
+      "description": "Monorepo cloud-native para una plataforma de ruteo de flotas con IA que resuelve el Problema de Ruteo de Vehículos en tiempo real para la logística colombiana. Microservicios NestJS sobre gRPC y WebSockets, optimización con VROOM, automatización con n8n, PostgreSQL y Redis, aprovisionado con Terraform en Azure y CI/CD automatizado.",
+      "links": [{ "name": "Repositorio" }]
+    },
+    "secure-application-design": {
+      "title": "Diseño de Aplicaciones Seguras",
+      "description": "Aplicación full-stack segura para el curso de Arquitecturas Empresariales (AREP). Arquitectura de servidores separados en dos instancias AWS EC2 aisladas, HTTPS de extremo a extremo con Let's Encrypt, comunicación asíncrona segura entre Apache y Spring Boot y autenticación con BCrypt.",
+      "links": [{ "name": "Repositorio" }]
+    },
+    "exoplanet-ml": {
+      "title": "Clasificador de Exoplanetas con ML",
+      "description": "Pipeline de Machine Learning para clasificar los Kepler Objects of Interest (KOI) de la NASA. Construido con Python, Scikit-Learn y XGBoost, este espacio de trabajo reproducible automatiza la validación de exoplanetas con la metodología CRISP-DM, ajuste de hiperparámetros y balanceo con SMOTE.",
+      "links": [{ "name": "Repositorio" }]
+    },
+    "rag-langchain": {
+      "description": "Sistema de Retrieval-Augmented Generation de nivel empresarial. Pipeline modular en LangChain con embeddings locales de HuggingFace y almacenamiento vectorial en Pinecone para respuestas fundamentadas en hechos, con inferencia de alta velocidad en las LPU de Groq.",
+      "links": [{ "name": "Repositorio" }]
+    },
+    "digital-wellbeing": {
+      "title": "Arquitectura Cloud para el Bienestar Digital",
+      "description": "Sistema distribuido cloud-native para mitigar el Síndrome Visual Informático. Arquitectura orientada a eventos de cuatro capas: ingesta en el borde con Kotlin, streaming con Apache Kafka, microservicios en FastAPI e inferencia con XGBoost. Infraestructura automatizada con Terraform, desplegada en AWS EKS.",
+      "links": [{ "name": "Repositorio" }]
+    },
+    "twitter-microservices": {
+      "title": "Microservicios estilo Twitter",
+      "description": "Plataforma social serverless que muestra una evolución arquitectónica: monolito en Spring Boot → microservicios en AWS Lambda. Protegida con Auth0, usa Amazon DynamoDB para persistencia, API Gateway para el enrutamiento y una SPA en React.",
+      "links": [{ "name": "Repositorio" }]
+    },
+    "ioc-server": {
+      "title": "Servidor de Aplicaciones IoC (MicroSpringBoot)",
+      "description": "Contenedor IoC ligero construido desde cero con Java Reflection y protocolos de meta-objetos. Enrutamiento por anotaciones (@GetMapping) y enlace de parámetros (@RequestParam) sobre un servidor de sockets en Java puro, sin dependencias externas. Más de 100 pruebas unitarias.",
+      "links": [{ "name": "Repositorio" }]
+    },
+    "devsecops": {
+      "title": "Monitor de Amenazas DevSecOps",
+      "description": "Centro de mando DevSecOps empresarial con ciclo completo Shift-Left (SAST/SCA) y Shift-Right (DAST/Falco). Stack de monitoreo: Prometheus + Grafana + Loki + Falco para detección de amenazas en tiempo real y automatización del cumplimiento.",
+      "links": [{ "name": "Repositorio" }]
+    },
+    "elysium": {
+      "title": "Elysium | Sistema de Reserva de Laboratorios",
+      "description": "Sistema de reserva de laboratorios para la Escuela Colombiana de Ingeniería. Frontend en React con D3.js para visualización de datos y backend en Spring Boot con MongoDB. Incluye autenticación JWT, CI/CD con Azure y documentación con Swagger.",
+      "links": [{ "name": "Frontend" }, { "name": "Backend" }]
+    },
+    "gender-quest": {
+      "title": "Gender Quest | Plataforma Educativa",
+      "description": "Plataforma educativa interactiva sobre roles de género e igualdad. Construida con Next.js, NestJS y Supabase. Usa gamificación, integración con IA y entornos 3D para enseñar con quizzes, chatbots y aprendizaje multimedia.",
+      "links": [{ "name": "Repositorio" }]
+    },
+    "poob-zombies": {
+      "description": "Juego de defensa de torres inspirado en Plants vs Zombies, desarrollado en Java. Partidas con IA (PvE, PvP, máquina contra máquina), juego en tiempo real con hilos, guardado y carga de partidas y manejo de errores personalizado.",
+      "links": [{ "name": "Repositorio" }]
+    },
+    "prometeo-gym": {
+      "title": "Prometeo | Gestión Inteligente de Gimnasios",
+      "description": "MVP de un sistema inteligente de gestión de gimnasios con capacidades full-stack. Backend en Spring Boot, base de datos PostgreSQL y hosting en Azure. Ofrece APIs REST para reservas, control de equipos, rutinas, seguimiento del progreso y recomendaciones de entrenamiento con IA.",
+      "links": [{ "name": "Backend" }]
+    }
+  },
+  "caseStudies": {
+    "eci-centauri": {
+      "summary": "Una app de detección de exoplanetas con IA que quedó en el top 45 entre más de 18.000 equipos en NASA Space Apps 2025.",
+      "context": "Equipo ECI Centauri · NASA Space Apps Challenge 2025",
+      "role": "Frontend, backend y despliegue",
+      "status": "Finalista Global",
+      "problem": "El reto, \"A World Away: Hunting for Exoplanets with AI\", pedía clasificar candidatos a planeta a partir de datos de telescopios espaciales y hacer que el resultado fuera explorable por personas que no son astrónomas.",
+      "approach": [
+        "Una CNN entrenada con curvas de luz de Kepler y TESS clasifica los candidatos; se pueden subir archivos FITS indicando su misión (TESS, Kepler o K2).",
+        "Un backend en FastAPI con autenticación JWT sirve las predicciones, guarda los datasets y conserva el historial de consultas de cada usuario; los invitados pueden analizar sin cuenta.",
+        "Una interfaz en React + TypeScript muestra curvas de tránsito interactivas, cinco modelos 3D de exoplanetas en Three.js, puntajes de confianza y métricas del modelo, con exportación a CSV y XLSX.",
+        "El despliegue en Azure con pipelines de CI/CD mantuvo una versión estable frente al comité de jueces global."
+      ],
+      "diagram": {
+        "title": "De la curva de luz a la respuesta",
+        "lanes": [
+          { "label": "Modelo", "steps": [{ "label": "Kepler · TESS", "note": "curvas de luz, FITS" }, { "label": "Clasificador CNN", "note": "TensorFlow" }] },
+          { "label": "Producto", "steps": [{ "label": "FastAPI", "note": "JWT · datasets · predicciones" }, { "label": "PostgreSQL", "note": "usuarios · historial" }, { "label": "React + Three.js", "note": "curvas de luz · planetas 3D" }] },
+          { "label": "Entrega", "steps": [{ "label": "CI/CD en Azure", "note": "versión para los jueces" }] }
+        ]
+      },
+      "decisions": [
+        { "title": "Primero los invitados", "body": "Jueces y visitantes podían hacer una predicción sin registrarse; la cuenta solo añade historial." },
+        { "title": "Mostrar el trabajo del modelo", "body": "Exactitud, precisión, recall y F1 aparecen junto a cada predicción, para que el puntaje de confianza tenga contexto." }
+      ],
+      "outcome": [
+        "Finalista Global: top 45 entre más de 18.000 equipos del mundo, en un reto de dificultad avanzada.",
+        "Tres repositorios: frontend, backend y el modelo CNN."
+      ],
+      "video": { "title": "Video demo de ECI Centauri" },
+      "media": [
+        {
+          "alt": "Dashboard de Exoplanet Hunter AI: curva de tránsito, un exoplaneta 3D girando, una predicción de exoplaneta confirmado con 87 % de confianza, barras de desempeño del modelo y el chat Starburst",
+          "caption": "El dashboard de Exoplanet Hunter AI: curva de luz, planeta 3D, predicción con confianza, métricas del modelo y la guía Starburst con Claude.",
+          "credit": "Del repositorio frontend del equipo"
+        }
+      ]
+    },
+    "agentic-security-auditor": {
+      "summary": "Un pipeline multiagente en LangGraph que escanea, prioriza, parcha y revalida un repositorio Node.js, y solo deja pasar un despliegue cuando el commit está limpio.",
+      "context": "Sistema multiagente · LangGraph + Claude",
+      "status": "Corre en CI en cada pull request",
+      "problem": "Los escáneres de seguridad producen listas largas y duplicadas de hallazgos entre herramientas, y corregirlos a mano frena las entregas. Los equipos ignoran el ruido o se bloquean por él.",
+      "approach": [
+        "Un Scanner ejecuta npm audit, Trivy, Semgrep (con reglas propias para IDOR e inyección SQL cruda), Gitleaks y, opcionalmente, Snyk.",
+        "Un Triage Officer elimina duplicados entre herramientas, calcula el riesgo a partir del CVSS y el contexto, asigna P0–P3 y usa un LLM para revisar los hallazgos de IDOR e inyección SQL.",
+        "Un Patch Developer aplica actualizaciones de dependencias dentro de la misma versión mayor u overrides, y refactorizaciones de código con LLM protegidas por salvaguardas.",
+        "Un Validator ejecuta npm ci, tsc, la suite de pruebas y un nuevo escaneo, compara para detectar regresiones y revierte las correcciones fallidas.",
+        "Un Quality Gate devuelve CLEAN, REMEDIATED o BLOCKED y falla de forma segura; el despliegue a Netlify o la Play Store solo ocurre con CLEAN."
+      ],
+      "diagram": {
+        "title": "El grafo de auditoría",
+        "lanes": [
+          {
+            "steps": [
+              { "label": "Escanear", "note": "npm audit · Trivy · Semgrep · Gitleaks" },
+              { "label": "Priorizar", "note": "CVSS + contexto → P0–P3" },
+              { "label": "Corregir", "note": "actualizaciones · refactors protegidos" },
+              { "label": "Validar", "note": "tsc · pruebas · re-escaneo" },
+              { "label": "Gate", "note": "CLEAN · REMEDIATED · BLOCKED" },
+              { "label": "Desplegar", "note": "solo con CLEAN" },
+              { "label": "Reportar", "note": "Markdown + JSON" }
+            ]
+          }
+        ],
+        "note": "Corregir y Validar se repiten hasta que la suite pasa, o el parche se revierte."
+      },
+      "decisions": [
+        { "title": "Fallar de forma segura", "body": "Todo lo que el gate no puede demostrar como seguro bloquea el despliegue. Los códigos de salida (0 CLEAN, 1 BLOCKED, 2 REMEDIATED) hacen que el veredicto sirva en cualquier CI." },
+        { "title": "Funciona sin el modelo", "body": "Sin API key el pipeline sigue corriendo de extremo a extremo: la priorización usa un puntaje determinista y los hallazgos de código pasan a una persona." },
+        { "title": "Las reglas también se prueban", "body": "Las reglas propias de Semgrep se verifican en CI contra fixtures anotados, así un cambio de regla no puede dejar de detectar en silencio." }
+      ],
+      "outcome": [
+        "En los pull requests: el reporte se publica como comentario y se abre un PR de autocorrección cuando el veredicto es REMEDIATED.",
+        "En main: el corrector está apagado y el gate decide si el despliegue corre."
+      ],
+      "media": []
+    },
+    "compass-agentic-harness": {
+      "summary": "Un chat de onboarding para desarrolladores junior que responde a partir de los documentos del propio equipo, construido por un agente de código que trabaja con un contrato escrito.",
+      "context": "Proyecto del curso de programación agéntica · 4 sprints",
+      "status": "En producción · v0.3.1 · 13 de 13 ítems del backlog terminados",
+      "problem": "Los desarrolladores nuevos pasan sus primeras semanas haciendo las mismas preguntas sobre convenciones y despliegues. No se puede confiar en las respuestas de un chatbot genérico a menos que apunten a los documentos reales del equipo.",
+      "approach": [
+        "Compass responde a partir de los documentos de knowledge/ y los cita; la app verifica que cada archivo citado exista.",
+        "Sugiere preguntas iniciales, conserva la conversación aunque se reinicie el navegador y gestiona una lista de pendientes de onboarding a partir de peticiones simples como \"recuérdame preguntarle a Ana cómo funcionan los despliegues\".",
+        "El motor se elige por configuración: Anthropic, Ollama local o un mock para pruebas.",
+        "El repositorio también es el harness: cada ítem del backlog tiene un plan aprobado, pruebas y evidencia registrada, y las versiones solo salen cuando verify:prod pasa y el product owner da el visto bueno."
+      ],
+      "diagram": {
+        "title": "Un núcleo de chat, tres motores",
+        "lanes": [
+          { "label": "Petición", "steps": [{ "label": "UI del chat", "note": "React + TypeScript" }, { "label": "/api/chat", "note": "Netlify Function" }, { "label": "Núcleo del chat", "note": "el mismo código que en dev" }, { "label": "Motor", "note": "Anthropic · Ollama · mock" }] },
+          { "label": "Fundamentación", "steps": [{ "label": "knowledge/", "note": "documentos del equipo" }, { "label": "Respuesta citada", "note": "cada cita verificada" }] },
+          { "label": "Harness", "steps": [{ "label": "Plan", "note": "aprobado antes del código" }, { "label": "Construcción + pruebas", "note": "Vitest · Chrome headless" }, { "label": "Evidencia", "note": "registrada por ítem" }, { "label": "Versión", "note": "después de verify:prod" }] }
+        ]
+      },
+      "decisions": [
+        { "title": "Cambiar de motor sin tocar código", "body": "INFERENCE_ENGINE elige el motor al arrancar, y todos transmiten por el mismo protocolo, así el chat nunca sabe cuál respondió." },
+        { "title": "Producción es el código de dev", "body": "Las Netlify Functions son adaptadores delgados sobre el mismo núcleo de chat que usa npm run dev, así lo que se probó es lo que se publica." },
+        { "title": "Criterios de auditoría antes de la auditoría", "body": "Se escribieron 25 verificaciones antes de correr cualquier auditoría; el último reporte muestra 0 hallazgos críticos y 0 altos." }
+      ],
+      "outcome": [
+        "En producción en agentichs.netlify.app, con cada despliegue registrado.",
+        "El harness demostró ser portable: instalado en un proyecto vacío, un agente nuevo construyó con él una herramienta funcional."
+      ],
+      "media": [
+        {
+          "alt": "Pantalla del chat de Compass: un título que invita a preguntar sobre tu nuevo equipo, cuatro preguntas iniciales y una caja de mensaje",
+          "caption": "La primera pantalla de la app en vivo: preguntas iniciales y la promesa de avisar cuando los documentos no cubren algo.",
+          "credit": "Demo en vivo, capturada en diciembre de 2026"
+        },
+        {
+          "alt": "Conversación con Compass: al preguntarle el nombre y el stack del usuario, Compass responde Lucía y React con TypeScript, y explica que solo lo sabe por lo dicho antes en la conversación",
+          "caption": "Quinto turno de una conversación: Compass responde con lo que le dijeron en los turnos uno y dos, y dice de dónde viene ese conocimiento.",
+          "credit": "De la evidencia registrada del proyecto"
+        }
+      ]
+    },
+    "macenplast-voice-picking": {
+      "summary": "Un sistema de picking guiado por voz para una bodega real: instrucciones habladas en español por diadema, confirmación con código de barras y una app que sigue funcionando sin conexión.",
+      "context": "Cliente real · Almacenamiento y despacho de Macenplast",
+      "status": "MVP completo (fases 0–5); siguen el piloto y el dashboard",
+      "problem": "Los operarios que alistan pedidos leyendo pantallas o papel se equivocan y quitan la vista de las estanterías. Un producto equivocado detectado en el despacho cuesta mucho más que uno detectado en la estantería.",
+      "approach": [
+        "Los operarios usan una diadema Bluetooth y llevan un escáner; la app dicta cada instrucción de picking en español.",
+        "El operario confirma cada picking escaneando su código de barras, y una discrepancia bloquea el avance (Poka-Yoke).",
+        "La app del operario es una PWA que funciona sin conexión: pedidos, audios y eventos pendientes viven en IndexedDB y Cache Storage, y se sincronizan por lotes.",
+        "Un backend en FastAPI planea la ruta, sirve los pedidos y los manifiestos de voz, y se comunica con el sistema de bodega a través de un puerto."
+      ],
+      "diagram": {
+        "title": "Dispositivo y servidor",
+        "lanes": [
+          { "label": "Dispositivo del operario", "steps": [{ "label": "Escáner", "note": "el código de barras confirma" }, { "label": "PWA", "note": "máquina de estados del picking" }, { "label": "Diadema", "note": "instrucciones en español" }, { "label": "IndexedDB", "note": "bandeja de salida offline" }] },
+          { "label": "Servidor", "steps": [{ "label": "FastAPI", "note": "REST + SSE" }, { "label": "Planeador de rutas", "note": "orden del picking" }, { "label": "Servicio de voz", "note": "ElevenLabs, sintetizado una vez" }, { "label": "Puerto WMS", "note": "mock hoy, real después" }, { "label": "PostgreSQL", "note": "pedidos · eventos" }] }
+        ]
+      },
+      "decisions": [
+        { "title": "Bloquear, no advertir", "body": "Un escaneo equivocado detiene el flujo en lugar de mostrar una advertencia descartable: los errores se previenen en la estantería, no se reportan después." },
+        { "title": "Offline por defecto", "body": "El Wi-Fi de la bodega no es confiable, así que la PWA completa un pedido entero sin conexión y sincroniza cuando vuelve. Las pruebas de Playwright ejercitan exactamente eso contra la API y el Postgres reales." },
+        { "title": "Pagar cada frase una sola vez", "body": "Los audios se sintetizan una vez y se guardan en caché; sin una key de ElevenLabs entra la síntesis de voz del propio navegador." },
+        { "title": "Una máquina de estados, dos lenguajes", "body": "Vectores de prueba compartidos verifican que las máquinas de picking en Python y TypeScript se comporten igual." }
+      ],
+      "outcome": [
+        "MVP completo: modelo de dominio, máquina de estados del picking, ruteo, pipeline de voz, API del backend y el flujo offline del operario.",
+        "Siguiente: dashboard de supervisión y KPIs, el protocolo del piloto, entrada por voz detrás de un flag y endurecimiento para producción."
+      ],
+      "media": []
+    },
+    "twitter-microservices": {
+      "summary": "Un microblog estilo Twitter que evoluciona de un monolito en Spring Boot a microservicios en AWS Lambda, protegido de extremo a extremo con JWT de Auth0.",
+      "context": "Proyecto de curso · Arquitecturas Empresariales, Escuela Colombiana de Ingeniería",
+      "status": "Desplegado en AWS durante el curso; la demo ya no está en línea",
+      "problem": "Mostrar, con un mismo producto funcionando, qué cambia realmente cuando un monolito se divide en servicios serverless, y cómo mantener la autenticación consistente entre ellos.",
+      "approach": [
+        "Los usuarios inician sesión, publican mensajes de hasta 140 caracteres y recorren el stream público global.",
+        "La fase 1 es un monolito en Spring Boot 3 con JPA, una base de datos H2 y documentación con Swagger.",
+        "La fase 2 lo divide en servicios de posts, usuarios y stream en AWS Lambda detrás de API Gateway, con tablas de DynamoDB para posts y usuarios.",
+        "La SPA en React, alojada en S3, inicia sesión con Auth0; cada llamada protegida lleva un JWT firmado con RS256."
+      ],
+      "diagram": {
+        "title": "Monolito, luego servicios",
+        "lanes": [
+          { "label": "Fase 1", "steps": [{ "label": "SPA en React", "note": "login con Auth0" }, { "label": "Spring Boot", "note": "REST · JPA · OAuth2" }, { "label": "H2", "note": "en memoria" }] },
+          { "label": "Fase 2", "steps": [{ "label": "SPA en React", "note": "Amazon S3" }, { "label": "API Gateway", "note": "proxy REST" }, { "label": "Lambdas", "note": "posts · usuarios · stream" }, { "label": "DynamoDB", "note": "posts · usuarios" }] },
+          { "label": "Seguridad", "steps": [{ "label": "Auth0", "note": "emite JWT RS256" }, { "label": "Cada servicio", "note": "valida vía JWKS" }] }
+        ]
+      },
+      "decisions": [
+        { "title": "Evolucionar, no reescribir", "body": "El mismo producto corre en ambas fases, así la comparación es sobre arquitectura, no sobre funcionalidades." },
+        { "title": "Validar en todas partes", "body": "Cada servicio verifica la firma, el emisor, la audiencia y la expiración del token contra las llaves públicas de Auth0; el stream público no necesita token." }
+      ],
+      "outcome": [
+        "Corrió en AWS con el frontend en S3 y tres servicios Lambda; las capturas de ese despliegue están en el repositorio.",
+        "La compilación y las pruebas unitarias corren en GitHub Actions en cada push."
+      ],
+      "media": [
+        {
+          "alt": "Stream principal de TwitterLite con sesión iniciada: una caja para publicar y tres posts, uno que menciona Auth0, Spring Boot y AWS Lambda",
+          "caption": "El stream con sesión iniciada: publicar necesita un token de Auth0, leer el stream público no.",
+          "credit": "Del README del proyecto"
+        }
+      ]
+    },
+    "rag-langchain": {
+      "summary": "Un pipeline de retrieval-augmented generation que responde preguntas a partir de tus propios documentos y muestra cuáles usó, sobre un stack totalmente gratuito.",
+      "context": "Retrieval-augmented generation",
+      "status": "Corre localmente como CLI interactiva",
+      "problem": "Un modelo de lenguaje por sí solo responde de memoria y no puede decir de dónde salió una respuesta. Fundamentarlo en un almacén de documentos hace que las respuestas se puedan verificar.",
+      "approach": [
+        "Carga archivos .txt, .pdf y .md y los divide en fragmentos.",
+        "Genera el embedding de cada fragmento localmente con un modelo de HuggingFace (384 dimensiones) y guarda los vectores en Pinecone.",
+        "Al preguntar, recupera los k fragmentos más relevantes, los combina con la pregunta en una plantilla de prompt y consulta a Llama 3.1 en Groq.",
+        "Cada respuesta lista los documentos fuente con que se construyó; un modo interactivo recibe preguntas en tiempo real."
+      ],
+      "diagram": {
+        "title": "Indexa una vez, pregunta lo que sea",
+        "lanes": [
+          { "label": "Indexación", "steps": [{ "label": "Documentos", "note": ".txt · .pdf · .md" }, { "label": "Fragmentos", "note": "splitter de LangChain" }, { "label": "Embeddings", "note": "HuggingFace, local" }, { "label": "Pinecone", "note": "índice vectorial" }] },
+          { "label": "Consulta", "steps": [{ "label": "Pregunta", "note": "con el mismo embedding" }, { "label": "Top-k fragmentos", "note": "búsqueda por similitud" }, { "label": "Prompt", "note": "pregunta + contexto" }, { "label": "Llama 3.1", "note": "Groq" }, { "label": "Respuesta", "note": "con fuentes" }] }
+        ]
+      },
+      "decisions": [
+        { "title": "Gratis de ejecutar", "body": "Los embeddings locales y el plan gratuito de Groq permiten que cualquiera lo clone y lo ejecute sin una API key de pago." },
+        { "title": "Cadena componible", "body": "La cadena de recuperación está escrita en LangChain Expression Language, así el recuperador, el prompt y el modelo se pueden cambiar de forma independiente." }
+      ],
+      "outcome": ["Respuestas con contexto y atribución de fuentes sobre los documentos de ejemplo indexados."],
+      "media": [
+        {
+          "alt": "Salida de terminal: la cadena RAG se conecta al índice de Pinecone, responde consultas de ejemplo y lista los documentos fuente y los extractos de cada respuesta",
+          "caption": "Consultas de ejemplo. Cada respuesta lista sus documentos fuente, y cuando el contexto recuperado no cubre una pregunta dice que no sabe.",
+          "credit": "Del README del proyecto"
+        },
+        {
+          "alt": "Modo interactivo en la terminal: tres preguntas, cada una respondida con sus fuentes, incluida una que los documentos no podían responder",
+          "caption": "Modo interactivo: preguntas en tiempo real, con fuentes para cada respuesta.",
+          "credit": "Del README del proyecto"
+        }
+      ]
+    }
+  }
+}

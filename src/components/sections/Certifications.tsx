@@ -1,91 +1,43 @@
-import { motion } from 'framer-motion';
-import { copy } from '../../content/copy';
-import { useTheme } from '../../contexts/ThemeContext';
-import { certifications as certificationsData } from '../../data/certifications';
+import { formatMonth, useCopy, useLang } from '../../i18n';
+import { certifications } from '../../data/certifications';
+import SectionHeading from '../motion/SectionHeading';
+import Reveal from '../motion/Reveal';
 
+/** Credential names stay as issued (English); only the surrounding copy and dates are localised. */
 const Certifications = () => {
-  const { isDark } = useTheme();
-  const t = copy;
-
-  const fadeInUp = {
-    initial: { opacity: 0, y: 60 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.6 }
-  };
-
-  const staggerContainer = {
-    animate: {
-      transition: {
-        staggerChildren: 0.1
-      }
-    }
-  };
+  const t = useCopy();
+  const { lang } = useLang();
+  const c = t.certifications;
 
   return (
-    <section id="certifications" className="py-16 sm:py-24 relative">
+    <section id="certifications" aria-labelledby="certifications-title" className="relative py-20 sm:py-28">
       <div className="container mx-auto px-4 sm:px-6">
-        <motion.div
-          className="max-w-4xl mx-auto"
-          initial="initial"
-          whileInView="animate"
-          viewport={{ once: true, margin: '0px 0px -10% 0px' }}
-          variants={staggerContainer}
-        >
-          {/* Section Header */}
-          <motion.div variants={fadeInUp} className="text-center mb-10 sm:mb-16">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6">
-              <span className={isDark ? 'text-gray-400' : 'text-gray-500'}>{t.certifications.titlePrefix}</span>{' '}
-              <span className="text-orange-700 dark:text-orange-400">{t.certifications.titleSuffix}</span>
-            </h2>
-            <p className={`text-base sm:text-lg max-w-2xl mx-auto px-2 ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
-              {t.certifications.subtitle}
-            </p>
-          </motion.div>
+        <div className="mx-auto max-w-5xl">
+          <SectionHeading id="certifications-title" eyebrow={c.eyebrow} prefix={c.titlePrefix} suffix={c.titleSuffix} subtitle={c.subtitle} />
 
-          {/* Certifications Grid */}
-          <motion.div
-            className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6"
-            variants={staggerContainer}
-          >
-            {certificationsData.map((cert) => {
-              const title = cert.title;
-
-              return (
-                <motion.div
-                  key={cert.id}
-                  variants={fadeInUp}
-                  className={`p-6 border rounded-2xl transition-all duration-300 hover:scale-105 ${
-                    isDark
-                      ? 'bg-gray-900/50 border-gray-800 hover:border-orange-500/50'
-                      : 'bg-white border-gray-200 hover:border-orange-400 shadow-sm hover:shadow-md'
-                  }`}
+          <Reveal as="ul" className="grid grid-cols-1 gap-4 md:grid-cols-2 sm:gap-6">
+            {certifications.map((cert) => (
+              <li
+                key={cert.id}
+                className="group flex items-start gap-4 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition-colors hover:border-orange-400 dark:border-gray-800 dark:bg-gray-900/50 dark:shadow-none dark:hover:border-orange-500/50 sm:p-6"
+              >
+                <span
+                  aria-hidden="true"
+                  className="flex h-14 w-14 flex-none items-center justify-center rounded-xl bg-orange-100 text-2xl transition-transform duration-500 group-hover:rotate-[-8deg] group-hover:scale-110 dark:bg-orange-500/10"
                 >
-                  {/* Icon & Title */}
-                  <div className="flex items-start gap-4 mb-4">
-                    <div className={`w-16 h-16 rounded-xl flex items-center justify-center flex-shrink-0 text-2xl ${
-                      isDark ? 'bg-orange-500/10' : 'bg-orange-100'
-                    }`}>
-                      {cert.icon}
-                    </div>
-                    <div className="flex-1">
-                      <h3 className={`text-lg sm:text-xl font-bold mb-1 ${isDark ? 'text-gray-100' : 'text-gray-900'}`}>
-                        {title}
-                      </h3>
-                      <p className={`text-sm font-medium ${isDark ? 'text-orange-400' : 'text-orange-700'}`}>
-                        {cert.issuer}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Date */}
-                  <p className={`text-xs sm:text-sm ${isDark ? 'text-gray-500' : 'text-gray-600'}`}>
-                    {cert.date}
+                  {cert.icon}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <h3 className="mb-1 text-base font-bold text-gray-900 dark:text-gray-100 sm:text-lg">{cert.title}</h3>
+                  <p className="text-sm font-medium text-orange-700 dark:text-orange-400">{cert.issuer}</p>
+                  <p className="mt-2 font-mono text-xs text-gray-600 dark:text-gray-400">
+                    <time dateTime={cert.date}>{formatMonth(cert.date, lang)}</time>
                   </p>
-                </motion.div>
-              );
-            })}
-          </motion.div>
-        </motion.div>
+                </div>
+              </li>
+            ))}
+          </Reveal>
+        </div>
       </div>
     </section>
   );

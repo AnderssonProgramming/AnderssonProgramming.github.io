@@ -1,145 +1,74 @@
-import { motion } from 'framer-motion';
 import { Github } from 'lucide-react';
-import { copy } from '../../content/copy';
-import { useTheme } from '../../contexts/ThemeContext';
+import { useCopy } from '../../i18n';
+import { useTilt } from '../../hooks/useTilt';
+import { useRef } from 'react';
+import SectionHeading from '../motion/SectionHeading';
+import Reveal from '../motion/Reveal';
+
+type Course = ReturnType<typeof useCopy>['coursework']['courses'][number];
+
+function CourseCard({ course, labels }: { course: Course; labels: { topics: string; skills: string; repository: string } }) {
+  const ref = useRef<HTMLElement>(null);
+  useTilt(ref, 5);
+  return (
+    <article
+      ref={ref}
+      className="tilt flex h-full flex-col rounded-2xl border border-gray-200 bg-white p-4 shadow-sm transition-colors hover:border-orange-400 dark:border-gray-800 dark:bg-gray-900/50 dark:shadow-none dark:hover:border-orange-500/50 sm:p-5"
+    >
+      <h3 className="mb-3 text-base font-bold text-gray-900 dark:text-gray-100 sm:text-lg">{course.name}</h3>
+      <p className="mb-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-orange-700 dark:text-orange-400">{labels.topics}</p>
+      <p className="mb-4 text-xs leading-relaxed text-gray-600 dark:text-gray-400 sm:text-sm">{course.topics}</p>
+      <p className="mb-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-orange-700 dark:text-orange-400">{labels.skills}</p>
+      <ul className="mb-4 flex flex-wrap gap-1.5">
+        {course.skills.split(',').map((skill) => (
+          <li key={skill} className="rounded-md bg-orange-100 px-2 py-1 text-[10px] font-medium text-orange-800 dark:bg-orange-500/10 dark:text-orange-300 sm:text-xs">
+            {skill.trim()}
+          </li>
+        ))}
+      </ul>
+      {course.repo && (
+        <a
+          href={course.repo}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-auto inline-flex items-center gap-1.5 self-start rounded-lg border border-gray-200 bg-gray-100 px-3 py-1.5 text-xs font-medium text-gray-700 transition-colors hover:border-orange-600 hover:bg-orange-500 hover:text-ink dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300"
+        >
+          <Github className="h-3.5 w-3.5" aria-hidden="true" />
+          {labels.repository}
+          <span className="sr-only">: {course.name}</span>
+        </a>
+      )}
+    </article>
+  );
+}
 
 const Coursework = () => {
-  const { isDark } = useTheme();
-  const t = copy;
-
-  const fadeInUp = {
-    initial: { opacity: 0, y: 60 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.6 }
-  };
-
-  const staggerContainer = {
-    animate: {
-      transition: {
-        staggerChildren: 0.1
-      }
-    }
-  };
-
-  const courses = t.coursework.courses || [];
+  const t = useCopy();
+  const c = t.coursework;
+  const labels = { topics: c.topics, skills: c.skills, repository: c.repository };
 
   return (
-    <section id="coursework" className="py-16 sm:py-24 relative">
+    <section id="coursework" aria-labelledby="coursework-title" className="relative py-20 sm:py-28">
       <div className="container mx-auto px-4 sm:px-6">
-        <motion.div
-          className="max-w-5xl mx-auto"
-          initial="initial"
-          whileInView="animate"
-          viewport={{ once: true, margin: '0px 0px -10% 0px' }}
-          variants={staggerContainer}
-        >
-          {/* Section Header */}
-          <motion.div variants={fadeInUp} className="text-center mb-10 sm:mb-16">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6">
-              <span className={isDark ? 'text-gray-400' : 'text-gray-500'}>{t.coursework.titlePrefix}</span>{' '}
-              <span className="text-orange-700 dark:text-orange-400">{t.coursework.titleSuffix}</span>
-            </h2>
-            <p className={`text-base sm:text-lg max-w-3xl mx-auto px-2 ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
-              {t.coursework.subtitle}
-            </p>
-          </motion.div>
+        <div className="mx-auto max-w-6xl">
+          <SectionHeading id="coursework-title" eyebrow={c.eyebrow} prefix={c.titlePrefix} suffix={c.titleSuffix} subtitle={c.subtitle} />
 
-          {/* Courses Grid */}
-          <motion.div
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5"
-            variants={staggerContainer}
-          >
-            {courses.map((course) => (
-              <motion.div
-                key={course.id}
-                variants={fadeInUp}
-                className={`p-4 sm:p-5 border rounded-2xl transition-all duration-300 hover:scale-105 ${
-                  isDark
-                    ? 'bg-gray-900/50 border-gray-800 hover:border-orange-500/50'
-                    : 'bg-white border-gray-200 hover:border-orange-400 shadow-sm hover:shadow-md'
-                }`}
-              >
-                {/* Course Name */}
-                <h3 className={`text-base sm:text-lg font-bold mb-2 sm:mb-3 ${isDark ? 'text-gray-100' : 'text-gray-900'}`}>
-                  {course.name}
-                </h3>
-
-                {/* Topics */}
-                <div className="mb-4">
-                  <p className={`text-xs sm:text-sm font-semibold mb-2 ${isDark ? 'text-orange-400' : 'text-orange-700'}`}>
-                    Topics:
-                  </p>
-                  <p className={`text-xs sm:text-sm leading-relaxed ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
-                    {course.topics}
-                  </p>
-                </div>
-
-                {/* Skills */}
-                <div className="mb-4">
-                  <p className={`text-xs sm:text-sm font-semibold mb-2 ${isDark ? 'text-orange-400' : 'text-orange-700'}`}>
-                    Skills:
-                  </p>
-                  <div className="flex flex-wrap gap-1.5 sm:gap-2">
-                    {course.skills.split(',').map((skill, idx) => (
-                      <span
-                        key={idx}
-                        className={`px-2 sm:px-2.5 py-1 rounded-md text-[10px] sm:text-xs font-medium ${
-                          isDark
-                            ? 'bg-orange-500/10 text-orange-400'
-                            : 'bg-orange-100 text-orange-800'
-                        }`}
-                      >
-                        {skill.trim()}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Repository Link */}
-                {course.repo && (
-                  <a
-                    href={course.repo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg text-[10px] sm:text-xs font-medium transition-all duration-300 ${
-                      isDark
-                        ? 'bg-gray-800 hover:bg-orange-500 text-gray-300 hover:text-ink'
-                        : 'bg-gray-100 hover:bg-orange-500 text-gray-700 hover:text-ink border border-gray-200 hover:border-orange-600'
-                    }`}
-                  >
-                    <Github className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-                    Repository
-                  </a>
-                )}
-              </motion.div>
+          <Reveal as="ul" className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4" stagger={0.05}>
+            {c.courses.map((course) => (
+              <li key={course.id} className="[perspective:900px]">
+                <CourseCard course={course} labels={labels} />
+              </li>
             ))}
-          </motion.div>
+          </Reveal>
 
-          {/* University Info */}
-          <motion.div
-            variants={fadeInUp}
-            className={`mt-12 sm:mt-16 p-6 sm:p-8 border rounded-2xl text-center ${
-              isDark
-                ? 'bg-gray-900/50 border-gray-800'
-                : 'bg-white border-gray-200 shadow-sm'
-            }`}
-          >
-            {/* ECI Logo */}
-            <div className="flex items-center justify-center gap-3 mb-4">
-              <img
-                src="/eci-logo.jpg"
-                alt="Escuela Colombiana de Ingeniería"
-                className="w-12 h-12 sm:w-14 sm:h-14 object-contain"
-              />
+          <Reveal className="mt-12 sm:mt-16">
+            <div className="rounded-2xl border border-gray-200 bg-white p-6 text-center shadow-sm dark:border-gray-800 dark:bg-gray-900/50 dark:shadow-none sm:p-8">
+              <img src="/eci-logo.jpg" alt="" width={56} height={56} loading="lazy" className="mx-auto mb-4 h-12 w-12 object-contain sm:h-14 sm:w-14" />
+              <h3 className="mb-2 text-lg font-bold text-gray-900 dark:text-gray-100 sm:text-xl">{c.university.name}</h3>
+              <p className="text-sm text-gray-600 dark:text-gray-400">{c.university.detail}</p>
             </div>
-            <h4 className={`text-lg sm:text-xl font-bold mb-2 ${isDark ? 'text-gray-100' : 'text-gray-900'}`}>
-              Escuela Colombiana de Ingeniería Julio Garavito
-            </h4>
-            <p className={`text-sm ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
-              Systems Engineering (Graduating 2027) • Top-tier technical university in Colombia specializing in advanced engineering curriculum and research
-            </p>
-          </motion.div>
-        </motion.div>
+          </Reveal>
+        </div>
       </div>
     </section>
   );

@@ -5,19 +5,19 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Github } from 'lucide-react';
 import SiteLayout from '../components/SiteLayout';
 import FlowDiagram from '../components/FlowDiagram';
 import VideoFacade from '../components/VideoFacade';
-import { caseStudies, caseStudyById, caseStudyPath, coverTransitionName, splitTitle, type CaseStudy as CaseStudyData } from '../data/caseStudies';
+import { caseStudyPath, coverTransitionName, splitTitle, type CaseStudy as CaseStudyData } from '../data/caseStudies';
+import { useCaseStudies, useCopy } from '../i18n';
+import Reveal from '../components/motion/Reveal';
 import { useSectionNav } from '../hooks/useSectionNav';
 import NotFound from './NotFound';
 
-const SITE_TITLE = 'Andersson Sánchez';
-
 const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
-  <section className="mt-14 sm:mt-20">
+  <Reveal as="section" className="mt-14 sm:mt-20">
     <h2 className="font-mono text-xs sm:text-sm uppercase tracking-widest text-orange-700 dark:text-orange-400 mb-4 sm:mb-6">
       {title}
     </h2>
-    {children}
-  </section>
+    <div>{children}</div>
+  </Reveal>
 );
 
 const List = ({ items }: { items: string[] }) => (
@@ -32,15 +32,17 @@ const List = ({ items }: { items: string[] }) => (
 );
 
 const Pager = ({ current }: { current: CaseStudyData }) => {
+  const t = useCopy().caseStudy;
+  const caseStudies = useCaseStudies();
   const i = caseStudies.findIndex((cs) => cs.id === current.id);
   const prev = caseStudies[(i - 1 + caseStudies.length) % caseStudies.length];
   const next = caseStudies[(i + 1) % caseStudies.length];
   const card = 'group flex-1 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900/60 p-4 sm:p-6 transition-colors hover:border-orange-500';
   return (
-    <nav aria-label="More case studies" className="mt-16 sm:mt-24 flex flex-col sm:flex-row gap-3 sm:gap-4">
+    <nav aria-label={t.more} className="mt-16 sm:mt-24 flex flex-col sm:flex-row gap-3 sm:gap-4">
       <Link to={caseStudyPath(prev.id)} viewTransition className={card}>
         <span className="font-mono text-[11px] uppercase tracking-wider text-gray-600 dark:text-gray-400 flex items-center gap-1">
-          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" /> Previous
+          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" /> {t.previous}
         </span>
         <span className="mt-1 block text-lg font-bold text-gray-900 dark:text-gray-100 group-hover:text-orange-700 dark:group-hover:text-orange-400">
           {splitTitle(prev.project.title).name}
@@ -48,7 +50,7 @@ const Pager = ({ current }: { current: CaseStudyData }) => {
       </Link>
       <Link to={caseStudyPath(next.id)} viewTransition className={`${card} sm:text-right`}>
         <span className="font-mono text-[11px] uppercase tracking-wider text-gray-600 dark:text-gray-400 flex items-center gap-1 sm:justify-end">
-          Next <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          {t.next} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
         </span>
         <span className="mt-1 block text-lg font-bold text-gray-900 dark:text-gray-100 group-hover:text-orange-700 dark:group-hover:text-orange-400">
           {splitTitle(next.project.title).name}
@@ -60,13 +62,15 @@ const Pager = ({ current }: { current: CaseStudyData }) => {
 
 const CaseStudy = () => {
   const { id } = useParams();
-  const cs = caseStudyById(id);
+  const copy = useCopy();
+  const t = copy.caseStudy;
+  const cs = useCaseStudies().find((c) => c.id === id);
   const goToSection = useSectionNav();
   const reduceMotion = useReducedMotion();
 
   useEffect(() => {
-    if (cs) document.title = `${splitTitle(cs.project.title).name}: case study · ${SITE_TITLE}`;
-  }, [cs]);
+    if (cs) document.title = copy.meta.caseStudyTitle(splitTitle(cs.project.title).name);
+  }, [cs, copy]);
 
   if (!cs) return <NotFound />;
 
@@ -82,7 +86,7 @@ const CaseStudy = () => {
           onClick={() => goToSection('projects')}
           className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-gray-600 dark:text-gray-400 hover:text-orange-700 dark:hover:text-orange-400 transition-colors"
         >
-          <ArrowLeft className="h-4 w-4" aria-hidden="true" /> All projects
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" /> {t.back}
         </button>
 
         {/* no fade at all for reduced motion: framer only skips the movement */}
@@ -97,16 +101,16 @@ const CaseStudy = () => {
           <dl className="mt-8 grid gap-4 sm:grid-cols-3 border-y border-gray-200 dark:border-gray-800 py-5">
             {cs.role && (
               <div>
-                <dt className="font-mono text-[11px] uppercase tracking-wider text-gray-600 dark:text-gray-400">My role</dt>
+                <dt className="font-mono text-[11px] uppercase tracking-wider text-gray-600 dark:text-gray-400">{t.role}</dt>
                 <dd className="mt-1 font-semibold">{cs.role}</dd>
               </div>
             )}
             <div>
-              <dt className="font-mono text-[11px] uppercase tracking-wider text-gray-600 dark:text-gray-400">Status</dt>
+              <dt className="font-mono text-[11px] uppercase tracking-wider text-gray-600 dark:text-gray-400">{t.status}</dt>
               <dd className="mt-1 font-semibold">{cs.status}</dd>
             </div>
             <div className={cs.role ? '' : 'sm:col-span-2'}>
-              <dt className="font-mono text-[11px] uppercase tracking-wider text-gray-600 dark:text-gray-400">Stack</dt>
+              <dt className="font-mono text-[11px] uppercase tracking-wider text-gray-600 dark:text-gray-400">{t.stack}</dt>
               <dd className="mt-2 flex flex-wrap gap-1.5">
                 {cs.project.tags.map((tag) => (
                   <span key={tag} className="rounded-md border border-gray-200 dark:border-gray-800 bg-gray-100 dark:bg-gray-900 px-2 py-0.5 text-xs text-gray-700 dark:text-gray-300">
@@ -161,22 +165,22 @@ const CaseStudy = () => {
         </div>
 
         <div className="max-w-3xl">
-          <Section title="The problem">
+          <Section title={t.problem}>
             <p className="text-base sm:text-lg leading-relaxed text-gray-700 dark:text-gray-300">{cs.problem}</p>
           </Section>
 
-          <Section title="What I built">
+          <Section title={t.built}>
             <List items={cs.approach} />
           </Section>
         </div>
 
         {hero && (
-          <Section title="How it works">
+          <Section title={t.how}>
             <FlowDiagram diagram={cs.diagram} />
           </Section>
         )}
 
-        <Section title="Decisions">
+        <Section title={t.decisions}>
           <div className="grid gap-3 sm:gap-4 sm:grid-cols-2">
             {cs.decisions.map((d) => (
               <div key={d.title} className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900/60 p-5 sm:p-6">
@@ -188,19 +192,19 @@ const CaseStudy = () => {
         </Section>
 
         <div className="max-w-3xl">
-          <Section title="Outcome">
+          <Section title={t.outcome}>
             <List items={cs.outcome} />
           </Section>
         </div>
 
         {cs.video && (
-          <Section title="Demo">
+          <Section title={t.demo}>
             <VideoFacade youtubeId={cs.video.youtubeId} title={cs.video.title} />
           </Section>
         )}
 
         {gallery.length > 0 && (
-          <Section title="Screenshots">
+          <Section title={t.screenshots}>
             <div className="grid gap-6 sm:grid-cols-2">
               {gallery.map((m) => (
                 <figure key={m.src}>

@@ -1,9 +1,20 @@
 import { readFileSync } from 'node:fs'
+import { execSync } from 'node:child_process'
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
 const SITE = 'https://anderssonprogramming.github.io'
+/** Commit the footer links to: CI's GITHUB_SHA, else the local HEAD, else 'dev'. */
+const buildSha = () => {
+  if (process.env.GITHUB_SHA) return process.env.GITHUB_SHA
+  try {
+    return execSync('git rev-parse HEAD', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim()
+  } catch {
+    return 'dev'
+  }
+}
+
 const readJson = (path: string) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'))
 
 /**
@@ -121,4 +132,5 @@ const renderBlockingOnArrival = (): Plugin => ({
 export default defineConfig({
   plugins: [react(), tailwindcss(), publishProfile(), renderBlockingOnArrival(), caseStudyPages()],
   base: '/',
+  define: { __BUILD_SHA__: JSON.stringify(buildSha()) },
 })

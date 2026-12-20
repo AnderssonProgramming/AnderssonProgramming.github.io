@@ -65,6 +65,11 @@
     scroll-behavior: smooth;
   }
 
+  /* Lenis drives the scroll; native smooth scrolling would fight it */
+  html.lenis-on {
+    scroll-behavior: auto;
+  }
+
   @supports (font-variation-settings: normal) {
     :root {
       font-feature-settings: "rlig" 1, "calt" 1;
@@ -185,4 +190,170 @@
   ::view-transition-new(*) {
     animation: none !important;
   }
+}
+
+/* ---------- Motion & effects (see src/components/motion and src/lib/motion.ts) ---------- */
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  border-radius: 0.5rem;
+  background: var(--brand-orange-500);
+  color: var(--brand-ink);
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+  transition: top 0.2s;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Reading progress under the navbar: a CSS scroll-driven animation, no JavaScript */
+.scroll-progress {
+  position: absolute;
+  inset: auto 0 -1px 0;
+  height: 2px;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--brand-orange-500), var(--brand-orange-400, #ff8a4c), var(--brand-blue-500, #3d7bff));
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    animation: grow-x linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+@keyframes grow-x {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Film grain over the whole page, very faint */
+.grain {
+  position: relative;
+}
+.grain::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Hero: fade the 3D field in once it mounts, and keep the centre readable */
+.hero-scene-fade {
+  animation: fade-in 1.6s var(--brand-ease) both;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+.hero-vignette {
+  pointer-events: none;
+  background: radial-gradient(ellipse 60% 55% at 50% 48%, rgb(249 250 251 / 0.85), rgb(249 250 251 / 0.35) 60%, transparent 85%);
+}
+.dark .hero-vignette {
+  background: radial-gradient(ellipse 60% 55% at 50% 48%, rgb(10 10 12 / 0.8), rgb(10 10 12 / 0.3) 60%, transparent 85%);
+}
+
+/* Contact: warm glow rising from the bottom */
+.contact-glow {
+  background:
+    radial-gradient(ellipse 70% 60% at 15% 110%, rgb(255 90 31 / 0.18), transparent 70%),
+    radial-gradient(ellipse 50% 50% at 95% 100%, rgb(61 123 255 / 0.12), transparent 70%);
+}
+
+/* Cards: a soft spotlight under the pointer (--mx/--my set on pointermove) */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgb(255 90 31 / 0.12), transparent 70%);
+}
+.spotlight:hover::after {
+  opacity: 1;
+}
+
+/* 3D tilt (useTilt sets --rx/--ry and the glare position --gx/--gy) */
+.tilt {
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 0.5s var(--brand-ease), border-color 0.3s;
+  will-change: transform;
+}
+.tilt:hover {
+  transition: transform 0.12s linear, border-color 0.3s;
+}
+.tilt-glare {
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(400px circle at var(--gx, 50%) var(--gy, 50%), rgb(255 255 255 / 0.18), transparent 60%);
+  mix-blend-mode: soft-light;
+}
+.tilt:hover .tilt-glare {
+  opacity: 1;
+}
+
+/* Timeline marker lights up once the reader passes it */
+.timeline-marker {
+  transition: box-shadow 0.5s, background-color 0.5s;
+}
+.timeline-entry.is-passed .timeline-marker {
+  box-shadow: 0 0 0 6px rgb(255 90 31 / 0.18), 0 0 24px rgb(255 90 31 / 0.45);
+}
+
+/* Menus and the command palette pop in */
+.menu-pop:not([hidden]) {
+  animation: pop 0.18s var(--brand-ease) both;
+}
+.command-palette[open] {
+  animation: pop 0.22s var(--brand-ease) both;
+}
+.command-palette[open]::backdrop {
+  animation: fade-in 0.22s ease both;
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress,
+  .hero-scene-fade,
+  .menu-pop:not([hidden]),
+  .command-palette[open],
+  .command-palette[open]::backdrop {
+    animation: none !important;
+  }
+  .tilt {
+    transform: none !important;
+  }
+  .scroll-progress {
+    display: none;
+  }
+}
+
+/* SplitText masks clip with overflow: clip; give them headroom so accents (Á, É, í) survive */
+.split-line-mask,
+.split-char-mask,
+.split-word-mask {
+  padding-block: 0.18em 0.08em;
+  margin-block: -0.18em -0.08em;
 }
