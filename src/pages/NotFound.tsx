@@ -13,7 +13,7 @@ const NotFound = () => {
         <p className="font-mono text-xs uppercase tracking-widest text-orange-700 dark:text-orange-400">404</p>
         <h1 className="mt-3 font-display font-normal uppercase text-5xl sm:text-7xl">Out of bounds</h1>
         <p className="mt-4 max-w-md text-gray-700 dark:text-gray-300">This page doesn't exist, or it moved.</p>
-        <Link to="/" className="mt-8 rounded-xl bg-blue-600 hover:bg-blue-700 px-5 py-3 font-semibold text-white transition-colors">
+        <Link to="/" className="mt-8 rounded-xl bg-orange-500 hover:bg-orange-400 px-5 py-3 font-semibold text-ink transition-colors">
           Back to the portfolio
         </Link>
       </div>

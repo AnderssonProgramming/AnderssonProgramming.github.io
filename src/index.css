@@ -140,22 +140,22 @@
 
 .dark ::-webkit-scrollbar-thumb,
 .light ::-webkit-scrollbar-thumb {
-  background: var(--brand-blue-500);
+  background: var(--brand-orange-500);
   border-radius: 4px;
 }
 
 .dark ::-webkit-scrollbar-thumb:hover {
-  background: var(--brand-blue-400);
+  background: var(--brand-orange-400);
 }
 
 .light ::-webkit-scrollbar-thumb:hover {
-  background: var(--brand-blue-600);
+  background: var(--brand-orange-600);
 }
 
 /* Glow effect */
 .glow {
-  box-shadow: 0 0 20px color-mix(in srgb, var(--brand-blue-500) 30%, transparent),
-              0 0 40px color-mix(in srgb, var(--brand-blue-500) 10%, transparent);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--brand-orange-500) 30%, transparent),
+              0 0 40px color-mix(in srgb, var(--brand-orange-500) 10%, transparent);
 }
 
 /* Grid background pattern */

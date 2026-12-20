@@ -85,8 +85,8 @@ const TechStack = () => {
                 key={index}
                 className={`flex items-center gap-2 sm:gap-3 px-4 sm:px-6 py-2 sm:py-3 rounded-lg sm:rounded-xl border whitespace-nowrap transition-colors ${
                   isDark 
-                    ? 'bg-gray-800/50 border-gray-700/50 hover:border-blue-500/50' 
-                    : 'bg-white border-gray-200 hover:border-blue-400 shadow-sm'
+                    ? 'bg-gray-800/50 border-gray-700/50 hover:border-orange-500/50' 
+                    : 'bg-white border-gray-200 hover:border-orange-400 shadow-sm'
                 }`}
               >
                 <span className="text-xl sm:text-2xl">{tech.icon}</span>

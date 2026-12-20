@@ -13,7 +13,7 @@ const Hero = () => {
     <section className={`relative min-h-screen flex items-center justify-center px-4 sm:px-6 ${isDark ? 'bg-grid' : 'bg-grid-light'}`}>
       {/* Gradient orbs */}
       <div className={`absolute top-1/4 left-1/4 w-48 sm:w-72 md:w-96 h-48 sm:h-72 md:h-96 rounded-full blur-3xl ${
-        isDark ? 'bg-blue-600/20' : 'bg-blue-400/20'
+        isDark ? 'bg-orange-600/20' : 'bg-orange-400/20'
       }`}></div>
       <div className={`absolute bottom-1/4 right-1/4 w-48 sm:w-72 md:w-96 h-48 sm:h-72 md:h-96 rounded-full blur-3xl ${
         isDark ? 'bg-orange-500/15' : 'bg-orange-400/20'
@@ -35,7 +35,7 @@ const Hero = () => {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.1 }}
           >
-            <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-blue-500 to-orange-500 p-[3px]">
+            <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-orange-500 to-orange-500 p-[3px]">
               <img
                 src="/profile-avatar.jpg"
                 alt="Andersson David Sánchez Méndez"
@@ -54,8 +54,8 @@ const Hero = () => {
           <motion.div
             className={`inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full mb-6 sm:mb-8 ${
               isDark
-                ? 'bg-blue-500/10 border border-blue-500/20'
-                : 'bg-blue-100 border border-blue-200'
+                ? 'bg-orange-500/10 border border-orange-500/20'
+                : 'bg-orange-100 border border-orange-200'
             }`}
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -66,7 +66,7 @@ const Hero = () => {
               alt="ECI-Centauri NASA Space Apps"
               className="w-4 h-4 sm:w-5 sm:h-5 object-contain"
             />
-            <span className={`text-xs sm:text-sm font-medium ${isDark ? 'text-blue-400' : 'text-blue-700'}`}>
+            <span className={`text-xs sm:text-sm font-medium ${isDark ? 'text-orange-400' : 'text-orange-800'}`}>
               {t.hero.badge}
             </span>
           </motion.div>
@@ -103,7 +103,7 @@ const Hero = () => {
             <span className={`block pb-1 sm:pb-2 ${isDark ? 'text-gray-100' : 'text-gray-900'}`}>
               ANDERSSON DAVID
             </span>
-            <span className="block text-blue-500">
+            <span className="block text-orange-700 dark:text-orange-400">
               SÁNCHEZ MÉNDEZ
             </span>
           </motion.h1>
@@ -131,7 +131,7 @@ const Hero = () => {
               href={CV_PATH}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center justify-center gap-2 w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 text-white rounded-xl font-semibold text-sm sm:text-base transition-all duration-300 transform hover:scale-105 glow"
+              className="group flex items-center justify-center gap-2 w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 bg-gradient-to-r from-orange-600 to-orange-700 hover:from-orange-500 hover:to-orange-600 text-white rounded-xl font-semibold text-sm sm:text-base transition-all duration-300 transform hover:scale-105 glow"
             >
               <Download className="w-4 h-4 sm:w-5 sm:h-5" />
               {t.hero.viewCV}
@@ -142,10 +142,10 @@ const Hero = () => {
               href={ATS_CV_PATH}
               target="_blank"
               rel="noopener noreferrer"
-              className={`flex items-center justify-center gap-2 w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 border rounded-xl font-semibold text-sm sm:text-base transition-all duration-300 hover:bg-blue-500/10 ${
+              className={`flex items-center justify-center gap-2 w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 border rounded-xl font-semibold text-sm sm:text-base transition-all duration-300 hover:bg-orange-500/10 ${
                 isDark
-                  ? 'border-gray-700 hover:border-blue-500'
-                  : 'border-gray-300 hover:border-blue-500 text-gray-700'
+                  ? 'border-gray-700 hover:border-orange-500'
+                  : 'border-gray-300 hover:border-orange-500 text-gray-700'
               }`}
             >
               <FileText className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -154,10 +154,10 @@ const Hero = () => {
 
             <button
               onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
-              className={`flex items-center justify-center gap-2 w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 border rounded-xl font-semibold text-sm sm:text-base transition-all duration-300 hover:bg-blue-500/10 ${
+              className={`flex items-center justify-center gap-2 w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 border rounded-xl font-semibold text-sm sm:text-base transition-all duration-300 hover:bg-orange-500/10 ${
                 isDark
-                  ? 'border-gray-700 hover:border-blue-500'
-                  : 'border-gray-300 hover:border-blue-500 text-gray-700'
+                  ? 'border-gray-700 hover:border-orange-500'
+                  : 'border-gray-300 hover:border-orange-500 text-gray-700'
               }`}
             >
               {t.hero.viewProjects}
@@ -190,8 +190,8 @@ const Hero = () => {
               rel="noopener noreferrer"
               className={`p-2.5 sm:p-3 rounded-xl transition-all duration-300 hover:scale-110 ${
                 isDark
-                  ? 'bg-gray-800/50 hover:bg-blue-600'
-                  : 'bg-white shadow-md hover:bg-blue-600 hover:text-white'
+                  ? 'bg-gray-800/50 hover:bg-orange-500'
+                  : 'bg-white shadow-md hover:bg-orange-500 hover:text-ink'
               }`}
               aria-label="LinkedIn"
             >

@@ -35,7 +35,7 @@ const Certifications = () => {
           <motion.div variants={fadeInUp} className="text-center mb-10 sm:mb-16">
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6">
               <span className={isDark ? 'text-gray-400' : 'text-gray-500'}>{t.certifications.titlePrefix}</span>{' '}
-              <span className="text-blue-500">{t.certifications.titleSuffix}</span>
+              <span className="text-orange-700 dark:text-orange-400">{t.certifications.titleSuffix}</span>
             </h2>
             <p className={`text-base sm:text-lg max-w-2xl mx-auto px-2 ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
               {t.certifications.subtitle}
@@ -56,14 +56,14 @@ const Certifications = () => {
                   variants={fadeInUp}
                   className={`p-6 border rounded-2xl transition-all duration-300 hover:scale-105 ${
                     isDark
-                      ? 'bg-gray-900/50 border-gray-800 hover:border-blue-500/50'
-                      : 'bg-white border-gray-200 hover:border-blue-400 shadow-sm hover:shadow-md'
+                      ? 'bg-gray-900/50 border-gray-800 hover:border-orange-500/50'
+                      : 'bg-white border-gray-200 hover:border-orange-400 shadow-sm hover:shadow-md'
                   }`}
                 >
                   {/* Icon & Title */}
                   <div className="flex items-start gap-4 mb-4">
                     <div className={`w-16 h-16 rounded-xl flex items-center justify-center flex-shrink-0 text-2xl ${
-                      isDark ? 'bg-blue-500/10' : 'bg-blue-100'
+                      isDark ? 'bg-orange-500/10' : 'bg-orange-100'
                     }`}>
                       {cert.icon}
                     </div>
@@ -71,7 +71,7 @@ const Certifications = () => {
                       <h3 className={`text-lg sm:text-xl font-bold mb-1 ${isDark ? 'text-gray-100' : 'text-gray-900'}`}>
                         {title}
                       </h3>
-                      <p className={`text-sm font-medium ${isDark ? 'text-blue-400' : 'text-blue-600'}`}>
+                      <p className={`text-sm font-medium ${isDark ? 'text-orange-400' : 'text-orange-700'}`}>
                         {cert.issuer}
                       </p>
                     </div>

@@ -19,11 +19,11 @@ const Footer = () => {
               <img
                 src="/profile-logo.jfif"
                 alt="Andersson Logo"
-                className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl object-cover border-2 border-blue-500"
+                className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl object-cover border-2 border-orange-500"
               />
               <span className="font-bold text-lg sm:text-xl">
                 <span className={isDark ? 'text-gray-100' : 'text-gray-900'}>Andersson</span>
-                <span className={isDark ? 'text-blue-400' : 'text-blue-600'}>.dev</span>
+                <span className={isDark ? 'text-orange-400' : 'text-orange-700'}>.dev</span>
               </span>
             </div>
             <p className={`text-xs sm:text-sm leading-relaxed ${isDark ? 'text-gray-500' : 'text-gray-600'}`}>
@@ -38,7 +38,7 @@ const Footer = () => {
             </h3>
             <div className="space-y-2">
               <a href="/" className={`block transition-colors text-xs sm:text-sm ${
-                isDark ? 'text-gray-400 hover:text-blue-400' : 'text-gray-600 hover:text-blue-600'
+                isDark ? 'text-gray-400 hover:text-orange-400' : 'text-gray-600 hover:text-orange-700'
               }`}>
                 {copy.nav.home}
               </a>
@@ -46,7 +46,7 @@ const Footer = () => {
                 type="button"
                 onClick={() => goToSection('about')}
                 className={`block transition-colors text-xs sm:text-sm ${
-                  isDark ? 'text-gray-400 hover:text-blue-400' : 'text-gray-600 hover:text-blue-600'
+                  isDark ? 'text-gray-400 hover:text-orange-400' : 'text-gray-600 hover:text-orange-700'
                 }`}
               >
                 {copy.nav.about}
@@ -55,7 +55,7 @@ const Footer = () => {
                 type="button"
                 onClick={() => goToSection('coursework')}
                 className={`block transition-colors text-xs sm:text-sm ${
-                  isDark ? 'text-gray-400 hover:text-blue-400' : 'text-gray-600 hover:text-blue-600'
+                  isDark ? 'text-gray-400 hover:text-orange-400' : 'text-gray-600 hover:text-orange-700'
                 }`}
               >
                 {copy.nav.coursework}
@@ -64,7 +64,7 @@ const Footer = () => {
                 type="button"
                 onClick={() => goToSection('projects')}
                 className={`block transition-colors text-xs sm:text-sm ${
-                  isDark ? 'text-gray-400 hover:text-blue-400' : 'text-gray-600 hover:text-blue-600'
+                  isDark ? 'text-gray-400 hover:text-orange-400' : 'text-gray-600 hover:text-orange-700'
                 }`}
               >
                 {copy.nav.projects}
@@ -74,7 +74,7 @@ const Footer = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`block transition-colors text-xs sm:text-sm ${
-                  isDark ? 'text-gray-400 hover:text-blue-400' : 'text-gray-600 hover:text-blue-600'
+                  isDark ? 'text-gray-400 hover:text-orange-400' : 'text-gray-600 hover:text-orange-700'
                 }`}
               >
                 {copy.footer.professionalCV}
@@ -84,7 +84,7 @@ const Footer = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`block transition-colors text-xs sm:text-sm ${
-                  isDark ? 'text-gray-400 hover:text-blue-400' : 'text-gray-600 hover:text-blue-600'
+                  isDark ? 'text-gray-400 hover:text-orange-400' : 'text-gray-600 hover:text-orange-700'
                 }`}
               >
                 {copy.footer.atsCV}
@@ -109,7 +109,7 @@ const Footer = () => {
               <a
                 href={`mailto:${profile.person.email}`}
                 className={`flex items-center gap-2 transition-colors text-xs sm:text-sm ${
-                  isDark ? 'text-gray-400 hover:text-blue-400' : 'text-gray-600 hover:text-blue-600'
+                  isDark ? 'text-gray-400 hover:text-orange-400' : 'text-gray-600 hover:text-orange-700'
                 }`}
               >
                 <Mail className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" />
@@ -131,7 +131,7 @@ const Footer = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`flex items-center gap-2 transition-colors text-xs sm:text-sm ${
-                  isDark ? 'text-gray-400 hover:text-blue-400' : 'text-gray-600 hover:text-blue-600'
+                  isDark ? 'text-gray-400 hover:text-orange-400' : 'text-gray-600 hover:text-orange-700'
                 }`}
               >
                 <Linkedin className="w-3.5 h-3.5 sm:w-4 sm:h-4" />

@@ -31,7 +31,7 @@ const Experience = () => {
           <motion.div variants={fadeInUp} className="text-center mb-10 sm:mb-16">
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6">
               <span className={isDark ? 'text-gray-400' : 'text-gray-500'}>{t.experience.titlePrefix}</span>{' '}
-              <span className="text-blue-500">{t.experience.titleSuffix}</span>
+              <span className="text-orange-700 dark:text-orange-400">{t.experience.titleSuffix}</span>
             </h2>
           </motion.div>
 
@@ -39,7 +39,7 @@ const Experience = () => {
           <div className="relative">
             {/* Vertical line */}
             <div className={`absolute left-4 sm:left-1/2 sm:-translate-x-1/2 top-0 bottom-0 w-1 ${
-              isDark ? 'bg-gradient-to-b from-blue-500/50 to-orange-500/50' : 'bg-gradient-to-b from-blue-400 to-orange-400'
+              isDark ? 'bg-gradient-to-b from-orange-500/50 to-orange-500/50' : 'bg-gradient-to-b from-orange-400 to-orange-400'
             }`}></div>
 
             <ol className="space-y-8 sm:space-y-12">
@@ -57,7 +57,7 @@ const Experience = () => {
                   >
                     {/* Circle marker */}
                     <div className={`absolute left-0 sm:left-1/2 sm:-translate-x-1/2 top-0 sm:top-1/2 sm:-translate-y-1/2 w-10 h-10 rounded-full border-4 ${
-                      isDark ? 'bg-gray-950 border-blue-500' : 'bg-gray-50 border-blue-400'
+                      isDark ? 'bg-gray-950 border-orange-500' : 'bg-gray-50 border-orange-400'
                     } flex items-center justify-center z-10`}>
                       <span className="text-lg" aria-hidden="true">{item.icon}</span>
                     </div>
@@ -73,8 +73,8 @@ const Experience = () => {
                     <div className={`pl-16 ${isEven ? 'sm:order-2 sm:pl-12' : 'sm:order-1 sm:pl-0 sm:pr-12'}`}>
                       <div className={`p-4 sm:p-6 border rounded-2xl transition-colors duration-300 ${
                         isDark
-                          ? 'bg-gray-900/50 border-gray-800 hover:border-blue-500/50'
-                          : 'bg-white border-gray-200 hover:border-blue-400 shadow-sm'
+                          ? 'bg-gray-900/50 border-gray-800 hover:border-orange-500/50'
+                          : 'bg-white border-gray-200 hover:border-orange-400 shadow-sm'
                       }`}>
                         {/* Badges */}
                         {(item.current || item.milestone) && (
@@ -104,7 +104,7 @@ const Experience = () => {
                         <h3 className={`text-lg sm:text-xl font-bold mb-1 ${isDark ? 'text-gray-100' : 'text-gray-900'}`}>
                           {item.title}
                         </h3>
-                        <p className={`text-sm font-medium mb-2 ${isDark ? 'text-blue-400' : 'text-blue-600'}`}>
+                        <p className={`text-sm font-medium mb-2 ${isDark ? 'text-orange-400' : 'text-orange-700'}`}>
                           {item.org}
                         </p>
                         <p className={`text-xs sm:text-sm mb-3 ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>

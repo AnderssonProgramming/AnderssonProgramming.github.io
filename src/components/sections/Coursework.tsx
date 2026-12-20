@@ -37,7 +37,7 @@ const Coursework = () => {
           <motion.div variants={fadeInUp} className="text-center mb-10 sm:mb-16">
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6">
               <span className={isDark ? 'text-gray-400' : 'text-gray-500'}>{t.coursework.titlePrefix}</span>{' '}
-              <span className="text-blue-500">{t.coursework.titleSuffix}</span>
+              <span className="text-orange-700 dark:text-orange-400">{t.coursework.titleSuffix}</span>
             </h2>
             <p className={`text-base sm:text-lg max-w-3xl mx-auto px-2 ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
               {t.coursework.subtitle}
@@ -55,8 +55,8 @@ const Coursework = () => {
                 variants={fadeInUp}
                 className={`p-4 sm:p-5 border rounded-2xl transition-all duration-300 hover:scale-105 ${
                   isDark
-                    ? 'bg-gray-900/50 border-gray-800 hover:border-blue-500/50'
-                    : 'bg-white border-gray-200 hover:border-blue-400 shadow-sm hover:shadow-md'
+                    ? 'bg-gray-900/50 border-gray-800 hover:border-orange-500/50'
+                    : 'bg-white border-gray-200 hover:border-orange-400 shadow-sm hover:shadow-md'
                 }`}
               >
                 {/* Course Name */}
@@ -66,7 +66,7 @@ const Coursework = () => {
 
                 {/* Topics */}
                 <div className="mb-4">
-                  <p className={`text-xs sm:text-sm font-semibold mb-2 ${isDark ? 'text-blue-400' : 'text-blue-600'}`}>
+                  <p className={`text-xs sm:text-sm font-semibold mb-2 ${isDark ? 'text-orange-400' : 'text-orange-700'}`}>
                     Topics:
                   </p>
                   <p className={`text-xs sm:text-sm leading-relaxed ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
@@ -85,8 +85,8 @@ const Coursework = () => {
                         key={idx}
                         className={`px-2 sm:px-2.5 py-1 rounded-md text-[10px] sm:text-xs font-medium ${
                           isDark
-                            ? 'bg-blue-500/10 text-blue-400'
-                            : 'bg-blue-100 text-blue-700'
+                            ? 'bg-orange-500/10 text-orange-400'
+                            : 'bg-orange-100 text-orange-800'
                         }`}
                       >
                         {skill.trim()}
@@ -103,8 +103,8 @@ const Coursework = () => {
                     rel="noopener noreferrer"
                     className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg text-[10px] sm:text-xs font-medium transition-all duration-300 ${
                       isDark
-                        ? 'bg-gray-800 hover:bg-blue-600 text-gray-300 hover:text-white'
-                        : 'bg-gray-100 hover:bg-blue-600 text-gray-700 hover:text-white border border-gray-200 hover:border-blue-600'
+                        ? 'bg-gray-800 hover:bg-orange-500 text-gray-300 hover:text-ink'
+                        : 'bg-gray-100 hover:bg-orange-500 text-gray-700 hover:text-ink border border-gray-200 hover:border-orange-600'
                     }`}
                   >
                     <Github className="w-3 h-3 sm:w-3.5 sm:h-3.5" />

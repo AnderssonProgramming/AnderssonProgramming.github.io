@@ -57,11 +57,11 @@ const Navbar = () => {
             <img
               src="/profile-logo.jfif"
               alt="Andersson Logo"
-              className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl object-cover border-2 border-blue-500"
+              className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl object-cover border-2 border-orange-500"
             />
             <span className="font-bold text-lg sm:text-xl hidden sm:block">
               <span className={isDark ? 'text-gray-100' : 'text-gray-900'}>Andersson</span>
-              <span className="text-blue-600 dark:text-blue-400">.dev</span>
+              <span className="text-orange-700 dark:text-orange-400">.dev</span>
             </span>
           </Link>
 
@@ -72,7 +72,7 @@ const Navbar = () => {
                 <button
                   key={link.name}
                   onClick={() => handleNavClick(link.href)}
-                  className={`text-sm font-medium transition-colors hover:text-blue-600 dark:hover:text-blue-400 ${
+                  className={`text-sm font-medium transition-colors hover:text-orange-700 dark:hover:text-orange-400 ${
                     isDark ? 'text-gray-300' : 'text-gray-600'
                   }`}
                 >
@@ -84,7 +84,7 @@ const Navbar = () => {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`text-sm font-medium transition-colors hover:text-blue-600 dark:hover:text-blue-400 ${
+                  className={`text-sm font-medium transition-colors hover:text-orange-700 dark:hover:text-orange-400 ${
                     isDark ? 'text-gray-300' : 'text-gray-600'
                   }`}
                 >
@@ -94,9 +94,9 @@ const Navbar = () => {
                 <Link
                   key={link.name}
                   to={link.href}
-                  className={`text-sm font-medium transition-colors hover:text-blue-600 dark:hover:text-blue-400 ${
+                  className={`text-sm font-medium transition-colors hover:text-orange-700 dark:hover:text-orange-400 ${
                     location.pathname === link.href 
-                      ? 'text-blue-600 dark:text-blue-400'
+                      ? 'text-orange-700 dark:text-orange-400'
                       : isDark ? 'text-gray-300' : 'text-gray-600'
                   }`}
                 >
@@ -125,7 +125,7 @@ const Navbar = () => {
               target="_blank"
               rel="noopener noreferrer"
               className={`p-2 transition-colors ${
-                isDark ? 'text-gray-400 hover:text-blue-400' : 'text-gray-500 hover:text-blue-600'
+                isDark ? 'text-gray-400 hover:text-orange-400' : 'text-gray-500 hover:text-orange-700'
               }`}
               aria-label="LinkedIn"
             >
@@ -135,7 +135,7 @@ const Navbar = () => {
               href={CV_PATH}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium transition-colors"
+              className="px-4 py-2 bg-orange-500 hover:bg-orange-400 text-ink rounded-lg text-sm font-medium transition-colors"
             >
               {copy.nav.viewCV}
             </a>
@@ -175,7 +175,7 @@ const Navbar = () => {
                       setIsMobileMenuOpen(false);
                       handleNavClick(link.href);
                     }}
-                    className={`transition-colors py-2 text-left hover:text-blue-600 dark:hover:text-blue-400 ${
+                    className={`transition-colors py-2 text-left hover:text-orange-700 dark:hover:text-orange-400 ${
                       isDark ? 'text-gray-300' : 'text-gray-600'
                     }`}
                   >
@@ -188,7 +188,7 @@ const Navbar = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className={`transition-colors py-2 hover:text-blue-600 dark:hover:text-blue-400 ${
+                    className={`transition-colors py-2 hover:text-orange-700 dark:hover:text-orange-400 ${
                       isDark ? 'text-gray-300' : 'text-gray-600'
                     }`}
                   >
@@ -199,7 +199,7 @@ const Navbar = () => {
                     key={link.name}
                     to={link.href}
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className={`transition-colors py-2 hover:text-blue-600 dark:hover:text-blue-400 ${
+                    className={`transition-colors py-2 hover:text-orange-700 dark:hover:text-orange-400 ${
                       isDark ? 'text-gray-300' : 'text-gray-600'
                     }`}
                   >
@@ -224,7 +224,7 @@ const Navbar = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`p-2 transition-colors ${
-                    isDark ? 'text-gray-400 hover:text-blue-400' : 'text-gray-500 hover:text-blue-600'
+                    isDark ? 'text-gray-400 hover:text-orange-400' : 'text-gray-500 hover:text-orange-700'
                   }`}
                   aria-label="LinkedIn"
                 >

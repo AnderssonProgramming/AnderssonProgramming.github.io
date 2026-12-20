@@ -11,7 +11,7 @@ import {
 } from '../lib/splat';
 
 /**
- * The hero's splat figure, lit in the portfolio's blue (the athlete site lights the same cloud
+ * The hero's splat figure, lit in the shared brand orange (the athlete site lights the same cloud
  * orange). Plain WebGL2, no 3D library: the portfolio stays light.
  *
  * - Wide screens only (1360px+): narrower, the centred title would run into it, and on phones the
@@ -168,7 +168,7 @@ function SplatCanvas({ tier }: { tier: Exclude<SplatTier, 'off'> }) {
       gl.uniform1f(uni.time, t);
       gl.uniform1f(uni.scatter, scatter());
       gl.uniform1f(uni.size, height * (tier === 'low' ? 0.03 : 0.022));
-      gl.uniform3fv(uni.tint, hexToRgb(token(dark ? '--brand-blue-500' : '--brand-blue-600')));
+      gl.uniform3fv(uni.tint, hexToRgb(token(dark ? '--brand-orange-500' : '--brand-orange-600')));
       gl.uniform3fv(uni.accent, hexToRgb(token('--brand-orange-500')));
       gl.uniform1f(uni.opacity, dark ? 0.55 : 0.4);
       gl.drawArrays(gl.POINTS, 0, cloud.count);

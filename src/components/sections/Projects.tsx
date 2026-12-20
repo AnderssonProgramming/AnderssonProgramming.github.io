@@ -23,11 +23,11 @@ const ProjectCard = ({ project, isDark }: { project: Project; isDark: boolean })
     className={`group relative overflow-hidden rounded-xl sm:rounded-2xl border transition-all duration-500 hover:scale-[1.02] ${
       project.featured
         ? isDark
-          ? 'border-blue-500/50 bg-gradient-to-br from-blue-900/20 to-orange-900/10'
-          : 'border-blue-400 bg-gradient-to-br from-blue-50 to-orange-50 shadow-lg'
+          ? 'border-orange-500/50 bg-gradient-to-br from-orange-900/20 to-orange-900/10'
+          : 'border-orange-400 bg-gradient-to-br from-orange-50 to-orange-50 shadow-lg'
         : isDark
-          ? 'border-gray-800 bg-gray-900/50 hover:border-blue-500/30'
-          : 'border-gray-200 bg-white shadow-sm hover:border-blue-400 hover:shadow-md'
+          ? 'border-gray-800 bg-gray-900/50 hover:border-orange-500/30'
+          : 'border-gray-200 bg-white shadow-sm hover:border-orange-400 hover:shadow-md'
     }`}
   >
     {/* Featured Badge */}
@@ -45,8 +45,8 @@ const ProjectCard = ({ project, isDark }: { project: Project; isDark: boolean })
       {/* Title */}
       <h3 className={`text-lg sm:text-xl font-bold mb-2 transition-colors ${
         isDark
-          ? 'text-gray-100 group-hover:text-blue-400'
-          : 'text-gray-900 group-hover:text-blue-600'
+          ? 'text-gray-100 group-hover:text-orange-400'
+          : 'text-gray-900 group-hover:text-orange-700'
       }`}>
         {caseStudy ? (
           <Link to={caseStudyPath(project.id)} viewTransition className="focus-visible:outline-none">
@@ -86,7 +86,7 @@ const ProjectCard = ({ project, isDark }: { project: Project; isDark: boolean })
           <Link
             to={caseStudyPath(project.id)}
             viewTransition
-            className="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-[10px] sm:text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white transition-colors"
+            className="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-[10px] sm:text-xs font-semibold bg-orange-500 hover:bg-orange-400 text-ink transition-colors"
           >
             Case study
             <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" aria-hidden="true" />
@@ -100,8 +100,8 @@ const ProjectCard = ({ project, isDark }: { project: Project; isDark: boolean })
             rel="noopener noreferrer"
             className={`flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-[10px] sm:text-xs transition-all duration-300 ${
               isDark
-                ? 'bg-gray-800 hover:bg-blue-600 text-gray-300 hover:text-white'
-                : 'bg-gray-100 hover:bg-blue-600 text-gray-700 hover:text-white border border-gray-200 hover:border-blue-600'
+                ? 'bg-gray-800 hover:bg-orange-500 text-gray-300 hover:text-ink'
+                : 'bg-gray-100 hover:bg-orange-500 text-gray-700 hover:text-ink border border-gray-200 hover:border-orange-600'
             }`}
           >
             {link.url.startsWith('https://github.com/')
@@ -115,7 +115,7 @@ const ProjectCard = ({ project, isDark }: { project: Project; isDark: boolean })
 
     {/* Hover Gradient Effect */}
     <div className={`absolute inset-0 bg-gradient-to-t opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none ${
-      isDark ? 'from-blue-600/5 to-transparent' : 'from-blue-100/50 to-transparent'
+      isDark ? 'from-orange-600/5 to-transparent' : 'from-orange-100/50 to-transparent'
     }`}></div>
   </motion.div>
   );
@@ -172,7 +172,7 @@ const Projects = () => {
           <motion.div variants={fadeInUp} className="text-center mb-10 sm:mb-16">
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6">
               <span className={isDark ? 'text-gray-400' : 'text-gray-500'}>{t.projects.titlePrefix}</span>{' '}
-              <span className="text-blue-500">{t.projects.titleSuffix}</span>
+              <span className="text-orange-700 dark:text-orange-400">{t.projects.titleSuffix}</span>
             </h2>
             <p className={`text-base sm:text-lg max-w-2xl mx-auto px-2 ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
               {t.projects.subtitle}
@@ -191,7 +191,7 @@ const Projects = () => {
                   onClick={() => setViewMode(mode)}
                   className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-colors ${
                     viewMode === mode
-                      ? 'bg-blue-600 text-white'
+                      ? 'bg-orange-500 text-ink'
                       : 'text-gray-700 hover:bg-gray-200 dark:text-gray-300 dark:hover:bg-gray-800'
                   }`}
                 >
@@ -219,8 +219,8 @@ const Projects = () => {
                 className={`px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 ${
                   activeCategory === cat.id
                     ? isDark
-                      ? 'bg-blue-600 text-white'
-                      : 'bg-blue-600 text-white'
+                      ? 'bg-orange-500 text-ink'
+                      : 'bg-orange-500 text-ink'
                     : isDark
                       ? 'bg-gray-800 text-gray-400 hover:bg-gray-700'
                       : 'bg-gray-200 text-gray-600 hover:bg-gray-300'
@@ -257,8 +257,8 @@ const Projects = () => {
               rel="noopener noreferrer"
               className={`inline-flex items-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3 border rounded-xl text-sm sm:text-base transition-all duration-300 ${
                 isDark
-                  ? 'border-gray-700 hover:border-blue-500 text-gray-400 hover:text-white hover:bg-blue-500/10'
-                  : 'border-gray-300 hover:border-blue-500 text-gray-600 hover:text-blue-600 hover:bg-blue-50'
+                  ? 'border-gray-700 hover:border-orange-500 text-gray-400 hover:text-white hover:bg-orange-500/10'
+                  : 'border-gray-300 hover:border-orange-500 text-gray-600 hover:text-orange-700 hover:bg-orange-50'
               }`}
             >
               <Github className="w-4 h-4 sm:w-5 sm:h-5" />

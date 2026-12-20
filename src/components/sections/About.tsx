@@ -16,11 +16,11 @@ const StatCard = ({ label, value, isDark }: { label: string; value: string; isDa
     variants={fadeInUp}
     className={`p-4 sm:p-6 border rounded-2xl transition-all duration-300 text-center ${
       isDark
-        ? 'bg-gray-900/50 border-gray-800 hover:border-blue-500/50'
-        : 'bg-white border-gray-200 hover:border-blue-400 shadow-sm hover:shadow-md'
+        ? 'bg-gray-900/50 border-gray-800 hover:border-orange-500/50'
+        : 'bg-white border-gray-200 hover:border-orange-400 shadow-sm hover:shadow-md'
     }`}
   >
-    <div className="text-3xl sm:text-4xl font-black text-blue-500 mb-2">
+    <div className="text-3xl sm:text-4xl font-black text-orange-700 dark:text-orange-400 mb-2">
       {value}
     </div>
     <div className={`text-xs sm:text-sm font-medium ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
@@ -72,14 +72,14 @@ const About = () => {
           <motion.div variants={fadeInUp} className="text-center mb-10 sm:mb-14">
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold">
               <span className={isDark ? 'text-gray-400' : 'text-gray-500'}>{t.about.titlePrefix}</span>{' '}
-              <span className="text-blue-500">{t.about.titleSuffix}</span>
+              <span className="text-orange-700 dark:text-orange-400">{t.about.titleSuffix}</span>
             </h2>
           </motion.div>
 
           {/* Photo + Bio */}
           <div className="grid grid-cols-1 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-8 sm:gap-12 items-center mb-12 sm:mb-16">
             <motion.figure variants={fadeInUp} className="relative mx-auto w-full max-w-xs md:max-w-none">
-              <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-blue-500/40 via-orange-500/20 to-transparent blur-2xl" aria-hidden="true"></div>
+              <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-orange-500/40 via-orange-500/20 to-transparent blur-2xl" aria-hidden="true"></div>
               <div className={`relative overflow-hidden rounded-3xl border p-1.5 ${
                 isDark ? 'border-gray-800 bg-gray-900/60' : 'border-gray-200 bg-white shadow-lg'
               }`}>
@@ -151,12 +151,12 @@ const About = () => {
                 variants={fadeInUp}
                 className={`p-4 sm:p-6 border rounded-2xl transition-all duration-300 group ${
                   isDark
-                    ? 'bg-gray-900/50 border-gray-800 hover:border-blue-500/50'
-                    : 'bg-white border-gray-200 hover:border-blue-400 shadow-sm hover:shadow-md'
+                    ? 'bg-gray-900/50 border-gray-800 hover:border-orange-500/50'
+                    : 'bg-white border-gray-200 hover:border-orange-400 shadow-sm hover:shadow-md'
                 }`}
               >
                 <div className={`w-12 h-12 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center mb-3 sm:mb-4 group-hover:scale-110 transition-transform ${
-                  isDark ? 'bg-blue-500/10 text-blue-400' : 'bg-blue-100 text-blue-600'
+                  isDark ? 'bg-orange-500/10 text-orange-400' : 'bg-orange-100 text-orange-700'
                 }`}>
                   {skill.icon}
                 </div>
@@ -209,12 +209,12 @@ const About = () => {
               variants={fadeInUp}
               className={`p-6 sm:p-8 border rounded-2xl transition-all duration-300 ${
                 isDark
-                  ? 'bg-gray-900/50 border-gray-800 hover:border-blue-500/50'
-                  : 'bg-white border-gray-200 hover:border-blue-400 shadow-sm'
+                  ? 'bg-gray-900/50 border-gray-800 hover:border-orange-500/50'
+                  : 'bg-white border-gray-200 hover:border-orange-400 shadow-sm'
               }`}
             >
               <div className={`w-14 h-14 rounded-xl flex items-center justify-center mb-4 ${
-                isDark ? 'bg-blue-500/10 text-blue-400' : 'bg-blue-100 text-blue-600'
+                isDark ? 'bg-orange-500/10 text-orange-400' : 'bg-orange-100 text-orange-700'
               }`}>
                 <BookOpen className="w-8 h-8" />
               </div>
@@ -234,8 +234,8 @@ const About = () => {
               variants={fadeInUp}
               className={`p-6 sm:p-8 border rounded-2xl transition-all duration-300 ${
                 isDark
-                  ? 'bg-gray-900/50 border-gray-800 hover:border-blue-500/50'
-                  : 'bg-white border-gray-200 hover:border-blue-400 shadow-sm'
+                  ? 'bg-gray-900/50 border-gray-800 hover:border-orange-500/50'
+                  : 'bg-white border-gray-200 hover:border-orange-400 shadow-sm'
               }`}
             >
               <div className={`w-14 h-14 rounded-xl flex items-center justify-center mb-4 ${

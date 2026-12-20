@@ -18,7 +18,7 @@ const CTA = () => {
 
   return (
     <section className="py-16 sm:py-24 relative overflow-hidden">
-      <div className={`absolute inset-0 ${isDark ? 'bg-gradient-to-r from-blue-600/10 to-orange-500/10' : 'bg-gradient-to-r from-blue-100 to-orange-100'}`}></div>
+      <div className={`absolute inset-0 ${isDark ? 'bg-gradient-to-r from-orange-600/10 to-orange-500/10' : 'bg-gradient-to-r from-orange-100 to-orange-100'}`}></div>
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
         <motion.div
           className="max-w-3xl mx-auto text-center"
@@ -42,7 +42,7 @@ const CTA = () => {
               className={`flex items-center justify-center gap-2 px-6 sm:px-8 py-3 sm:py-4 rounded-xl font-semibold text-sm sm:text-base transition-all duration-300 ${
                 isDark
                   ? 'bg-gray-100 text-gray-950 hover:bg-white'
-                  : 'bg-blue-600 text-white hover:bg-blue-700'
+                  : 'bg-orange-500 text-ink hover:bg-orange-400'
               }`}
             >
               <Download className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -56,7 +56,7 @@ const CTA = () => {
               className={`flex items-center justify-center gap-2 px-6 sm:px-8 py-3 sm:py-4 border rounded-xl font-semibold text-sm sm:text-base transition-all duration-300 ${
                 isDark
                   ? 'border-gray-600 hover:border-gray-100 text-gray-100 hover:bg-gray-800'
-                  : 'border-gray-400 hover:border-blue-600 text-gray-700 hover:text-blue-600 hover:bg-blue-50'
+                  : 'border-gray-400 hover:border-orange-600 text-gray-700 hover:text-orange-700 hover:bg-orange-50'
               }`}
             >
               <FileText className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -68,7 +68,7 @@ const CTA = () => {
               className={`flex items-center justify-center gap-2 px-6 sm:px-8 py-3 sm:py-4 border rounded-xl font-semibold text-sm sm:text-base transition-all duration-300 ${
                 isDark
                   ? 'border-gray-600 hover:border-gray-100 text-gray-100 hover:bg-gray-800'
-                  : 'border-gray-400 hover:border-blue-600 text-gray-700 hover:text-blue-600 hover:bg-blue-50'
+                  : 'border-gray-400 hover:border-orange-600 text-gray-700 hover:text-orange-700 hover:bg-orange-50'
               }`}
             >
               {copied ? (
@@ -90,7 +90,7 @@ const CTA = () => {
               {t.cta.contactDirectly}{' '}
               <a
                 href={`mailto:${profile.person.email}`}
-                className={`font-semibold ${isDark ? 'text-blue-400 hover:text-blue-300' : 'text-blue-600 hover:text-blue-700'}`}
+                className={`font-semibold ${isDark ? 'text-orange-400 hover:text-orange-300' : 'text-orange-700 hover:text-orange-800'}`}
               >
                 {profile.person.email}
               </a>

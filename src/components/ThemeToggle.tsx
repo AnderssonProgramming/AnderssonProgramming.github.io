@@ -11,7 +11,7 @@ const ThemeToggle = () => {
       className={`relative p-2 sm:p-2.5 rounded-lg border transition-all duration-300 hover:scale-105 active:scale-95 ${
         isDark 
           ? 'bg-gray-800/50 hover:bg-gray-700/50 border-gray-700 hover:border-gray-600' 
-          : 'bg-white/90 hover:bg-white border-gray-300 hover:border-blue-400 shadow-sm'
+          : 'bg-white/90 hover:bg-white border-gray-300 hover:border-orange-400 shadow-sm'
       }`}
       aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
     >
@@ -22,7 +22,7 @@ const ThemeToggle = () => {
         transition={{ duration: 0.2 }}
       >
         {isDark ? (
-          <Moon className="w-4 h-4 sm:w-5 sm:h-5 text-blue-400" />
+          <Moon className="w-4 h-4 sm:w-5 sm:h-5 text-orange-400" />
         ) : (
           <Sun className="w-4 h-4 sm:w-5 sm:h-5 text-amber-500" />
         )}
