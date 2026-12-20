@@ -6,6 +6,10 @@ name = "ask-my-cv"
 main = "src/index.ts"
 compatibility_date = "2026-12-01"
 compatibility_flags = ["nodejs_compat"]
+# Served at https://ask-my-cv.anderssonprogramming.workers.dev (the ASK_CV_URL repo variable).
+workers_dev = true
+# No public per-version preview URLs
+preview_urls = false
 
 [vars]
 # Sites allowed to call the worker. Add http://localhost:5173 while developing.
