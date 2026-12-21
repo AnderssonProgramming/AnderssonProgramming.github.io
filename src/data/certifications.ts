@@ -9,6 +9,27 @@ export interface Certification {
 
 export const certifications: Certification[] = [
   {
+    id: 'accenture-reinvention-hackathon',
+    title: 'Reinvention Hackathon 2026 – 1st Place (Team KNET)',
+    issuer: 'Accenture',
+    date: '2026-12',
+    icon: '🏆'
+  },
+  {
+    id: 'agentic-thinking-101',
+    title: 'Agentic Thinking 101',
+    issuer: 'Udacity',
+    date: '2026-12',
+    icon: '🤖'
+  },
+  {
+    id: 'global-ctf-appsec',
+    title: 'Global Capture the Flag Challenge 2026 – Application Security',
+    issuer: 'Accenture',
+    date: '2026-10',
+    icon: '🚩'
+  },
+  {
     id: 'aws-foundations-bundle',
     title: 'Cloud Foundations, Generative AI Foundations, Machine Learning Foundations (3 courses)',
     issuer: 'AWS Academy',
@@ -38,7 +59,7 @@ export const certifications: Certification[] = [
   },
   {
     id: 'aws-architecting',
-    title: 'AWS Academy Cloud Architecting',
+    title: 'AWS Academy Graduate – AWS Academy Cloud Architecting',
     issuer: 'AWS Academy',
     date: '2025-05',
     icon: '🏗️'

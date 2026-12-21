@@ -201,7 +201,8 @@ const ProjectMap = ({ projects }: Props) => {
             onPointerEnter: enter,
             onFocus: enter,
             onBlur: () => setHovered(null),
-            className: `absolute left-0 top-0 flex items-center gap-1.5 whitespace-nowrap rounded-full outline-none focus-visible:ring-2 focus-visible:ring-orange-500 ${
+            // the active node beats the depth z-index draw() sets inline, so a label in front can't cover it
+            className: `absolute left-0 top-0 flex items-center gap-1.5 whitespace-nowrap rounded-full outline-none focus-visible:ring-2 focus-visible:ring-orange-500 data-[state=active]:z-[1000]! ${
               s === 'dim' ? 'text-gray-500 dark:text-gray-400' : ''
             }`,
           };

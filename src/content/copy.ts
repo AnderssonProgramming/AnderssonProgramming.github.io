@@ -107,7 +107,8 @@ export const en = {
       title: 'Honors & Recognition',
       items: [
         { icon: '🌍', title: 'Global Finalist, NASA Space Apps Challenge 2025', detail: 'Top 45 of 18,000+ teams worldwide with ECI Centauri, an AI exoplanet-detection platform' },
-        { icon: '📄', title: 'Co-author & Presenter, WEEF 2026', detail: 'Paper and poster at the World Engineering Education Forum (IFEES & GEDC), Cartagena' },
+        { icon: '🏆', title: '1st Place, Accenture Reinvention Hackathon 2026', detail: 'Team KNET, an AI platform that keeps a Summit\'s knowledge and connections alive after the event' },
+        { icon: '📄', title: 'Co-author & Presenter, WEEF 2026', detail: '"Ensemble Convolutional Neural Network Architecture for Automated Exoplanet Detection", paper and poster at the World Engineering Education Forum (IFEES & GEDC), Cartagena' },
         { icon: '🏛️', title: 'University Committee Member, ACOFI', detail: 'Asociación Colombiana de Facultades de Ingeniería' },
         { icon: '🎓', title: 'Best Academic High School Graduate', detail: 'Gimnasio Corazón de María, Class of 2021' },
       ],
@@ -115,7 +116,7 @@ export const en = {
     education: {
       title: 'B.S. Systems Engineering',
       school: 'Escuela Colombiana de Ingeniería Julio Garavito',
-      period: 'Aug 2022 – Jun 2027 (expected)',
+      period: 'Aug 2022 – Mar 2027 (expected)',
     },
     languages: {
       title: 'Languages',
@@ -200,6 +201,7 @@ export const en = {
       detail: 'Systems Engineering (graduating 2027) · A leading technical university in Colombia, known for its engineering curriculum and research',
     },
     courses: [
+      { id: 'ieti', name: 'Innovation & Entrepreneurship with IT (IETI)', topics: "Porter's Five Forces, Business Model and Value Proposition Canvas, BPM, wireframes, pitching, digital marketing, startup finance", skills: 'Design Thinking, Lean Startup, pitch decks, 36-month financial model, Spring Boot, React, agentic AI', repo: 'https://github.com/AnderssonProgramming/IETI' },
       { id: 'arep', name: 'Enterprise Architecture (AREP)', topics: 'Digital transformation, distributed systems, Docker, microservices, AWS Lambda, security, RAG systems', skills: 'Java, Python, Docker, AWS Lambda, Spring Boot, LangChain, Auth0, REST APIs', repo: 'https://github.com/AnderssonProgramming/AREP' },
       { id: 'arsw', name: 'Software Architecture (ARSW)', topics: 'Concurrency, REST APIs, OAuth 2.0, real-time WebSockets, Azure infrastructure as code', skills: 'Java 21, Spring Boot, React, Terraform, Azure, WebSockets, STOMP, OAuth2', repo: 'https://github.com/AnderssonProgramming/ARSW' },
       { id: 'poob', name: 'Object-Oriented Programming (POOB)', topics: 'OOP fundamentals, design patterns, GUI development with Swing, data structures, persistence', skills: 'Java, Design Patterns, JUnit, Collections, File I/O, Swing', repo: 'https://github.com/AnderssonProgramming/POOB' },
@@ -219,7 +221,7 @@ export const en = {
     titlePrefix: 'Professional',
     titleSuffix: 'Certifications',
     eyebrow: '06 · Credentials',
-    subtitle: 'Industry-recognized credentials in cloud, architecture, databases, and data science.',
+    subtitle: 'Awards and industry-recognized credentials in cloud, application security, AI, databases, and data science.',
   },
 
   // Closing contact section, merged with the footer: the only place the social links live

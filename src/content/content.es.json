@@ -14,6 +14,12 @@
       "position": "Área de Fundamentos de Ingeniería de Software",
       "description": "Continúo mi trabajo como monitor con un enfoque más fuerte en investigación: revisión de literatura, diseño y ejecución de experimentos y documentación de hallazgos en ingeniería de software. Sigo aportando a Modelos y Servicios de Datos (MYSD) y Desarrollo Orientado por Objetos (DOPO), llevando a los proyectos de los estudiantes herramientas y metodologías basadas en evidencia de la investigación y la industria actuales."
     },
+    "knet-hackathon": {
+      "title": "Accenture Reinvention Hackathon 2026 – Primer puesto",
+      "org": "Accenture Colombia",
+      "position": "Arquitectura de IA y backend · Equipo KNET",
+      "description": "Ganamos el primer puesto con KNET (Knowledge Network & Event Technology), una plataforma que mantiene vivos el conocimiento y las conexiones de un Summit corporativo cuando termina el evento. En un equipo de tres new associates de Accenture, lideré la arquitectura de IA y el backend: una API en Express 5 + PostgreSQL con cuentas JWT y Sign In with LinkedIn, un concierge, un simulador de networking y un dossier post-evento con Claude, códigos QR dinámicos firmados, check-in NFC y tiempo real con Server-Sent Events, desplegada en Vercel y Neon con CI."
+    },
     "monitor-fundamentals": {
       "title": "Monitor Académico – Fundamentos de Ingeniería de Software",
       "org": "Escuela Colombiana de Ingeniería Julio Garavito",
@@ -42,13 +48,28 @@
       "title": "Miembro del Comité Universitario de ACOFI",
       "org": "Asociación Colombiana de Facultades de Ingeniería",
       "position": "Miembro del comité",
-      "description": "Miembro activo de la asociación de facultades de ingeniería de Colombia, aportando a iniciativas de educación en ingeniería. Coautor y ponente de un artículo y un póster en WEEF 2026 (IFEES y GEDC) en Cartagena."
+      "description": "Miembro activo de la asociación de facultades de ingeniería de Colombia, aportando a iniciativas de educación en ingeniería. Coautor y ponente del artículo y el póster \"Ensemble Convolutional Neural Network Architecture for Automated Exoplanet Detection\" en WEEF 2026 (IFEES y GEDC), en Cartagena."
     }
   },
   "projects": {
     "eci-centauri": {
       "description": "Sistema de detección de exoplanetas con IA. Interfaz web con visualización 3D de planetas, curvas de luz interactivas, chatbot con Claude y predicciones en tiempo real. Backend en FastAPI con autenticación JWT y un modelo CNN entrenado con datos de Kepler y TESS.",
       "links": [{ "name": "Frontend" }, { "name": "Backend" }, { "name": "Modelo ML" }]
+    },
+    "knet": {
+      "title": "KNET | Ganador del Accenture Reinvention Hackathon",
+      "description": "Plataforma ganadora del primer puesto en el Accenture Reinvention Hackathon 2026 que convierte un Summit corporativo en Evento → Insight → Conexión → Acción. Landing en WebGL guiada por el scroll y un panel del asistente con recinto 3D en VR/AR, concierge y dossier post-evento con Claude, QR dinámico y check-in NFC, misiones gamificadas y sincronización offline, sobre una API en Express 5 + PostgreSQL.",
+      "links": [
+        {
+          "name": "Demo en vivo"
+        },
+        {
+          "name": "Frontend"
+        },
+        {
+          "name": "Backend"
+        }
+      ]
     },
     "agentic-security-auditor": {
       "title": "Auditor de Seguridad Agéntico",
@@ -159,6 +180,102 @@
           "alt": "Dashboard de Exoplanet Hunter AI: curva de tránsito, un exoplaneta 3D girando, una predicción de exoplaneta confirmado con 87 % de confianza, barras de desempeño del modelo y el chat Starburst",
           "caption": "El dashboard de Exoplanet Hunter AI: curva de luz, planeta 3D, predicción con confianza, métricas del modelo y la guía Starburst con Claude.",
           "credit": "Del repositorio frontend del equipo"
+        }
+      ]
+    },
+    "knet": {
+      "summary": "El proyecto ganador del primer puesto en el Accenture Reinvention Hackathon 2026: una plataforma que mantiene trabajando lo que los asistentes aprenden y las personas que conocen en un Summit cuando se apagan las luces.",
+      "context": "Equipo KNET · Accenture Reinvention Hackathon 2026",
+      "role": "Arquitectura de IA y backend",
+      "status": "Primer puesto · en producción en Vercel",
+      "problem": "En la mayoría de los eventos corporativos el networking queda al azar, las charlas son pasivas, los contactos se pierden y lo aprendido se olvida en pocos días. El reto era reinventar la experiencia del Summit con IA, networking e insights en tiempo real.",
+      "approach": [
+        "Una landing guiada por el scroll sobre un motor WebGL propio, sin Three.js: miles de partículas cambian de forma entre escenas y una maqueta 3D del recinto guía a cada asistente a su sala, con VR y AR mediante WebXR.",
+        "Un panel del asistente con ocho secciones: perfil importado de LinkedIn, eventos, un grafo de conocimiento de personas y temas, agenda personalizada, misiones con XP y niveles, un concierge con IA, recompensas para el avatar y un dossier post-evento.",
+        "Una API en Express 5 + PostgreSQL con JWT y refresh tokens rotatorios, Sign In with LinkedIn (OpenID Connect), códigos QR firmados de un solo uso, check-in NFC para los tótems del recinto y Server-Sent Events para cafés y chat en tiempo real.",
+        "Claude impulsa el concierge (RAG ligero que cita la sesión en la que se basa), un simulador de networking y el plan de acción de 30 días del dossier, con salida estructurada validada con zod y solo los datos que cada asistente aceptó compartir."
+      ],
+      "diagram": {
+        "title": "Evento → Insight → Conexión → Acción",
+        "lanes": [
+          {
+            "label": "Evento",
+            "steps": [
+              {
+                "label": "Check-in NFC · QR",
+                "note": "tótems y códigos firmados"
+              },
+              {
+                "label": "Misiones",
+                "note": "libro de XP sin duplicados"
+              }
+            ]
+          },
+          {
+            "label": "Plataforma",
+            "steps": [
+              {
+                "label": "API Express 5",
+                "note": "JWT · LinkedIn OIDC · zod"
+              },
+              {
+                "label": "PostgreSQL",
+                "note": "Neon · consentimientos encadenados"
+              },
+              {
+                "label": "SSE",
+                "note": "LISTEN/NOTIFY entre instancias"
+              }
+            ]
+          },
+          {
+            "label": "Insight",
+            "steps": [
+              {
+                "label": "Claude",
+                "note": "concierge · simulador · dossier"
+              },
+              {
+                "label": "Dossier PDF",
+                "note": "ideas, contactos, plan de 30 días"
+              }
+            ]
+          }
+        ]
+      },
+      "decisions": [
+        {
+          "title": "Offline primero",
+          "body": "Si la API no responde, el panel sigue funcionando con localStorage y encola misiones, check-ins, cafés y mensajes; al volver la conexión los reenvía en orden sin sumar la XP dos veces."
+        },
+        {
+          "title": "El consentimiento como dato",
+          "body": "Cada consentimiento es una cadena de hashes SHA-256 de solo inserción en el navegador y en el servidor; la API responde 409 hasta que se acepte la nueva versión legal, y «Revocar y borrar mis datos» cumple la Ley 1581."
+        },
+        {
+          "title": "Pocas dependencias",
+          "body": "El motor 3D, el generador de PDF y el traductor ES/EN en vivo son propios; el frontend solo depende en ejecución de React, un generador y un lector de QR."
+        }
+      ],
+      "outcome": [
+        "Primer puesto en el Accenture Reinvention Hackathon 2026.",
+        "Desplegado en Vercel con la base de datos en Neon; cada push a main ejecuta lint, pruebas unitarias, pruebas end-to-end con Playwright contra un backend simulado y uno real, y las migraciones de la base de datos."
+      ],
+      "media": [
+        {
+          "alt": "Landing de KNET: el título dice que el conocimiento de un Summit no debería apagarse cuando se apagan las luces, junto a un auditorio ilustrado sobre un fondo 3D de partículas",
+          "caption": "La landing guiada por el scroll, dibujada con un motor WebGL propio: miles de partículas cambian de forma en cada sección.",
+          "credit": "Del repositorio de KNET, diciembre de 2026"
+        },
+        {
+          "alt": "Panel del asistente de KNET, sección Mi red: filtros de clientes, expertos, speakers y partners junto a la credencial QR firmada del asistente",
+          "caption": "Mi red: a quién conocer y por qué, y una credencial QR que el servidor firma y renueva cada pocos segundos.",
+          "credit": "Del repositorio de KNET, diciembre de 2026"
+        },
+        {
+          "alt": "Sección Dossier de KNET: un borrador en vivo con la XP total, las sesiones con check-in, las conexiones y las acciones del plan de 30 días, y un botón para generar el dossier final",
+          "caption": "El dossier post-Summit: Claude convierte lo que hizo cada asistente en ideas, contactos y un plan de 30 días, descargable en PDF.",
+          "credit": "Del repositorio de KNET, diciembre de 2026"
         }
       ]
     },

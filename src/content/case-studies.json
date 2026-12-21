@@ -88,6 +88,112 @@
       ]
     },
     {
+      "id": "knet",
+      "summary": "The first-place project at the Accenture Reinvention Hackathon 2026: a platform that keeps what attendees learn and who they meet at a Summit working after the lights go off.",
+      "context": "Team KNET · Accenture Reinvention Hackathon 2026",
+      "role": "AI architecture and backend",
+      "status": "1st place · live on Vercel",
+      "problem": "At most corporate events networking is left to chance, talks are passive, contacts get lost and what people learned fades within days. The challenge was to reinvent the Summit experience with AI, networking and real-time insight.",
+      "approach": [
+        "A scroll-driven landing on a hand-written WebGL engine, with no Three.js: thousands of particles morph between scenes, and a 3D venue model guides attendees to their room, with VR and AR through WebXR.",
+        "An attendee panel with eight sections: profile imported from LinkedIn, events, a knowledge graph of people and topics, a personalised agenda, missions with XP and levels, an AI concierge, avatar rewards and a post-event dossier.",
+        "An Express 5 + PostgreSQL API with JWT and rotating refresh tokens, Sign In with LinkedIn (OpenID Connect), signed single-use QR codes, NFC check-in for venue totems and Server-Sent Events for real-time coffee invites and chat.",
+        "Claude powers the concierge (lightweight RAG that cites the session it draws on), a networking simulator and the 30-day action plan in the dossier, with structured output validated by zod and only the data each attendee agreed to share."
+      ],
+      "diagram": {
+        "title": "Event → Insight → Connection → Action",
+        "lanes": [
+          {
+            "label": "Event",
+            "steps": [
+              {
+                "label": "NFC · QR check-in",
+                "note": "totems and signed codes"
+              },
+              {
+                "label": "Missions",
+                "note": "XP ledger, no double counting"
+              }
+            ]
+          },
+          {
+            "label": "Platform",
+            "steps": [
+              {
+                "label": "Express 5 API",
+                "note": "JWT · LinkedIn OIDC · zod"
+              },
+              {
+                "label": "PostgreSQL",
+                "note": "Neon · hash-chained consents"
+              },
+              {
+                "label": "SSE",
+                "note": "LISTEN/NOTIFY across instances"
+              }
+            ]
+          },
+          {
+            "label": "Insight",
+            "steps": [
+              {
+                "label": "Claude",
+                "note": "concierge · simulator · dossier"
+              },
+              {
+                "label": "Dossier PDF",
+                "note": "ideas, contacts, 30-day plan"
+              }
+            ]
+          }
+        ]
+      },
+      "decisions": [
+        {
+          "title": "Offline first",
+          "body": "If the API is unreachable the panel keeps working on localStorage and queues missions, check-ins, coffees and messages, then replays them in order when the connection returns, without awarding XP twice."
+        },
+        {
+          "title": "Consent as data",
+          "body": "Every consent is an insert-only SHA-256 hash chain on the browser and the server, the API blocks with 409 until a new legal version is accepted, and \"revoke and delete my data\" follows Colombia's Law 1581."
+        },
+        {
+          "title": "Few dependencies",
+          "body": "The 3D engine, the PDF generator and the live ES/EN translator are written in-house; the frontend ships with React, a QR encoder and a QR reader as its only runtime dependencies."
+        }
+      ],
+      "outcome": [
+        "Won first place at the Accenture Reinvention Hackathon 2026.",
+        "Deployed on Vercel with the database on Neon; every push to main runs lint, unit tests, Playwright end-to-end tests against a mocked and a real backend, and database migrations."
+      ],
+      "media": [
+        {
+          "src": "/projects/knet-hero.webp",
+          "width": 1366,
+          "height": 768,
+          "alt": "KNET landing page: the headline says a Summit's knowledge should not switch off when the lights do, next to an illustrated auditorium on a 3D particle background",
+          "caption": "The scroll-driven landing, drawn on a hand-written WebGL engine: thousands of particles reshape themselves for every section.",
+          "credit": "From the KNET repository, December 2026"
+        },
+        {
+          "src": "/projects/knet-network.webp",
+          "width": 1366,
+          "height": 768,
+          "alt": "KNET attendee panel, My Network section: filters for clients, experts, speakers and partners beside a signed QR credential for the attendee",
+          "caption": "My Network: who to meet and why, plus a QR credential the server signs and renews every few seconds.",
+          "credit": "From the KNET repository, December 2026"
+        },
+        {
+          "src": "/projects/knet-dossier.webp",
+          "width": 1366,
+          "height": 768,
+          "alt": "KNET Dossier section: a live draft with total XP, sessions checked in, connections and 30-day plan actions, and a button to generate the final dossier",
+          "caption": "The post-Summit dossier: Claude turns what each attendee did into ideas, contacts and a 30-day plan, downloadable as a PDF.",
+          "credit": "From the KNET repository, December 2026"
+        }
+      ]
+    },
+    {
       "id": "agentic-security-auditor",
       "summary": "A LangGraph multi-agent pipeline that scans, triages, patches and re-validates a Node.js repository, and only lets a deploy through when the commit is clean.",
       "context": "Multi-agent system · LangGraph + Claude",
