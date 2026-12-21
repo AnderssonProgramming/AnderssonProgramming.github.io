@@ -18,14 +18,14 @@ const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers
 
 const ndjson = (...events: object[]) => events.map((e) => JSON.stringify(e)).join('\n') + '\n'
 
-async function enable(page: Page, handler: (route: Route) => Promise<void> | void) {
+async function enable(page: Page, handler: (route: Route) => Promise<void> | void, path = '/') {
   await page.addInitScript((url) => {
     window.__askCvUrl = url
   }, ENDPOINT)
   await page.route(ENDPOINT, (route) =>
     route.request().method() === 'OPTIONS' ? route.fulfill({ status: 204, headers: CORS }) : handler(route),
   )
-  await page.goto('/')
+  await page.goto(path)
 }
 
 const launcher = (page: Page) => page.getByRole('button', { name: 'Ask my CV' })
@@ -132,3 +132,31 @@ for (const scheme of ['dark', 'light'] as const) {
     expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([])
   })
 }
+
+// Real visitors have smooth scrolling on (the suite defaults to reduced motion, which turns it off)
+test('the panel stays below the navbar and its answers scroll with the mouse wheel', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'mouse wheel')
+  test.setTimeout(60_000)
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.setViewportSize({ width: 1366, height: 620 })
+  const long = Array.from({ length: 40 }, (_, i) => `Line ${i + 1} of a long answer.`).join('\n')
+  await enable(page, (route) =>
+    route.fulfill({ headers: { ...CORS, 'Content-Type': 'application/x-ndjson' }, body: ndjson({ text: long }, { done: true, stop: 'end_turn' }) }),
+    '/?scene=off',
+  )
+  await launcher(page).click()
+  await dialog(page).getByRole('button', { name: 'Which projects use Spring Boot?' }).click()
+  await expect(answers(page).last()).toContainText('Line 40')
+
+  const nav = await page.locator('header').first().boundingBox()
+  const panel = await dialog(page).boundingBox()
+  expect(panel!.y).toBeGreaterThanOrEqual(nav!.y + nav!.height)
+
+  const list = dialog(page).getByRole('list', { name: 'Conversation' })
+  await list.evaluate((el) => (el.scrollTop = 0))
+  const pageY = await page.evaluate(() => scrollY)
+  await list.hover()
+  await page.mouse.wheel(0, 400)
+  await expect.poll(() => list.evaluate((el) => el.scrollTop)).toBeGreaterThan(100)
+  expect(await page.evaluate(() => scrollY)).toBe(pageY)
+})

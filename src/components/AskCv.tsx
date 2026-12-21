@@ -155,7 +155,7 @@ const AskCv = () => {
               close();
             }
           }}
-          className="fixed z-40 inset-x-2 bottom-20 sm:inset-x-auto sm:right-6 sm:bottom-24 sm:w-[24rem] max-h-[min(36rem,calc(100dvh-7rem))] flex flex-col rounded-2xl border shadow-2xl bg-white text-gray-900 border-gray-200 dark:bg-gray-900 dark:text-gray-100 dark:border-gray-700"
+          className="fixed z-40 inset-x-2 bottom-20 sm:inset-x-auto sm:right-6 sm:bottom-24 sm:w-[22rem] max-h-[min(30rem,calc(100dvh-13rem))] flex flex-col rounded-2xl border shadow-2xl bg-white text-gray-900 border-gray-200 dark:bg-gray-900 dark:text-gray-100 dark:border-gray-700"
         >
           <div className="flex items-start justify-between gap-3 px-4 pt-4 pb-3 border-b border-gray-200 dark:border-gray-700">
             <div>
@@ -172,7 +172,7 @@ const AskCv = () => {
             </button>
           </div>
 
-          <ol ref={log} aria-label={t.conversation} className="flex-1 overflow-y-auto px-4 py-3 space-y-3 min-h-[8rem]">
+          <ol ref={log} data-lenis-prevent aria-label={t.conversation} className="flex-1 overflow-y-auto px-4 py-3 space-y-3 min-h-[8rem]">
             {turns.length === 0 && (
               <li className="list-none">
                 <p className="text-sm mb-2 text-gray-600 dark:text-gray-400">{t.tryAsking}</p>
