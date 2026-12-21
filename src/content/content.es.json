@@ -261,7 +261,23 @@
         "Primer puesto en el Accenture Reinvention Hackathon 2026.",
         "Desplegado en Vercel con la base de datos en Neon; cada push a main ejecuta lint, pruebas unitarias, pruebas end-to-end con Playwright contra un backend simulado y uno real, y las migraciones de la base de datos."
       ],
-      "media": []
+      "media": [
+        {
+          "alt": "Landing de KNET: el título dice que el conocimiento de un Summit no debería apagarse cuando se apagan las luces, junto a un auditorio ilustrado sobre un fondo 3D de partículas",
+          "caption": "La landing guiada por el scroll, dibujada con un motor WebGL propio: miles de partículas cambian de forma en cada sección.",
+          "credit": "Del repositorio de KNET, diciembre de 2026"
+        },
+        {
+          "alt": "Panel del asistente de KNET, sección Mi red: filtros de clientes, expertos, speakers y partners junto a la credencial QR firmada del asistente",
+          "caption": "Mi red: a quién conocer y por qué, y una credencial QR que el servidor firma y renueva cada pocos segundos.",
+          "credit": "Del repositorio de KNET, diciembre de 2026"
+        },
+        {
+          "alt": "Sección Dossier de KNET: un borrador en vivo con la XP total, las sesiones con check-in, las conexiones y las acciones del plan de 30 días, y un botón para generar el dossier final",
+          "caption": "El dossier post-Summit: Claude convierte lo que hizo cada asistente en ideas, contactos y un plan de 30 días, descargable en PDF.",
+          "credit": "Del repositorio de KNET, diciembre de 2026"
+        }
+      ]
     },
     "agentic-security-auditor": {
       "summary": "Un pipeline multiagente en LangGraph que escanea, prioriza, parcha y revalida un repositorio Node.js, y solo deja pasar un despliegue cuando el commit está limpio.",

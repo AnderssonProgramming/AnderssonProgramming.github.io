@@ -18,7 +18,7 @@ export const certifications: Certification[] = [
   {
     id: 'agentic-thinking-101',
     title: 'Agentic Thinking 101',
-    issuer: 'Accenture',
+    issuer: 'Udacity',
     date: '2026-12',
     icon: '🤖'
   },

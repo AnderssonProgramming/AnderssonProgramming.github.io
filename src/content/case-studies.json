@@ -166,7 +166,32 @@
         "Won first place at the Accenture Reinvention Hackathon 2026.",
         "Deployed on Vercel with the database on Neon; every push to main runs lint, unit tests, Playwright end-to-end tests against a mocked and a real backend, and database migrations."
       ],
-      "media": []
+      "media": [
+        {
+          "src": "/projects/knet-hero.webp",
+          "width": 1366,
+          "height": 768,
+          "alt": "KNET landing page: the headline says a Summit's knowledge should not switch off when the lights do, next to an illustrated auditorium on a 3D particle background",
+          "caption": "The scroll-driven landing, drawn on a hand-written WebGL engine: thousands of particles reshape themselves for every section.",
+          "credit": "From the KNET repository, December 2026"
+        },
+        {
+          "src": "/projects/knet-network.webp",
+          "width": 1366,
+          "height": 768,
+          "alt": "KNET attendee panel, My Network section: filters for clients, experts, speakers and partners beside a signed QR credential for the attendee",
+          "caption": "My Network: who to meet and why, plus a QR credential the server signs and renews every few seconds.",
+          "credit": "From the KNET repository, December 2026"
+        },
+        {
+          "src": "/projects/knet-dossier.webp",
+          "width": 1366,
+          "height": 768,
+          "alt": "KNET Dossier section: a live draft with total XP, sessions checked in, connections and 30-day plan actions, and a button to generate the final dossier",
+          "caption": "The post-Summit dossier: Claude turns what each attendee did into ideas, contacts and a 30-day plan, downloadable as a PDF.",
+          "credit": "From the KNET repository, December 2026"
+        }
+      ]
     },
     {
       "id": "agentic-security-auditor",
