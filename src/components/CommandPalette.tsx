@@ -135,7 +135,7 @@ const CommandPalette = () => {
         />
         <kbd className="hidden sm:inline rounded border border-gray-300 px-1.5 py-0.5 font-mono text-[10px] text-gray-500 dark:border-gray-700">Esc</kbd>
       </div>
-      <ul id={listId} role="listbox" aria-label={t.palette.title} className="max-h-[50vh] overflow-y-auto p-2">
+      <ul id={listId} data-lenis-prevent role="listbox" aria-label={t.palette.title} className="max-h-[50vh] overflow-y-auto p-2">
         {results.length === 0 && <li className="px-3 py-6 text-center text-sm text-gray-600 dark:text-gray-400">{t.palette.empty}</li>}
         {results.map((cmd, i) => {
           const Icon = ICONS[cmd.icon];

@@ -69,3 +69,17 @@ test('command palette: Ctrl+K opens it and Enter runs a command', async ({ page,
   await expect(dialog).toBeHidden()
   await expect(page.locator('#certifications')).toBeInViewport({ timeout: 5000 })
 })
+
+test('command palette: the list scrolls with the mouse wheel', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'mouse wheel')
+  test.setTimeout(60_000)
+  // smooth scrolling is on for real visitors; it must not swallow the wheel inside the dialog
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('/?scene=off')
+  await page.keyboard.press('Control+k')
+  const list = page.getByRole('dialog', { name: 'Command menu' }).getByRole('listbox')
+  await expect(list).toBeVisible()
+  await list.hover()
+  await page.mouse.wheel(0, 300)
+  await expect.poll(() => list.evaluate((el) => el.scrollTop)).toBeGreaterThan(50)
+})
