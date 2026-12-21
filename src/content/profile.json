@@ -26,6 +26,12 @@
       "rank": 45,
       "teams": "18,000+",
       "team": "ECI Centauri"
+    },
+    "reinventionHackathon": {
+      "year": 2026,
+      "place": 1,
+      "team": "KNET",
+      "org": "Accenture"
     }
   },
   "experience": [
@@ -52,6 +58,18 @@
       "milestone": false,
       "icon": "🔬",
       "description": "Continuing my Teaching Assistant work with a stronger focus on research: reviewing literature, designing and running experiments, and documenting findings in software engineering. I still contribute to Data Models and Services (MYSD) and Object-Oriented Development (DOPO), bringing evidence-based tools and methodologies from current research and industry practice into student projects."
+    },
+    {
+      "id": "knet-hackathon",
+      "title": "Accenture Reinvention Hackathon 2026 – 1st Place",
+      "org": "Accenture Colombia",
+      "position": "AI Architecture & Backend · Team KNET",
+      "start": "2026-11",
+      "end": "2026-12",
+      "current": false,
+      "milestone": true,
+      "icon": "🏆",
+      "description": "Won first place with KNET (Knowledge Network & Event Technology), a platform that keeps a corporate Summit's knowledge and connections alive after the event. On a team of three Accenture new associates, I led the AI architecture and the backend: an Express 5 + PostgreSQL API with JWT accounts and Sign In with LinkedIn, a Claude-powered concierge, networking simulator and post-event dossier, signed dynamic QR codes, NFC check-in and real-time updates over Server-Sent Events, deployed on Vercel and Neon with CI."
     },
     {
       "id": "monitor-fundamentals",
@@ -111,7 +129,7 @@
       "current": true,
       "milestone": false,
       "icon": "🏛️",
-      "description": "Active member of Colombia's engineering faculty association, contributing to engineering education initiatives. Co-authored and presented a paper and poster at WEEF 2026 (IFEES & GEDC) in Cartagena."
+      "description": "Active member of Colombia's engineering faculty association, contributing to engineering education initiatives. Co-authored and presented the paper and poster \"Ensemble Convolutional Neural Network Architecture for Automated Exoplanet Detection\" at WEEF 2026 (IFEES & GEDC) in Cartagena."
     }
   ],
   "projects": [
@@ -147,6 +165,42 @@
       ],
       "ghStars": 3,
       "description": "AI-powered exoplanet detection system. Web interface with 3D planet visualization, interactive light curves, Claude AI chatbot, and real-time predictions. FastAPI backend with JWT authentication and CNN model trained with Kepler and TESS data."
+    },
+    {
+      "id": "knet",
+      "title": "KNET | Accenture Reinvention Hackathon Winner",
+      "category": "fullstack",
+      "featured": true,
+      "caseStudy": true,
+      "icon": "🏆",
+      "tags": [
+        "React 19",
+        "Node.js",
+        "Express 5",
+        "PostgreSQL",
+        "Claude API",
+        "WebGL",
+        "WebXR",
+        "SSE",
+        "Playwright",
+        "Vercel"
+      ],
+      "links": [
+        {
+          "name": "Live Demo",
+          "url": "https://knet-frontend.vercel.app"
+        },
+        {
+          "name": "Frontend",
+          "url": "https://github.com/KNET-Team-Acc/knet-frontend"
+        },
+        {
+          "name": "Backend",
+          "url": "https://github.com/KNET-Team-Acc/knet-backend"
+        }
+      ],
+      "ghStars": 0,
+      "description": "First-place platform at the Accenture Reinvention Hackathon 2026 that turns a corporate Summit into Event → Insight → Connection → Action. A scroll-driven WebGL landing and an attendee panel with a 3D venue in VR/AR, Claude-powered concierge and post-event dossier, dynamic QR and NFC check-in, gamified missions and offline-first sync, on an Express 5 + PostgreSQL API."
     },
     {
       "id": "agentic-security-auditor",

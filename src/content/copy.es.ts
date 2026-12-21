@@ -95,7 +95,8 @@ export const esCopy: Copy = {
       title: 'Reconocimientos',
       items: [
         { icon: '🌍', title: 'Finalista Global, NASA Space Apps Challenge 2025', detail: 'Top 45 entre más de 18.000 equipos del mundo con ECI Centauri, una plataforma de detección de exoplanetas con IA' },
-        { icon: '📄', title: 'Coautor y ponente, WEEF 2026', detail: 'Artículo y póster en el World Engineering Education Forum (IFEES y GEDC), Cartagena' },
+        { icon: '🏆', title: 'Primer puesto, Accenture Reinvention Hackathon 2026', detail: 'Equipo KNET, una plataforma con IA que mantiene vivos el conocimiento y las conexiones de un Summit cuando termina' },
+        { icon: '📄', title: 'Coautor y ponente, WEEF 2026', detail: '"Ensemble Convolutional Neural Network Architecture for Automated Exoplanet Detection", artículo y póster en el World Engineering Education Forum (IFEES y GEDC), Cartagena' },
         { icon: '🏛️', title: 'Miembro del Comité Universitario, ACOFI', detail: 'Asociación Colombiana de Facultades de Ingeniería' },
         { icon: '🎓', title: 'Mejor Bachiller Académico', detail: 'Gimnasio Corazón de María, promoción 2021' },
       ],
@@ -103,7 +104,7 @@ export const esCopy: Copy = {
     education: {
       title: 'Ingeniería de Sistemas',
       school: 'Escuela Colombiana de Ingeniería Julio Garavito',
-      period: 'Ago 2022 – Jun 2027 (esperado)',
+      period: 'Ago 2022 – Mar 2027 (esperado)',
     },
     languages: {
       title: 'Idiomas',
@@ -188,6 +189,7 @@ export const esCopy: Copy = {
       detail: 'Ingeniería de Sistemas (grado en 2027) · Una universidad técnica líder en Colombia, reconocida por su currículo de ingeniería y su investigación',
     },
     courses: [
+      { id: 'ieti', name: 'Innovación y Emprendimiento con TI (IETI)', topics: 'Cinco fuerzas de Porter, Business Model Canvas y Value Proposition Canvas, BPM, wireframes, pitch, marketing digital, finanzas de startups', skills: 'Design Thinking, Lean Startup, pitch decks, modelo financiero a 36 meses, Spring Boot, React, IA agéntica', repo: 'https://github.com/AnderssonProgramming/IETI' },
       { id: 'arep', name: 'Arquitecturas Empresariales (AREP)', topics: 'Transformación digital, sistemas distribuidos, Docker, microservicios, AWS Lambda, seguridad, sistemas RAG', skills: 'Java, Python, Docker, AWS Lambda, Spring Boot, LangChain, Auth0, APIs REST', repo: 'https://github.com/AnderssonProgramming/AREP' },
       { id: 'arsw', name: 'Arquitectura de Software (ARSW)', topics: 'Concurrencia, APIs REST, OAuth 2.0, WebSockets en tiempo real, infraestructura como código en Azure', skills: 'Java 21, Spring Boot, React, Terraform, Azure, WebSockets, STOMP, OAuth2', repo: 'https://github.com/AnderssonProgramming/ARSW' },
       { id: 'poob', name: 'Programación Orientada a Objetos (POOB)', topics: 'Fundamentos de POO, patrones de diseño, interfaces gráficas con Swing, estructuras de datos, persistencia', skills: 'Java, patrones de diseño, JUnit, colecciones, manejo de archivos, Swing', repo: 'https://github.com/AnderssonProgramming/POOB' },
@@ -207,7 +209,7 @@ export const esCopy: Copy = {
     titlePrefix: 'Certificaciones',
     titleSuffix: 'profesionales',
     eyebrow: '06 · Credenciales',
-    subtitle: 'Credenciales reconocidas por la industria en cloud, arquitectura, bases de datos y ciencia de datos.',
+    subtitle: 'Premios y credenciales reconocidas por la industria en cloud, seguridad de aplicaciones, IA, bases de datos y ciencia de datos.',
   },
 
   contact: {
