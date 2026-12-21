@@ -13,6 +13,7 @@
 import Anthropic from '@anthropic-ai/sdk';
 import profile from '../../src/content/profile.json';
 import caseStudies from '../../src/content/case-studies.json';
+import { certifications } from '../../src/data/certifications.ts';
 import { buildSystemPrompt, corsHeaders, parseChat, parseOrigins, RateLimiter } from './core';
 
 export interface Env {
@@ -24,7 +25,7 @@ export interface Env {
 
 const MODEL = 'claude-opus-5-5';
 // Built once per isolate; identical on every request so the prompt cache keeps hitting.
-const SYSTEM = buildSystemPrompt(profile, caseStudies);
+const SYSTEM = buildSystemPrompt(profile, caseStudies, certifications);
 
 const perMinute = new RateLimiter(8, 60_000);
 const perDay = new RateLimiter(80, 86_400_000);

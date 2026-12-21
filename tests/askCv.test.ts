@@ -2,14 +2,16 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import profile from '../src/content/profile.json' with { type: 'json' };
 import caseStudies from '../src/content/case-studies.json' with { type: 'json' };
+import { certifications } from '../src/data/certifications.ts';
 import { buildSystemPrompt, corsHeaders, LIMITS, parseChat, parseOrigins, RateLimiter } from '../worker/src/core.ts';
 
 test('the system prompt carries the site content and nothing that varies', () => {
-  const a = buildSystemPrompt(profile, caseStudies);
-  const b = buildSystemPrompt(profile, caseStudies);
+  const a = buildSystemPrompt(profile, caseStudies, certifications);
+  const b = buildSystemPrompt(profile, caseStudies, certifications);
   assert.equal(a, b, 'identical between calls, so the prompt cache hits');
   assert.ok(a.includes(profile.person.fullName));
   for (const study of caseStudies.caseStudies) assert.ok(a.includes(study.summary), study.id);
+  for (const cert of certifications) assert.ok(a.includes(cert.title) && a.includes(cert.issuer), cert.id);
   assert.ok(!a.includes('$comment'), 'editor notes are stripped');
 });
 
