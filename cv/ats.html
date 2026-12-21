@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<!-- ATS-friendly CV: one column, real text, no photo or icons. Rendered to public/Andersson_Sanchez_CV_ATS.pdf by scripts/build-cv.mjs -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Andersson David Sánchez Méndez – CV (ATS)</title>
+<style>
+  @page { size: Letter; margin: 0.55in 0.6in 0.5in; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-family: Calibri, 'Segoe UI', Arial, sans-serif; font-size: 10.4pt; color: #111; line-height: 1.22; }
+  header { text-align: center; }
+  h1 { font-size: 17pt; color: #1f3864; letter-spacing: 0.2px; }
+  .sub { font-size: 11.5pt; margin-top: 2px; }
+  .contact { margin-top: 2px; }
+  .contact a, .links { color: #2f5496; text-decoration: none; }
+  h2 { font-size: 11.5pt; color: #1f3864; text-transform: uppercase; border-bottom: 1.3px solid #1f3864; padding-bottom: 1px; margin: 11px 0 5px; }
+  .row { display: flex; justify-content: space-between; gap: 12px; font-weight: 700; margin-top: 6px; break-inside: avoid; }
+  .row span:last-child { font-weight: 400; white-space: nowrap; }
+  .org { font-style: italic; }
+  ul { margin: 2px 0 0 20px; }
+  li { margin-top: 1px; }
+  .skills p { margin-top: 1px; }
+  section { break-inside: auto; }
+  .item { break-inside: avoid; }
+</style>
+</head>
+<body>
+<header>
+  <h1>ANDERSSON DAVID SÁNCHEZ MÉNDEZ</h1>
+  <p class="sub">Full-Stack Developer | QA Engineer | Cloud &amp; DevOps</p>
+  <p class="contact">Bogotá, Colombia | +57 323 810 6575 | anderssondavidsanchez@gmail.com</p>
+  <p class="contact"><a href="https://www.linkedin.com/in/anderssonsm">linkedin.com/in/anderssonsm</a> | <a href="https://github.com/AnderssonProgramming">github.com/AnderssonProgramming</a> | <a href="https://anderssonprogramming.github.io/">anderssonprogramming.github.io</a></p>
+</header>
+
+<section>
+  <h2>Professional Summary</h2>
+  <p>Bilingual Systems Engineering student (English C1) and Custom Software Engineering Associate at Accenture, focused on software engineering, quality assurance, DevOps and artificial intelligence. Currently doing QA for business processes on the BBVA project. Hands-on experience building full-stack and cloud-native applications with Java, TypeScript, Python, React, Node.js, NestJS, FastAPI, Docker, Terraform, Azure and AWS, applying SDLC, Scrum and CI/CD practices. First place at the Accenture Reinvention Hackathon 2026, Global Finalist in the NASA Space Apps Challenge 2025 (top 45 of 18,000+ teams), co-author of a paper presented at WEEF 2026, member of the ACOFI University Committee, and Research Assistant in software engineering at ECI after three academic monitor roles.</p>
+</section>
+
+<section>
+  <h2>Work Experience</h2>
+  <div class="item">
+    <p class="row"><span>Custom Software Engineering Associate – QA Support</span><span>Jul 2026 – Present</span></p>
+    <p class="org">Accenture | BBVA Project | Bogotá, Colombia</p>
+    <ul>
+      <li>Perform quality assurance for multiple business processes using CAP and Bonita for process administration and BPM workflow management across Community and Enterprise environments.</li>
+      <li>Analyze, design and execute test cases across the end-to-end transactional flow to validate process quality and system behavior.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <p class="row"><span>Research Assistant – Software Engineering</span><span>Oct 2026 – Present</span></p>
+    <p class="org">Escuela Colombiana de Ingeniería Julio Garavito | Bogotá, Colombia</p>
+    <ul>
+      <li>Support research initiatives in the Software Engineering Foundations area by reviewing literature, designing and running experiments, and documenting findings.</li>
+      <li>Keep contributing to Data Models and Services (MYSD) and Object-Oriented Development (DOPO), bringing evidence-based tools and methodologies from current research and industry practice into student projects.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <p class="row"><span>Academic Monitor – Fundamentals of Software Engineering</span><span>Feb 2026 – Sep 2026</span></p>
+    <p class="org">Escuela Colombiana de Ingeniería Julio Garavito | Bogotá, Colombia</p>
+    <ul>
+      <li>Led the definition of tools, methodologies, technologies and industry best practices used in student projects for MYSD and DOPO.</li>
+      <li>Supported data modeling and SQL-based solutions in MYSD and object-oriented design with Java in DOPO, promoting clean architecture and maintainable code.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <p class="row"><span>Academic Monitor – Object-Oriented Programming</span><span>Aug 2025 – Dec 2025</span></p>
+    <p class="org">Escuela Colombiana de Ingeniería Julio Garavito | Bogotá, Colombia</p>
+    <ul><li>Supported students in Java and object-oriented programming, covering programming fundamentals, software design principles and problem-solving.</li></ul>
+  </div>
+  <div class="item">
+    <p class="row"><span>Academic Monitor – Data Models and Databases</span><span>Feb 2025 – Jun 2025</span></p>
+    <p class="org">Escuela Colombiana de Ingeniería Julio Garavito | Bogotá, Colombia</p>
+    <ul><li>Guided students in relational database design, data modeling and SQL development using Oracle SQL Developer.</li></ul>
+  </div>
+</section>
+
+<section>
+  <h2>Projects</h2>
+  <div class="item">
+    <p class="row"><span>KNET – Event Platform with AI (1st Place, Accenture Reinvention Hackathon 2026)</span><span>Nov 2026 – Dec 2026</span></p>
+    <ul>
+      <li>Led the AI architecture and backend for a three-person Accenture team: an Express 5 + PostgreSQL REST API with JWT and rotating refresh tokens, Sign In with LinkedIn (OpenID Connect), signed single-use QR codes, NFC check-in and real-time updates over Server-Sent Events.</li>
+      <li>Integrated the Claude API for an AI concierge with lightweight RAG, a networking simulator and a post-event dossier, with zod-validated structured output; deployed on Vercel and Neon with GitHub Actions CI and Playwright end-to-end tests.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <p class="row"><span>LogiFlow – Real-Time Fleet Routing Platform</span><span>Feb 2026 – May 2026</span></p>
+    <ul><li>Built a cloud-native fleet routing platform with NestJS, Python, PostgreSQL, Redis, Docker, Terraform and Azure, using microservices, AI-assisted routing, real-time communication and automated CI/CD pipelines.</li></ul>
+  </div>
+  <div class="item">
+    <p class="row"><span>CVS Platform – Computer Vision Syndrome Risk Detection</span><span>Feb 2026 – May 2026</span></p>
+    <ul><li>Developed a distributed cloud platform with Python, FastAPI, Kafka, XGBoost, Kubernetes, Terraform and AWS for early risk detection through privacy-preserving telemetry and machine learning.</li></ul>
+  </div>
+  <div class="item">
+    <p class="row"><span>DevSecOps Threat Monitor – LogiFlow</span><span>Apr 2026 – May 2026</span></p>
+    <ul><li>Integrated a DevSecOps security layer covering SAST, SCA, secrets detection, container scanning, DAST and runtime monitoring with CodeQL, Semgrep, Trivy, OWASP ZAP, Falco, Prometheus and Grafana.</li></ul>
+  </div>
+  <div class="item">
+    <p class="row"><span>Exoplanet ML Classifier – NASA Kepler KOI</span><span>Apr 2026 – May 2026</span></p>
+    <ul><li>Built a reproducible machine learning pipeline in Python with scikit-learn and XGBoost to classify NASA Kepler data, applying leakage prevention, SMOTE, hyperparameter tuning and model evaluation.</li></ul>
+  </div>
+</section>
+
+<section>
+  <h2>Education</h2>
+  <div class="item">
+    <p class="row"><span>B.S. in Systems Engineering</span><span>Expected Mar 2027</span></p>
+    <p class="org">Escuela Colombiana de Ingeniería Julio Garavito | Bogotá, Colombia</p>
+  </div>
+  <div class="item">
+    <p class="row"><span>High School Diploma – Best Academic Graduate</span><span>2021</span></p>
+    <p class="org">Gimnasio Corazón de María | Bogotá, Colombia</p>
+  </div>
+</section>
+
+<section class="skills">
+  <h2>Technical Skills</h2>
+  <p><b>Programming Languages:</b> Java, JavaScript, TypeScript, Python, SQL</p>
+  <p><b>Web Development:</b> React, Next.js, Angular, Node.js, Express, NestJS, FastAPI, Three.js, WebGL</p>
+  <p><b>Databases:</b> PostgreSQL, Oracle, Redis, SQL, NoSQL</p>
+  <p><b>Cloud &amp; DevOps:</b> Azure, AWS, Vercel, Docker, Kubernetes, Terraform, Kafka, GitHub Actions, CI/CD</p>
+  <p><b>QA &amp; Security:</b> Software Testing, Test Case Design, BPM Testing (CAP, Bonita), Playwright, SAST, DAST, SCA, OWASP ZAP, Trivy, Semgrep, CodeQL, Application Security</p>
+  <p><b>AI &amp; Machine Learning:</b> Claude API, LLM agents, RAG, scikit-learn, XGBoost, Hugging Face</p>
+  <p><b>Tools &amp; Methodologies:</b> Git, GitHub, Figma, Scrum, Agile, SDLC</p>
+  <p><b>Soft Skills:</b> Leadership, Teamwork, Analytical Thinking, Problem-Solving, Creativity, Adaptability</p>
+</section>
+
+<section>
+  <h2>Certifications &amp; Courses</h2>
+  <ul>
+    <li>Agentic Thinking 101 – Dec 2026</li>
+    <li>Global Capture the Flag Challenge 2026 – Application Security – Oct 2026</li>
+    <li>AWS Academy Cloud Foundations, Generative AI Foundations, and Machine Learning Foundations – Jul 2026</li>
+    <li>Frontend Development Technologies Program (AT&amp;T, Google, GitHub) – Escuela Colombiana de Ingeniería – Dec 2025</li>
+    <li>Google Cloud Computing Foundations – Jul 2025</li>
+    <li>AI Generation: The ABC of Generative AI – Microsoft – Jul 2025</li>
+    <li>AWS Academy Graduate – AWS Academy Cloud Architecting – May 2025</li>
+    <li>Databases (4 courses) – edX – Jul 2024</li>
+    <li>Python for Computer Science – edX – Jul 2024</li>
+    <li>Data Science – MinTIC – May 2024</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Awards, Publications &amp; Leadership</h2>
+  <ul>
+    <li>1st Place, Accenture Reinvention Hackathon 2026 – Team KNET</li>
+    <li>Global Finalist, NASA Space Apps Challenge 2025 – top 45 of 18,000+ teams worldwide (ECI Centauri Team)</li>
+    <li>Co-author and presenter, “Ensemble Convolutional Neural Network Architecture for Automated Exoplanet Detection” – paper and poster at WEEF 2026 (IFEES &amp; GEDC), Cartagena, Colombia</li>
+    <li>Member, University Committee of the Asociación Colombiana de Facultades de Ingeniería (ACOFI)</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Languages</h2>
+  <p>Spanish – Native | English – Advanced (C1)</p>
+</section>
+</body>
+</html>
