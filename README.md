@@ -2,15 +2,15 @@
 
 # 🚀 Andersson David Sánchez Méndez
 
-### Custom Software Engineering Associate — QA Support at Accenture | Research Assistant at ECI | NASA Space Apps Global Finalist
+### Custom Software Engineering Associate — QA Support at Accenture | 1st Place, Accenture Reinvention Hackathon 2026 | NASA Space Apps Global Finalist
 
-[![Portfolio](https://img.shields.io/badge/🌐_Portfolio-Live-blue?style=for-the-badge)](https://anderssonprogramming.github.io)
+[![Portfolio](https://img.shields.io/badge/🌐_Portfolio-Live-FF5A1F?style=for-the-badge)](https://anderssonprogramming.github.io)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-anderssonsm-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/anderssonsm)
-[![GitHub](https://img.shields.io/badge/GitHub-84_Repos_|_290+_Followers-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/AnderssonProgramming)
+[![GitHub](https://img.shields.io/badge/GitHub-86_Repos_|_280+_Followers-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/AnderssonProgramming)
 
 <br/>
 
-<a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3000&pause=1000&color=3B82F6&center=true&vCenter=true&random=false&width=700&lines=Custom+Software+Engineer+%E2%80%94+QA+Support+at+Accenture;NASA+Space+Apps+Global+Finalist;Quality+Engineering+%26+Test+Automation;Software+Engineering+Research+Assistant;Full-Stack+Developer+%26+Systems+Engineering+Student;Enterprise+Architecture+%26+Cloud+Native+Systems" alt="Typing SVG" /></a>
+<a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3000&pause=1000&color=FF5A1F&center=true&vCenter=true&random=false&width=700&lines=Custom+Software+Engineer+%E2%80%94+QA+Support+at+Accenture;1st+Place+%E2%80%94+Accenture+Reinvention+Hackathon+2026;NASA+Space+Apps+Global+Finalist;Quality+Engineering+%26+Test+Automation;Software+Engineering+Research+Assistant;Full-Stack+Developer+%26+Systems+Engineering+Student;Enterprise+Architecture+%26+Cloud+Native+Systems" alt="Typing SVG" /></a>
 
 <br/>
 
@@ -32,7 +32,7 @@
 
 This is my **enterprise-grade professional portfolio** — a modern, high-performance single-page application showcasing expertise in **quality engineering, full-stack development, cloud architecture, enterprise systems, and AI/ML**. Built with React 19, TypeScript, Tailwind CSS v4, GSAP (ScrollTrigger, SplitText), Lenis and React Three Fiber, in English and Spanish, designed to reflect professional standards from industry leaders like Accenture, Apple, and AWS.
 
-**84 public repositories | 290+ GitHub followers | NASA Space Apps Global Finalist (top 45 of 18,000+ teams)**
+**86 public repositories | 280+ GitHub followers | 1st place, Accenture Reinvention Hackathon 2026 | NASA Space Apps Global Finalist (top 45 of 18,000+ teams)**
 
 <div align="center">
 
@@ -50,6 +50,7 @@ This is my **enterprise-grade professional portfolio** — a modern, high-perfor
 | 🌙 **Dark/Light Theme** | Persistent theme with localStorage, respects system preference |
 | 📊 **8 Sections** | Hero → About → Experience → Tech Stack → Projects → Coursework → Certifications → Contact (merged with the footer) |
 | 📄 **One way to each thing** | The CVs (designed and ATS-friendly) only from the navbar CV menu; email, GitHub and LinkedIn only in the contact footer |
+| 💬 **Ask my CV** | A chat that answers questions about me from the site's own content (profile, case studies, certifications), streamed from Claude through a Cloudflare Worker |
 
 </div>
 
@@ -59,16 +60,17 @@ This is my **enterprise-grade professional portfolio** — a modern, high-perfor
 
 **Role:** Custom Software Engineering Associate — **QA Support** at Accenture, BBVA Project (Jul 2026–Present)  
 **Research:** Research Assistant, Software Engineering Foundations — Escuela Colombiana de Ingeniería (Oct 2026–Present)  
-**Education:** Systems Engineering, Escuela Colombiana de Ingeniería Julio Garavito (Aug 2022 – Jun 2027)  
+**Education:** Systems Engineering, Escuela Colombiana de Ingeniería Julio Garavito (Aug 2022 – Mar 2027, expected)  
 **Languages:** Spanish (native), English C1 Advanced (Bilingual)  
 **Expertise:** Quality Engineering & Test Automation, Enterprise Architecture, Cloud-Native Systems, Full-Stack Development, AI/ML, DevSecOps  
-**Achievements:** NASA Space Apps Challenge 2025 Global Finalist (top 45 of 18,000+ teams), co-author & presenter at WEEF 2026, Best Academic High School Graduate
+**Achievements:** 1st place at the Accenture Reinvention Hackathon 2026 (Team KNET), NASA Space Apps Challenge 2025 Global Finalist (top 45 of 18,000+ teams), co-author & presenter of "Ensemble Convolutional Neural Network Architecture for Automated Exoplanet Detection" at WEEF 2026, Best Academic High School Graduate
 
 ### 🧭 Professional Journey
 
 | Period | Role | Organization |
 |--------|------|--------------|
 | **Jul 2026 – Present** | 🚀 Custom Software Engineering Associate — QA Support (BBVA Project) | Accenture Colombia |
+| **Nov 2026 – Dec 2026** | 🏆 Accenture Reinvention Hackathon 2026 — **1st Place** (AI architecture & backend, Team KNET) | Accenture Colombia |
 | **Oct 2026 – Present** | 🔬 Research Assistant — Software Engineering | Escuela Colombiana de Ingeniería Julio Garavito |
 | **Feb 2026 – Sep 2026** | 📚 Academic Monitor — Software Engineering Fundamentals (MYSD & DOPO) | Escuela Colombiana de Ingeniería Julio Garavito |
 | **Aug 2025 – Dec 2025** | ☕ Academic Monitor — Object-Oriented Programming | Escuela Colombiana de Ingeniería Julio Garavito |
@@ -217,7 +219,7 @@ Every pull request and push to `main` runs the **Quality** workflow (`.github/wo
 | End-to-end | Playwright (desktop + Pixel 7) | Content matches `profile.json`, project filters, CVs and `/profile.json` served, images load, safe external links, no console errors |
 | Case studies | Playwright | Every case study renders with its own static HTML and share tags, card → page → back, pager, 404, YouTube loads only on click |
 | Project map | Playwright + `node --test` | Every project is a link, a technology lights up exactly its projects, case-study nodes open, drag and auto-turn (none under reduced motion), axe in both themes; the layout is deterministic, spread out and keeps linked nodes close |
-| Ask my CV | Playwright + `node --test` | Hidden without an endpoint; streams answers from a mocked worker, sends the conversation, explains 429/500/mid-stream failures without leaking details, Escape returns focus, axe in both themes; the worker validates requests, limits rates and origins, and builds a byte-stable prompt |
+| Ask my CV | Playwright + `node --test` | Hidden without an endpoint; streams answers from a mocked worker, sends the conversation, explains 429/500/mid-stream failures without leaking details, Escape returns focus, axe in both themes; the worker validates requests, limits rates and origins, and builds a byte-stable prompt that carries every certification |
 | Hero splat | Playwright | Poster on weak GPUs, one non-blank frame under reduced motion, animation that pauses off screen, hidden below 1360px |
 | Cross-site transitions | Playwright | Portfolio ↔ athlete site: circle reveal from the click, logo and play-card morphs, app already rendered on reveal, plain navigation under reduced motion |
 | Theme | Playwright | Follows the OS until toggled, saved choice wins, theme painted before any app JavaScript (no flash) |
@@ -258,7 +260,7 @@ The projects section can switch from the grid to a **3D map** (screens 640px and
 
 ### Ask my CV
 
-A small chat (bottom-right on every page) that answers visitors' questions about me **only from this site's content**: `src/content/profile.json` and `src/content/case-studies.json` are the whole system prompt, so the chat can't disagree with the page.
+A small chat (bottom-right on every page) that answers visitors' questions about me **only from this site's content**: `src/content/profile.json`, `src/content/case-studies.json` and `src/data/certifications.ts` are the whole system prompt, so the chat can't disagree with the page.
 
 - **Why a worker:** GitHub Pages can't keep a secret, so the Claude API key lives in a small Cloudflare Worker (`worker/`). The browser only knows the worker's URL.
 - **Off by default:** the widget renders only when the site is built with `VITE_ASK_CV_URL` set. The deploy workflow reads it from the repository variable `ASK_CV_URL`.
@@ -275,7 +277,9 @@ npx wrangler secret put ANTHROPIC_API_KEY   # paste the key when prompted
 npx wrangler deploy                         # prints the worker URL
 ```
 
-Then set the repository variable `ASK_CV_URL` to that URL (Settings → Secrets and variables → Actions → Variables) and redeploy the site. Add `http://localhost:5173` to `ALLOWED_ORIGINS` in `worker/wrangler.toml` to try it with `VITE_ASK_CV_URL=… npm run dev`.
+Then set the repository variable `ASK_CV_URL` to that URL (Settings → Secrets and variables → Actions → Variables) and redeploy the site.
+
+The worker bundles the content when it is deployed, not when it runs: after changing the profile, case studies or certifications, pull `main` and run `npx wrangler deploy` again. Add `http://localhost:5173` to `ALLOWED_ORIGINS` in `worker/wrangler.toml` to try it with `VITE_ASK_CV_URL=… npm run dev`.
 
 ### Hero splat
 
@@ -286,15 +290,35 @@ Both heroes show the same cloud of soft Gaussian points, lit blue here and orang
 - **Quality tiers:** `off` covers no WebGL2, data saver or a software renderer, and shows the poster `public/splat/poster.webp` instead. `still` covers reduced motion and draws one frame. `low` and `high` change the point count and resolution.
 - **Overrides:** `?splat=off|still|low|high` forces a tier, for tests and debugging. Visual baselines use `?splat=off`, so screenshots don't depend on the GPU.
 
----
+### CVs
 
+Both CVs are rendered from HTML templates, so updating them is a text edit:
+
+- `cv/designed.html` → `public/CV - ANDERSSON D SANCHEZ M - EN.pdf` (two-column design with the portrait in `cv/photo.jpg`)
+- `cv/ats.html` → `public/Andersson_Sanchez_CV_ATS.pdf` (one column of real text, no photo or icons, for applicant tracking systems)
+
+```bash
+node scripts/build-cv.mjs          # renders both PDFs with your installed Chrome (Letter, 2 pages each)
+node scripts/build-cv.mjs --png    # also writes page previews to test-results/cv/
+```
+
+The templates use Segoe UI and Calibri, so render on Windows to match the committed PDFs. The file names are the ones `profile.json` links to; keep them.
+
+---
 
 ## 📁 Project Structure
 
 ```
 📦 AnderssonProgramming.github.io
 ├── 📂 .github/workflows/
-│   └── 📄 deploy.yml                 # GitHub Actions CI/CD → GitHub Pages
+│   ├── 📄 deploy.yml                 # Build and deploy to GitHub Pages (bakes in ASK_CV_URL)
+│   ├── 📄 quality.yml                # Playwright, unit tests, axe and Lighthouse on every PR
+│   └── 📄 update-visual-baselines.yml  # Manual: Linux screenshot baselines
+├── 📂 cv/                            # CV templates (designed + ATS) and the CV portrait
+├── 📂 worker/                        # Ask-my-CV Cloudflare Worker (Claude API)
+├── 📂 scripts/
+│   ├── 📄 build-cv.mjs               # Renders cv/*.html to the PDFs in public/
+│   └── 📄 serve-sites.mjs            # Serves both sites from one origin for the cross-site tests
 ├── 📂 public/
 │   ├── 🖼️ profile.jpg                # Original profile photo (WEEF 2026)
 │   ├── 🖼️ profile-portrait.jpg       # About section portrait (3:4 crop)
@@ -306,8 +330,8 @@ Both heroes show the same cloud of soft Gaussian points, lit blue here and orang
 │   ├── 🖼️ eci-logo.jpg               # Escuela Colombiana de Ingeniería logo (self-hosted)
 │   ├── 🖼️ favicon.svg                # Site favicon
 │   ├── 📂 projects/                  # Case-study screenshots: WebP for the page, JPEG twin for share previews
-│   ├── 📄 CV - ANDERSSON D SANCHEZ M - EN.pdf  # Designed CV
-│   └── 📄 Andersson_Sanchez_CV_ATS.pdf  # ATS-friendly CV
+│   ├── 📄 CV - ANDERSSON D SANCHEZ M - EN.pdf  # Designed CV (built from cv/designed.html)
+│   └── 📄 Andersson_Sanchez_CV_ATS.pdf  # ATS-friendly CV (built from cv/ats.html)
 ├── 📂 src/
 │   ├── 📂 components/
 │   │   ├── 📄 Navbar.tsx             # Section links (scroll-spy), language, theme, command menu, CV menu
@@ -328,9 +352,9 @@ Both heroes show the same cloud of soft Gaussian points, lit blue here and orang
 │   │       ├── 📄 Hero.tsx           # Hero section with badges
 │   │       ├── 📄 About.tsx          # About, skills & stats bento grid
 │   │       ├── 📄 Experience.tsx     # Professional journey timeline
-│   │       ├── 📄 Coursework.tsx     # 12 university courses
-│   │       ├── 📄 Projects.tsx       # Filterable project grid (16 projects, 6 with case studies)
-│   │       └── 📄 Certifications.tsx # Industry certifications
+│   │       ├── 📄 Coursework.tsx     # 13 university courses
+│   │       ├── 📄 Projects.tsx       # Project grid or 3D map (17 projects, 7 with case studies)
+│   │       └── 📄 Certifications.tsx # Awards and certifications
 │   ├── 📂 content/
 │   │   ├── 📄 profile.json           # Shared facts (roles, dates, projects, links), published at /profile.json
 │   │   ├── 📄 case-studies.json      # Case-study pages keyed by project id (sourced from each repo's README)
@@ -341,7 +365,7 @@ Both heroes show the same cloud of soft Gaussian points, lit blue here and orang
 │   │   ├── 📄 projects.ts            # Typed view of profile.json projects + categories
 │   │   ├── 📄 experience.ts          # Typed view of profile.json timeline + date formatting
 │   │   ├── 📄 caseStudies.ts         # Typed case studies joined with their project facts
-│   │   ├── 📄 certifications.ts      # Certification records
+│   │   ├── 📄 certifications.ts      # Certification records (also fed to the Ask-my-CV chat)
 │   │   └── 📄 techstack.ts           # Technology list by category
 │   ├── 📂 contexts/
 │   │   └── 📄 ThemeContext.tsx       # Dark/Light theme state (follows the OS until toggled)
@@ -373,7 +397,7 @@ Both heroes show the same cloud of soft Gaussian points, lit blue here and orang
 
 ### Prerequisites
 
-- **Node.js** 20+ (the CI pipeline builds on Node 20)
+- **Node.js** 20+ (deploys build on Node 20, the quality checks on Node 22; the worker's wrangler needs 22.19+)
 - **npm** 9+ or **yarn**
 
 ### Installation & Development
@@ -430,7 +454,7 @@ npm run lint
 
 ### Theme System
 
-- **Dark Mode:** Default primary theme (`#07070A` ink background, warm neutrals, brand blue with orange accents; see `src/styles/brand-tokens.css`)
+- **Dark Mode:** Default primary theme (`#07070A` ink background, warm neutrals, brand orange accents; see `src/styles/brand-tokens.css`)
 - **Light Mode:** Professional light variant (`#F9FAFB` background)
 - **Persistence:** Theme preference saved to localStorage
 - **System Preference:** Respects `prefers-color-scheme` media query on first visit
@@ -440,17 +464,24 @@ npm run lint
 
 | Color | Hex | Usage |
 |-------|-----|-------|
-| 🔵 Primary Blue | `#3B82F6` | CTAs, links, accents, highlights |
-| 🟣 Purple | `#8B5CF6` | Secondary accents, gradients |
-| ⚫ Dark BG | `#0A0A0F` | Main background (dark theme) |
-| ⚪ Light BG | `#F9FAFB` | Main background (light theme) |
-| 🩶 Gray | `#9CA3AF` | Secondary text, borders |
+| 🟠 Brand Orange | `#FF5A1F` | CTAs, links, accents, highlights (shared with the athlete site) |
+| 🔵 Blue | `#3D7BFF` | Secondary accents |
+| 🟡 Yellow | `#FFD400` | Milestones |
+| 🟢 Green | `#2BFF88` | Live / current |
+| ⚫ Ink | `#07070A` | Main background (dark theme) |
+| ⚪ Paper | `#F4F1EC` | Text on dark, warm neutrals |
+
+All of them come from `src/styles/brand-tokens.css`, a file the athlete site keeps an identical copy of.
 
 ---
 
 ## 📊 Featured Projects
 
 ### 🌟 Featured
+
+- **[KNET | Accenture Reinvention Hackathon 2026 — 1st Place](https://knet-frontend.vercel.app)** — Platform that turns a corporate Summit into Event → Insight → Connection → Action: a scroll-driven WebGL landing and an attendee panel with a 3D venue in VR/AR, a Claude-powered concierge and post-event dossier, signed dynamic QR codes, NFC check-in, gamified missions and offline-first sync. I led the AI architecture and the backend.
+  - Tech: React 19, Node.js, Express 5, PostgreSQL (Neon), Claude API, WebGL, WebXR, Server-Sent Events, Playwright, Vercel
+  - [Live demo](https://knet-frontend.vercel.app) · [Frontend](https://github.com/KNET-Team-Acc/knet-frontend) · [Backend](https://github.com/KNET-Team-Acc/knet-backend) · [Case study](https://anderssonprogramming.github.io/projects/knet/)
 
 - **[ECI-Centauri | NASA Space Apps 2025](https://github.com/JAPV-X2612/ECI-Centauri-Frontend)** — AI-powered exoplanet detection system: 3D planet visualization, interactive light curves, Claude AI chatbot, real-time predictions, FastAPI backend with JWT auth and a CNN trained on Kepler + TESS data
   - Tech: React, TypeScript, FastAPI, TensorFlow, PostgreSQL, Three.js, Claude AI
@@ -504,10 +535,11 @@ npm run lint
 
 ## 📚 Advanced Coursework
 
-Twelve university-level courses spanning enterprise systems, distributed computing, databases, algorithms, security, and applied ML:
+Thirteen university-level courses spanning enterprise systems, distributed computing, databases, algorithms, security, applied ML, and innovation and entrepreneurship:
 
 | Course | Focus | Tech Stack |
 |--------|-------|-----------|
+| **[IETI](https://github.com/AnderssonProgramming/IETI)** | Innovation & Entrepreneurship with IT (Porter, BMC, VPC, BPM, pitching, startup finance) | Design Thinking, Lean Startup, Spring Boot, React, agentic AI |
 | **[AREP](https://github.com/AnderssonProgramming/AREP)** | Enterprise Architecture | Java, Python, Docker, AWS Lambda, Spring Boot, LangChain, Auth0 |
 | **[ARSW](https://github.com/AnderssonProgramming/ARSW)** | Software Architecture & Concurrency | Java 21, Spring Boot, React, Terraform, Azure, WebSockets, STOMP, OAuth2 |
 | **[POOB](https://github.com/AnderssonProgramming/POOB)** | Object-Oriented Programming & Design Patterns | Java, Design Patterns, JUnit, Collections, Swing |
@@ -527,11 +559,14 @@ Twelve university-level courses spanning enterprise systems, distributed computi
 
 | Credential | Issuer | Date |
 |-----------|--------|------|
+| 🏆 **Reinvention Hackathon 2026 – 1st Place (Team KNET)** | Accenture | Dec 2026 |
+| 🤖 **Agentic Thinking 101** | Udacity | Dec 2026 |
+| 🚩 **Global Capture the Flag Challenge 2026 – Application Security** | Accenture | Oct 2026 |
 | 🌩️ **Cloud Foundations, Generative AI Foundations, Machine Learning Foundations** (3 courses) | AWS Academy | Jul 2026 |
 | 🖥️ **Frontend Development Technologies Program (AT&T, Google, GitHub)** | Escuela Colombiana de Ingeniería Julio Garavito | Dec 2025 |
 | ☁️ **Google Cloud Computing Foundations** | Google Cloud | Jul 2025 |
 | 🧠 **AI Generation: The ABC of Generative AI** | Microsoft | Jul 2025 |
-| 🏗️ **AWS Academy Cloud Architecting** | AWS Academy | May 2025 |
+| 🏗️ **AWS Academy Graduate – AWS Academy Cloud Architecting** | AWS Academy | May 2025 |
 | 🗄️ **Modeling and Theory, Relational Databases and SQL, Advanced Topics in SQL, Semistructured Data** (4 courses) | edX | Jul 2024 |
 | 🐍 **Python for Computer Science** | edX | Jul 2024 |
 | 📗 **Intermediate Excel and Analytical Capabilities Development** | Colsubsidio Educación Tecnológica (CET) | Jun 2024 |
@@ -539,8 +574,9 @@ Twelve university-level courses spanning enterprise systems, distributed computi
 
 **Recognition**
 
+- 🏆 **Accenture Reinvention Hackathon 2026 — 1st Place** (Team KNET)
 - 🌍 **NASA Space Apps Challenge 2025 — Global Finalist** (top 45 of 18,000+ teams, ECI Centauri)
-- 📄 **WEEF 2026 (IFEES & GEDC), Cartagena** — Co-author and presenter of a paper and poster
+- 📄 **WEEF 2026 (IFEES & GEDC), Cartagena** — Co-author and presenter of the paper and poster "Ensemble Convolutional Neural Network Architecture for Automated Exoplanet Detection"
 - 🔬 **Research Assistant** — Software Engineering Foundations, Escuela Colombiana de Ingeniería
 - 🎓 **Academic Monitor** — Escuela Colombiana de Ingeniería (Software Engineering Fundamentals, POOB, MBDA)
 - 🏅 **Best Academic High School Graduate** — Gimnasio Corazón de María (2021)
@@ -563,11 +599,11 @@ Twelve university-level courses spanning enterprise systems, distributed computi
 
 | Asset | Raw | Gzipped |
 |-------|-----|---------|
-| JavaScript bundle | ~415 KB | ~127 KB |
-| CSS bundle | ~48 KB | ~8 KB |
-| **Total** | **~463 KB** | **~135 KB** |
+| JavaScript (main bundle) | ~700 KB | ~234 KB |
+| JavaScript (3D hero, loaded lazily) | ~933 KB | ~252 KB |
+| CSS bundle | ~68 KB | ~12 KB |
 
-- **Performance:** Optimized with Vite tree-shaking and minification
+- **Performance:** Vite tree-shaking and minification; the three.js hero is its own chunk, loaded only when the scene can run
 - **Accessibility:** Semantic HTML, ARIA labels, `prefers-reduced-motion` support
 - **SEO:** Open Graph meta tags, descriptive keywords, proper heading hierarchy
 
@@ -585,7 +621,7 @@ Twelve university-level courses spanning enterprise systems, distributed computi
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-anderssonsm-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/anderssonsm)
 
-[![GitHub](https://img.shields.io/badge/GitHub-84_Repositories-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/AnderssonProgramming)
+[![GitHub](https://img.shields.io/badge/GitHub-86_Repositories-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/AnderssonProgramming)
 
 </div>
 
@@ -603,7 +639,7 @@ This project is open source and available under the **[MIT License](LICENSE)**.
 
 Made with ❤️ and ☕ by **Andersson David Sánchez Méndez**
 
-**Custom Software Engineering Associate — QA Support at Accenture | Research Assistant at ECI | NASA Space Apps Global Finalist**
+**Custom Software Engineering Associate — QA Support at Accenture | Accenture Reinvention Hackathon Winner | NASA Space Apps Global Finalist**
 
 ![Visitors](https://komarev.com/ghpvc/?username=AnderssonProgramming&label=Profile%20Views&color=0e75b6&style=flat)
 
